@@ -91,6 +91,10 @@ def extract(edition, route, routes):
                 link.decompose()
         if not heading.find_parent(['details', 'aside']):
             outline.append({'id': heading['id'], 'label': title_text(heading)})
+    # The MyST theme normally sizes these decorative SVGs. The links and
+    # their accessible labels carry through to Just the Docs on their own.
+    for icon in article.select('a > svg.link-icon[aria-hidden="true"]'):
+        icon.decompose()
     for link in article.select('a[href]'):
         url = urlsplit(link['href'])
         if not url.netloc and url.path.rstrip('/') in routes:
