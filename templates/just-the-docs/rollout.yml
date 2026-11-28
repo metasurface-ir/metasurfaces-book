@@ -1,4 +1,4 @@
 # Chapter numbers identify the top-level authoring entries in myst.yml.
 # shared includes the homepage, help pages, and cross-chapter labs.
-chapters: [1, 2, 3, 4, 5]
+chapters: [1, 2, 3, 4, 5, 6]
 shared: true
