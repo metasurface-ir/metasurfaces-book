@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% assign fa = false %}{% if site.lang == 'fa' %}{% assign fa = true %}{% endif %}
+<header class="{% if page.chapter_home or page.route == '' %}chapter-lead{% else %}lesson-title{% endif %}">
+  {% if page.chapter and page.chapter_home != true %}
+    <a href="{{ page.chapter.href | relative_url }}">{% if fa %}فصل{% else %}Chapter{% endif %} {{ page.chapter.number }}</a>
+  {% endif %}
+  <h1>{{ page.heading | escape }}</h1>
+  {% if page.chapter_home and page.actions %}
+    <div class="chapter-actions">
+    {% for action in page.actions %}
+      <a href="{{ action.href | relative_url }}" class="btn{% if forloop.first %} btn-primary{% endif %}">{{ action.label | escape }}</a>
+    {% endfor %}
+    </div>
+  {% endif %}
+  {% if page.notebook %}<a class="btn" href="{{ page.notebook | relative_url }}" download>{% if fa %}دریافت دفترچهٔ ژوپیتر{% else %}Download Jupyter notebook{% endif %}</a>{% endif %}
+</header>
+<div class="chapter-grid{% if page.workshop %} workshop-grid{% endif %}">
+  <div class="chapter-flow">
+    {{ content }}
+    {% if page.previous or page.next %}
+      <nav class="lesson-links" aria-label="{% if fa %}بخش‌های مجاور{% else %}Adjacent sections{% endif %}">
+        {% if page.previous %}<a class="lesson-prev" href="{{ page.previous.href | relative_url }}"><small>{% if fa %}بخش پیشین{% else %}Previous{% endif %}</small>{{ page.previous.title | escape }}</a>{% endif %}
+        {% if page.next %}<a class="lesson-next" href="{{ page.next.href | relative_url }}"><small>{% if fa %}بخش بعدی{% else %}Next{% endif %}</small>{{ page.next.title | escape }}</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+  {% unless page.outline == empty or page.workshop %}
+    <aside class="local-outline" id="chapter-outline">
+      <nav aria-label="{% if fa %}فهرست این صفحه{% else %}On this page{% endif %}">
+        <h2>{% if fa %}فهرست این صفحه{% else %}On this page{% endif %}</h2>
+        <ul>{% for heading in page.outline %}
+          <li><a href="#{{ heading.id | escape }}">{{ heading.label | escape }}</a></li>
+        {% endfor %}</ul>
+      </nav>
+    </aside>
+  {% endunless %}
+</div>

@@ -1,0 +1,31 @@
+{% assign path = page.url | default: '/' %}
+{% if site.lang == 'fa' %}{% assign fa = true %}{% endif %}
+<a class="university-mark" href="https://www.iust.ac.ir/" target="_blank" rel="noopener">
+  <img width="36" height="43" src="{{ '/assets/brand/iust-logo.png' | relative_url }}" alt="{% if fa %}دانشگاه علم و صنعت ایران{% else %}Iran University of Science and Technology{% endif %}">
+</a>
+<a class="header-course" href="{{ '/' | relative_url }}">{% include title.html %}</a>
+<div class="book-tools">
+  <button type="button" data-toggle="navigation" aria-controls="site-nav" aria-pressed="true" title="{% if fa %}فهرست کتاب{% else %}Book navigation{% endif %}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M9 4.5v15"/></svg>
+    <span class="sr-only">{% if fa %}فهرست کتاب{% else %}Book navigation{% endif %}</span>
+  </button>
+  {% unless page.outline == empty or page.workshop %}
+  <button type="button" data-toggle="outline" aria-controls="chapter-outline" aria-pressed="true" title="{% if fa %}فهرست این صفحه{% else %}On this page{% endif %}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M15 4.5v15"/></svg>
+    <span class="sr-only">{% if fa %}فهرست این صفحه{% else %}On this page{% endif %}</span>
+  </button>
+  {% endunless %}
+  <button type="button" data-toggle="theme" aria-pressed="false" title="{% if fa %}حالت تاریک{% else %}Dark mode{% endif %}">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+    <span class="sr-only">{% if fa %}حالت تاریک{% else %}Dark mode{% endif %}</span>
+  </button>
+  <nav class="languages" aria-label="{% if fa %}زبان{% else %}Language{% endif %}">
+  {% if fa %}
+    <a href="{{ site.book_base | append: '/fa' | append: path }}" lang="fa" hreflang="fa" aria-current="page">فارسی</a>
+    <a href="{{ site.book_base | append: path }}{% if path == '/' %}?lang=en{% endif %}" lang="en" hreflang="en">English</a>
+  {% else %}
+    <a href="{{ site.book_base | append: path }}" lang="en" hreflang="en" aria-current="page">English</a>
+    <a href="{{ site.book_base | append: '/fa' | append: path }}" lang="fa" hreflang="fa">فارسی</a>
+  {% endif %}
+  </nav>
+</div>

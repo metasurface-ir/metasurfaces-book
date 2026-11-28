@@ -1,0 +1,3 @@
+# Apply the template to all current and future chapters.
+chapters: all
+shared: true
