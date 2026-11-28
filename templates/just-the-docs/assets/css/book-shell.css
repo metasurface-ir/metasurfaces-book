@@ -233,3 +233,6 @@ html[lang=en] .chapter-body :is(code,pre) { font-family: "IBM Plex Mono", Consol
 .chapter-body .katex-display.wrap-equation > .katex { white-space: normal; }
 .chapter-body .wrap-equation .katex-html > .base { display: inline-block; vertical-align: baseline; }
 .chapter-body .wrap-equation .katex-html > .equation-gap { margin-right: .45em !important; }
+
+/* Keep absolutely positioned KaTeX accessibility labels inside the table's scroll container. */
+.chapter-body .table-wrapper { position: relative; }
