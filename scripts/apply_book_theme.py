@@ -1,0 +1,293 @@
+"""Wrap MyST's static article HTML in Just the Docs layouts.
+
+The intermediate site and publication output are generated under _build.
+Use the checked-in table of contents and bilingual route manifest as the source
+for navigation. Notebook execution, math, resources and citations stay with MyST.
+"""
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from urllib.parse import urlsplit, urlunsplit
+
+from bs4 import BeautifulSoup, SoupStrainer
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / '_build'
+THEME = ROOT / 'templates' / 'just-the-docs'
+SOURCE = BUILD / 'html'
+PUBLISH = BUILD / 'pages'
+BASE = os.environ.get('BASE_URL', '').rstrip('/')
+LANGUAGES = ('en', 'fa')
+WORKSHOP = 'unit-cell-workshop'
+DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8', newline='\n')
+
+
+def title_text(heading):
+    return heading.get_text(' ', strip=True)
+
+
+def nav_rows(toc, files):
+    """Flatten the authored tree, preserving chapter ownership and hierarchy."""
+    rows = []
+
+    def visit(entries, parent=None, chapter=None):
+        for position, entry in enumerate(entries):
+            filename = entry.get('file')
+            title = entry.get('title')
+            if filename:
+                route = files[filename]
+                match = re.match(r'chapters/(\d{2})-', filename)
+                if parent is None and match:
+                    chapter_number = int(match[1])
+                else:
+                    chapter_number = chapter
+                row = dict(route=route, nav_title=title, parent_route=parent,
+                           number=chapter_number, chapter_root=bool(match and parent is None), source=filename)
+            else:
+                route = {1: 'orientation', 2: 'computational-investigations'}[position]
+                row = dict(route=route, nav_title=title, parent_route=parent, number=None, group=True)
+            rows.append(row)
+            visit(entry.get('children', []), route, row['number'])
+
+    visit(toc)
+    if len({row['route'] for row in rows}) != len(rows):
+        raise ValueError('Duplicate navigation route')
+    return rows
+
+
+def extract(edition, route, routes):
+    path = edition / route / 'index.html'
+    soup = BeautifulSoup(path.read_bytes(), 'lxml', parse_only=SoupStrainer('article'))
+    article = soup.select_one('article')
+    if article is None or article.h1 is None:
+        raise ValueError(f'Missing article or title in {path}')
+    title = title_text(article.h1)
+    for node in article.find_all(recursive=False):
+        classes = node.get('class', [])
+        if node.get('id') in {'skip-to-frontmatter', 'skip-to-article'} or set(classes) & {
+            'hidden', 'lg:col-margin-right', 'myst-footer-links', 'myst-backmatter-parts'
+        }:
+            node.decompose()
+    outline = []
+    for heading in article.select('h2[id],h3[id]'):
+        for link in heading.find_all('a', recursive=False):
+            if link.get('href') == '#' + heading['id']:
+                link.decompose()
+        if not heading.find_parent(['details', 'aside']):
+            outline.append({'id': heading['id'], 'label': title_text(heading)})
+    for link in article.select('a[href]'):
+        url = urlsplit(link['href'])
+        if not url.netloc and url.path.rstrip('/') in routes:
+            link['href'] = urlunsplit(('', '', url.path.rstrip('/') + '/', url.query, url.fragment))
+    # Standalone labs remain served at their original URLs. Remove the MyST
+    # inline aspect-ratio sizing so the book's own responsive layout can fit them.
+    for block in article.select('div.overflow-x-auto > .katex-display'):
+        block.parent['class'] = ['book-equation-content']
+        block.parent.parent['class'] = ['book-equation']
+    for frame in article.select('iframe'):
+        frame.attrs.pop('style', None)
+        frame.attrs.pop('height', None)
+        if frame.parent.name == 'div':
+            frame.parent.attrs.pop('style', None)
+    classes = ['chapter-body']
+    if route == WORKSHOP:
+        classes.append('workshop-body')
+        frame = article.iframe
+        if frame is None:
+            raise ValueError('Missing workshop iframe')
+        article.clear()
+        article.append(frame.extract())
+        frame['class'] = ['workshop-frame']
+        frame['loading'] = 'eager'
+    article['class'] = classes
+    return title, outline, str(article)
+
+
+def workshop_outline(edition, lang):
+    path = edition / 'interactives/metasurface-chapter-3.html'
+    soup = BeautifulSoup(path.read_bytes(), 'html.parser')
+    items = []
+    for i, link in enumerate(soup.select('#rail nav a[href^="#"]')[1:], 1):
+        number = f'3.7.{i}'
+        if lang == 'fa':
+            number = number.translate(DIGITS)
+        items.append([link['href'], f'{number} {title_text(link.select_one("span:last-child"))}'])
+    if not items:
+        raise ValueError('Workshop navigation is empty')
+    return items
+
+
+def route_href(route):
+    return f'/{route}/' if route else '/'
+
+
+def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
+    base = BASE + ('/fa' if lang == 'fa' else '')
+    content = {}
+    for row in rows:
+        route = row['route']
+        if row.get('group'):
+            content[route] = (row['nav_title'], [], '')
+        else:
+            content[route] = extract(edition, route, all_routes)
+    labels = {row['route']: row['nav_title'] or content[row['route']][0] for row in rows}
+
+    shutil.copytree(THEME, stage, dirs_exist_ok=True, ignore=shutil.ignore_patterns('rollout.yml'))
+    config = {
+        'title': 'Metasurface.ir', 'theme': 'just-the-docs', 'lang': lang,
+        'baseurl': base, 'book_base': BASE, 'search_enabled': True,
+        'heading_anchors': False, 'color_scheme': 'light',
+        'compress_html': {'ignore': {'envs': 'all'}},
+        'search': {'focus_shortcut_key': 'k'},
+        'favicon_ico': '/assets/brand/metasurface-mark.ico',
+    }
+    write(stage / '_config.yml', yaml.safe_dump(config, allow_unicode=True))
+    write(stage / 'assets' / 'workshop-outline.json', json.dumps(workshop_outline(edition, lang), ensure_ascii=False))
+
+    real_rows = [row for row in rows if not row.get('group')]
+    positions = {row['route']: i for i, row in enumerate(real_rows)}
+    by_route = {row['route']: row for row in rows}
+    for order, row in enumerate(rows, 1):
+        route = row['route']
+        title, outline, body = content[route]
+        chapter = row['number']
+        attrs = {
+            'title': labels[route], 'heading': title, 'layout': 'chapter',
+            'route': route, 'permalink': f'/{route}/' if route else '/',
+            'nav_order': order, 'has_toc': bool(row.get('group')),
+            'render_with_liquid': False, 'outline': outline, 'workshop': route == WORKSHOP,
+            'chapter_home': row.get('chapter_root', False),
+            'legacy': legacy.get(route, {}), 'shared_anchors': shared_anchors.get(route, []),
+        }
+        parent = row['parent_route']
+        if parent is not None:
+            attrs['parent'] = labels[parent]
+            grandparent = by_route[parent]['parent_route']
+            if grandparent is not None:
+                attrs['grand_parent'] = labels[grandparent]
+        if chapter is not None:
+            root = next(item for item in rows if item['number'] == chapter and item.get('chapter_root'))
+            attrs['chapter'] = dict(href=route_href(root['route']),
+                                    number=str(chapter).translate(DIGITS) if lang == 'fa' else chapter)
+        if row.get('chapter_root'):
+            children = [item for item in rows if item['parent_route'] == route]
+            actions = []
+            if children:
+                actions.append((children[0]['route'], 'شروع مطالعه' if lang == 'fa' else 'Start reading'))
+            if chapter == 3:
+                actions.append((WORKSHOP, 'کارگاه فراسطوح فصل ۳' if lang == 'fa' else 'Chapter 3 workshop'))
+            lab = next((item for item in children if item['source'].startswith('labs/')), None)
+            if lab:
+                actions.append((lab['route'], 'آزمایشگاه محاسباتی' if lang == 'fa' else 'Computational lab'))
+            attrs['actions'] = [{'href': route_href(target), 'label': label} for target, label in actions]
+        if row.get('source', '').endswith('.ipynb'):
+            attrs['notebook'] = '/' + row['source']
+        if route in positions:
+            i = positions[route]
+            for key, offset in [('previous', -1), ('next', 1)]:
+                if 0 <= i + offset < len(real_rows):
+                    neighbor = real_rows[i + offset]['route']
+                    attrs[key] = {'href': route_href(neighbor), 'title': labels[neighbor]}
+        filename = (route or 'index') + '.html'
+        write(stage / filename, '---\n' + yaml.safe_dump(attrs, allow_unicode=True, width=180) + '---\n' + body)
+
+
+def build_theme():
+    manifest = read_json(ROOT / 'translations' / 'languages.json')
+    files = {row['source']: row['route'] for row in manifest['pages']}
+    translations = {
+        str(Path(row['translation']).relative_to(Path('translations/fa'))).replace('\\', '/'): row['route']
+        for row in manifest['pages']
+    }
+    all_routes = {
+        BASE + prefix + '/' + row['route'] for row in manifest['pages'] for prefix in ('', '/fa')
+    }
+    legacy = {
+        chapter['parent_route']: {anchor: section['route'] for section in chapter['sections'] for anchor in section['anchors']}
+        for chapter in read_json(ROOT / 'translations' / 'chapter-sections.json')
+    }
+    anchor_pattern = re.compile(r'^\(([a-z0-9-]+)\)=$', re.M)
+    anchors = {}
+    for row in manifest['pages']:
+        if row['source'].endswith('.md'):
+            anchors[row['route']] = sorted(
+                set(anchor_pattern.findall((ROOT / row['source']).read_text(encoding='utf-8'))) &
+                set(anchor_pattern.findall((ROOT / row['translation']).read_text(encoding='utf-8')))
+            )
+
+    for lang, book_map in [('en', files), ('fa', translations)]:
+        edition = SOURCE / ('fa' if lang == 'fa' else '')
+        toc = yaml.safe_load((ROOT / ('translations/fa' if lang == 'fa' else '') / 'myst.yml').read_text(encoding='utf-8'))['project']['toc']
+        rows = nav_rows(toc, book_map)
+        count = Counter(row['number'] for row in rows if not row.get('group'))
+        if set(book_map.values()) != {row['route'] for row in rows if not row.get('group')}:
+            raise ValueError(f'{lang} navigation does not match the bilingual manifest')
+        stage = BUILD / f'just-the-docs-source-{lang}'
+        if stage.exists():
+            shutil.rmtree(stage)
+        prepare(edition, lang, rows, all_routes, legacy, anchors, stage)
+        dest = BUILD / f'just-the-docs-{lang}'
+        # Invoked through Bundler on CI. Calling the Ruby executable also
+        # supports Windows RubyInstaller without requiring a shell command.
+        subprocess.run(['ruby', '-rbundler/setup', '-e', 'load Gem.bin_path("jekyll", "jekyll")',
+                        '--', 'build', '--source', str(stage), '--destination', str(dest)], check=True, cwd=ROOT)
+        write(dest / 'book-routes.json', json.dumps(rows, ensure_ascii=False))
+        print(f'{lang}: {sum(count.values())} rendered book pages', flush=True)
+
+
+def assemble(full=False):
+    rollout = yaml.safe_load((THEME / 'rollout.yml').read_text(encoding='utf-8'))
+    selected = set(rollout['chapters'])
+    if rollout.get('shared'):
+        selected.add(None)
+    if PUBLISH.exists():
+        shutil.rmtree(PUBLISH)
+    shutil.copytree(SOURCE, PUBLISH)
+    for lang in LANGUAGES:
+        rendered = BUILD / f'just-the-docs-{lang}'
+        edition = PUBLISH / ('fa' if lang == 'fa' else '')
+        rows = read_json(rendered / 'book-routes.json')
+        shutil.copytree(rendered / 'assets', edition / 'assets', dirs_exist_ok=True)
+        for row in rows:
+            if full or row['number'] in selected:
+                target = edition / row['route'] / 'index.html'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(rendered / row['route'] / 'index.html', target)
+        notebook_source = ROOT if lang == 'en' else BUILD / 'persian-source'
+        for row in rows:
+            filename = row.get('source', '')
+            if filename.endswith('.ipynb'):
+                target = edition / filename
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(notebook_source / filename, target)
+        info = read_json(edition / 'build-info.json')
+        info['theme'] = 'just-the-docs'
+        info['themed_chapters'] = list(range(1, 11)) if full else rollout['chapters']
+        write(edition / 'build-info.json', json.dumps(info, indent=2) + '\n')
+    print(f'Publication files: {PUBLISH}', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--assemble-only', action='store_true', help='Reuse the generated Jekyll files')
+    parser.add_argument('--full', action='store_true', help='Verify all routes regardless of branch rollout stage')
+    args = parser.parse_args()
+    if not args.assemble_only:
+        build_theme()
+    assemble(full=args.full)

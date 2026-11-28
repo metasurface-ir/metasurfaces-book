@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: book-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   experiment-checks:
@@ -42,7 +42,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: python -m pip install -r requirements.txt
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: python -m pip install -r requirements.txt -r requirements-theme.txt
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
@@ -57,9 +61,10 @@ jobs:
             echo "BASE_URL=/$REPOSITORY_NAME" >> "$GITHUB_ENV"
           fi
       - run: python scripts/build_bilingual.py
+      - run: python scripts/apply_book_theme.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _build/html
+          path: _build/pages
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

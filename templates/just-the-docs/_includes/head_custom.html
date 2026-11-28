@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="{{ '/book-fonts.css' | relative_url }}">
+{% if site.lang == 'en' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Libre+Franklin:wght@400;500;600;700&amp;family=Spectral:wght@400;600;700&amp;display=swap">
+{% endif %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/book-shell.css' | relative_url }}">
+<link rel="alternate" hreflang="en" href="{{ site.book_base }}{{ page.url }}">
+<link rel="alternate" hreflang="fa" href="{{ site.book_base }}/fa{{ page.url }}">
+<script id="book-routing" type="application/json">{"legacy":{{ page.legacy | jsonify }},"anchors":{{ page.shared_anchors | jsonify }},"bookBase":{{ site.book_base | jsonify }}}</script>
+{% if site.lang == 'en' and page.route == '' %}
+<script>
+try {
+  if (new URLSearchParams(location.search).get('lang') !== 'en' && sessionStorage.getItem('book-language') !== 'en') {
+    location.replace({{ site.book_base | append: '/fa/' | jsonify }} + location.search + location.hash);
+  }
+} catch {}
+</script>
+{% endif %}
+<script>
+(() => {
+  const root = document.documentElement;
+  const persian = {{ site.lang | jsonify }} === 'fa';
+  root.dir = persian ? 'rtl' : 'ltr';
+  if (persian && window.lunr) {
+    lunr.trimmer = token => token.update(value =>
+      value.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''));
+    lunr.Pipeline.registerFunction(lunr.trimmer, 'persianTrimmer');
+  }
+  try {
+    for (const key of ['theme', 'navigation', 'outline']) {
+      const value = localStorage.getItem('book-shell-' + key);
+      if (value) root.dataset[key] = value;
+    }
+  } catch {}
+})();
+</script>
+<script defer src="{{ '/assets/js/book-shell.js' | relative_url }}" data-base="{{ site.baseurl }}" data-route="{{ page.route }}" data-language="{{ site.lang }}"></script>

@@ -20,6 +20,8 @@ python -m venv .venv
 
 The command prints an English local preview URL. To export both editions and the language switcher, run `python scripts/build_bilingual.py` with the book environment's Python. Output is in `_build/html`; the Persian edition is in `_build/html/fa`. With no `BASE_URL`, serve this folder with `python -m http.server 8000 --directory _build/html`. Jupyter Book downloads its web theme and dependencies on the first build. The ordinary `jupyter-book build --html --strict` command still builds the English content alone.
 
+GitHub Actions applies the Just the Docs layout to those MyST exports and publishes the combined site from `_build/pages`. To reproduce that step, install `requirements-theme.txt`, run `bundle install` with Ruby 3.3, then run `python scripts/apply_book_theme.py` using the same `BASE_URL` as the book build. Continue to edit the existing MyST Markdown and notebooks.
+
 See [translation status and the student workflow](translations.md). Persian prose is in `translations/fa/`; `translations/languages.json` maps counterpart pages; `translations/source-lock.json` records reviewed English source hashes. CI checks those locks and the shared equations/code before building both editions. Numerical code, data, and saved notebook results have one authoritative source.
 
 ## Structure
