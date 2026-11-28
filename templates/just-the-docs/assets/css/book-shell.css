@@ -229,3 +229,7 @@ html[lang=en] .chapter-lead + .chapter-grid .chapter-body > p:first-of-type {
   font-size: 1.2rem;
 }
 html[lang=en] .chapter-body :is(code,pre) { font-family: "IBM Plex Mono", Consolas, monospace; }
+
+.chapter-body .katex-display.wrap-equation > .katex { white-space: normal; }
+.chapter-body .wrap-equation .katex-html > .base { display: inline-block; vertical-align: baseline; }
+.chapter-body .wrap-equation .katex-html > .equation-gap { margin-right: .45em !important; }

@@ -36,9 +36,37 @@
   } else {
     search?.setAttribute('placeholder', 'Search the book');
   }
+  // Just the Docs listens for keyup. Treat paste and input-method edits like typing.
+  search?.addEventListener('input', () => search.dispatchEvent(new KeyboardEvent('keyup', {bubbles: true})));
   const article = document.querySelector('.chapter-body');
   if (article) {
     const blocks = [...article.querySelectorAll('.katex-display')];
+    for (const block of blocks) {
+      // A boxed result can contain multiple independent expressions in a
+      // single KaTeX fragment. A wide authored space gives a safe break point.
+      for (const fragment of block.querySelectorAll('.katex-html > .base')) {
+        const atoms = [...fragment.children];
+        const strut = fragment.querySelector(':scope > .strut');
+        let current = fragment;
+        for (const [index, atom] of atoms.entries()) {
+          const isGap = atom.classList.contains('mspace') &&
+            Number.parseFloat(atom.style.marginRight) >= 1 &&
+            index > 1 && index < atoms.length - 1;
+          if (isGap) {
+            const next = fragment.cloneNode(false);
+            if (strut) next.append(strut.cloneNode(true));
+            atom.classList.add('equation-gap');
+            current.after(atom, next);
+            current = next;
+          } else if (current !== fragment) {
+            current.append(atom);
+          }
+        }
+      }
+      const fragments = [...block.querySelectorAll('.katex-html > .base')];
+      // The renderer's fragments give us break points between terms.
+      for (const fragment of fragments.slice(1)) fragment.before(document.createElement('wbr'));
+    }
     let lastWidth;
     function fitEquations(force = false) {
       if (!force && article.clientWidth === lastWidth) return;
@@ -48,6 +76,7 @@
         const visual = formula?.querySelector('.katex-html');
         if (!visual || !block.clientWidth) continue;
         formula.style.zoom = '';
+        block.classList.remove('wrap-equation');
         // KaTeX centers the visual spans, so measure both edges. The
         // accessible MathML and the TeX annotation remain untouched.
         const rects = [...visual.children]
@@ -55,10 +84,15 @@
           .map(span => span.getBoundingClientRect())
           .filter(rect => rect.width);
         if (!rects.length) continue;
-        const width = Math.max(...rects.map(rect => rect.right)) -
+        let width = Math.max(...rects.map(rect => rect.right)) -
           Math.min(...rects.map(rect => rect.left));
         const available = block.clientWidth - 4;
-        if (width > available && available > 0) formula.style.zoom = String(available / width);
+        if (width <= available || available < 1) continue;
+        if (visual.querySelector('wbr')) {
+          block.classList.add('wrap-equation');
+          width = Math.max(...rects.map(rect => rect.width));
+        }
+        if (width > available) formula.style.zoom = String(available / width);
       }
     }
     new ResizeObserver(() => fitEquations()).observe(article);

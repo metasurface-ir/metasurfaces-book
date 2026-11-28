@@ -253,7 +253,8 @@ def build_theme():
 
 def assemble(full=False):
     rollout = yaml.safe_load((THEME / 'rollout.yml').read_text(encoding='utf-8'))
-    selected = set(rollout['chapters'])
+    full = full or rollout['chapters'] == 'all'
+    selected = set() if full else set(rollout['chapters'])
     if rollout.get('shared'):
         selected.add(None)
     if PUBLISH.exists():
@@ -278,7 +279,8 @@ def assemble(full=False):
                 shutil.copyfile(notebook_source / filename, target)
         info = read_json(edition / 'build-info.json')
         info['theme'] = 'just-the-docs'
-        info['themed_chapters'] = list(range(1, 11)) if full else rollout['chapters']
+        info['themed_chapters'] = sorted({row['number'] for row in rows
+                                          if row['number'] is not None and (full or row['number'] in selected)})
         write(edition / 'build-info.json', json.dumps(info, indent=2) + '\n')
     print(f'Publication files: {PUBLISH}', flush=True)
 
