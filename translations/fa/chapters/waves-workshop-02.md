@@ -4,7 +4,7 @@
 
 برای تابش از محیط با ضریب شکست بزرگ‌تر، پیش‌بینی کنید وقتی زاویه از زاویۀ بحرانی می‌گذرد چه اتفاقی می‌افتد. میدان را در آن سوی مرز ببینید و افت آن را با توان عبوری عمود بر مرز مقایسه کنید. سپس در زاویۀ بروسترِ قطبش p، توان بازتابی دو قطبش را با هم بسنجید. روابط این آزمایش در [بخش ۲.۱۲](waves-section-12.md) آمده‌اند.
 
-<a href="../interactives/chapter02-workshop-2.html?lang=fa" target="_blank" rel="noopener">باز کردن کارگاه ۲ در زبانۀ جدید</a>
+<a href="https://metasurface-ir.github.io/metasurfaces-book/fa/interactives/chapter02-workshop-2.html?lang=fa" target="_blank" rel="noopener">باز کردن کارگاه ۲ در زبانۀ جدید</a>
 
 :::{iframe} ../interactives/chapter02-workshop-2.html?lang=fa
 :width: 100%

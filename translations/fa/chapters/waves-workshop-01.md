@@ -4,7 +4,7 @@
 
 با حالت خطی ۴۵ درجه شروع کنید و فقط فاز را تغییر دهید. چه فاز و دامنه‌هایی مسیر نوک میدان را دایره‌ای می‌کنند؟ بعد فاز را ثابت نگه دارید و یکی از دامنه‌ها را تغییر دهید. تغییر شکل بیضی و نسبت محور کوچک به محور بزرگ آن را با کمک [بخش ۲.۱۰](waves-section-10.md) توضیح دهید.
 
-<a href="../interactives/chapter02-workshop-1.html?lang=fa" target="_blank" rel="noopener">باز کردن کارگاه ۱ در زبانۀ جدید</a>
+<a href="https://metasurface-ir.github.io/metasurfaces-book/fa/interactives/chapter02-workshop-1.html?lang=fa" target="_blank" rel="noopener">باز کردن کارگاه ۱ در زبانۀ جدید</a>
 
 :::{iframe} ../interactives/chapter02-workshop-1.html?lang=fa
 :width: 100%
