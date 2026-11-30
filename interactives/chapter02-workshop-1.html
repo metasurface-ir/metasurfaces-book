@@ -8,16 +8,23 @@
   <style>
     body {
       margin: 0;
-      line-height: 1.55;
+      line-height: 1.35;
+      font-size: .9rem;
+      --accent: light-dark(#17558c, #82bfff);
+      --accent-text: light-dark(#fff, #111b30);
+      --accent-mild: light-dark(#edf2f8, #303347);
+      --plot-x: light-dark(#2175c5, #6caaf1);
+      --plot-y: light-dark(#11818b, #4bc5ce);
+      --orbit: light-dark(#b85916, #ec984f);
     }
 
     .polarization-workshop {
       box-sizing: border-box;
       display: grid;
-      gap: 1rem;
-      max-inline-size: 71rem;
+      gap: .45rem;
+      max-inline-size: 52rem;
       margin-inline: auto;
-      padding: .75rem;
+      padding: .125rem .5rem .3rem;
     }
 
     .polarization-workshop h1,
@@ -30,12 +37,12 @@
     }
 
     .polarization-workshop h1 {
-      font-size: clamp(1.42rem, 3vw, 1.95rem);
+      font-size: 1.25rem;
       letter-spacing: -.025em;
     }
 
     .polarization-workshop h2 {
-      font-size: 1rem;
+      font-size: .88rem;
     }
 
     .polarization-workshop p,
@@ -44,8 +51,19 @@
     }
 
     .polarization-workshop header {
-      display: grid;
-      gap: .32rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+    }
+
+    html[data-embedded] .polarization-workshop h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
 
     .polarization-controls,
@@ -61,8 +79,8 @@
 
     .polarization-controls {
       display: grid;
-      gap: .85rem;
-      padding: .9rem;
+      gap: .45rem;
+      padding: .4rem .55rem;
     }
 
     .polarization-buttons {
@@ -78,8 +96,8 @@
       background: var(--surface, #fff);
       border: 1px solid var(--line, #dce0e9);
       border-radius: .4rem;
-      padding: .36rem .7rem;
-      min-height: 2.35rem;
+      padding: .22rem .55rem;
+      min-height: 1.95rem;
       cursor: pointer;
     }
 
@@ -101,7 +119,7 @@
     .parameter-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .7rem 1.1rem;
+      gap: .25rem .7rem;
     }
 
     .parameter-list label,
@@ -117,7 +135,7 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      font-size: .9rem;
+      font-size: .81rem;
     }
 
     .polarization-workshop output,
@@ -130,35 +148,35 @@
       accent-color: var(--accent, #5043a5);
       width: 100%;
       min-inline-size: 0;
-      min-height: 1.7rem;
+      min-height: 1.2rem;
       margin: 0;
       cursor: pointer;
     }
 
     .polarization-view {
       display: grid;
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      gap: .75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .45rem;
       align-items: stretch;
     }
 
     .polarization-plot {
       display: grid;
       align-content: start;
-      gap: .35rem;
-      padding: .75rem;
+      gap: .2rem;
+      padding: .35rem .45rem;
     }
 
     .polarization-plot svg {
       display: block;
       width: 100%;
-      height: auto;
+      height: clamp(8.25rem, 27vw, 11.6rem);
       background: var(--surface, #fff);
       border-radius: .35rem;
     }
 
     .polarization-plot figcaption {
-      font-size: .84rem;
+      font-size: .73rem;
     }
 
     .polarization-plot .axis {
@@ -173,7 +191,7 @@
 
     .polarization-plot text {
       font-family: system-ui, sans-serif;
-      font-size: 11px;
+      font-size: 13px;
       fill: var(--muted, #566176);
     }
 
@@ -186,17 +204,29 @@
       stroke-width: 2.6;
     }
 
-    .polarization-plot .trajectory { stroke: var(--accent, #5043a5); }
+    .polarization-plot .trajectory { stroke: var(--orbit); }
     .polarization-plot .component-x { stroke: var(--plot-x, #285fa6); }
     .polarization-plot .component-y { stroke: var(--plot-y, #188375); stroke-dasharray: 5 3; }
 
     .polarization-plot .field-vector {
       stroke: var(--accent, #5043a5);
       stroke-width: 1.6;
-      opacity: .7;
+      opacity: .9;
     }
 
-    .polarization-plot .field-tip { fill: var(--accent, #5043a5); }
+    .polarization-plot .field-tip {
+      fill: var(--ink);
+      stroke: var(--surface);
+      stroke-width: 1.5;
+    }
+
+    .polarization-plot .projection {
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+    }
+
+    .polarization-plot .projection-x { stroke: var(--plot-x); }
+    .polarization-plot .projection-y { stroke: var(--plot-y); }
 
     .polarization-plot .time-cursor {
       stroke: var(--muted, #566176);
@@ -211,18 +241,18 @@
       display: grid;
       grid-template-columns: auto 1fr;
       align-items: end;
-      gap: .65rem;
-      margin-block: .1rem .25rem;
+      gap: .5rem;
+      margin: 0;
     }
 
     .polarization-readouts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-      gap: .55rem;
+      grid-template-columns: 1fr 1.75fr 1fr 1fr 1.25fr;
+      gap: .4rem;
     }
 
     .polarization-readouts > div {
-      padding: .65rem .75rem;
+      padding: .32rem .5rem;
     }
 
     .polarization-readouts dt {
@@ -236,7 +266,7 @@
     }
 
     .polarization-check {
-      padding: .8rem .9rem;
+      padding: .3rem .55rem;
     }
 
     .polarization-check ol {
@@ -257,16 +287,42 @@
       margin-block-start: .35rem;
     }
 
-    @media (max-width: 42rem) {
-      .polarization-view {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .workshop-footer {
+      display: grid;
+      gap: .3rem .6rem;
+      align-items: start;
     }
 
-    @media (max-width: 35rem) {
-      .parameter-list {
-        grid-template-columns: minmax(0, 1fr);
+    .source-credit { font-size: .74rem; }
+
+    @media (min-width: 41rem) {
+      .polarization-controls {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr);
+        align-items: end;
       }
+      .polarization-controls > h2 { grid-column: 1 / -1; }
+      .workshop-footer { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    }
+    .source-credit a { color: var(--accent); }
+
+    @media (max-width: 36rem) {
+      .polarization-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 29rem) {
+      .polarization-plot svg { height: 8.15rem; }
+      .polarization-plot svg text { font-size: 17px; }
+      .polarization-readouts > div:nth-child(2) { grid-column: span 2; }
+      .polarization-readouts dt { font-size: .73rem; }
+      #field-controls {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .parameter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .parameter-list label:last-child { grid-column: 1 / -1; }
     }
   </style>
   <script src="./chapter02-workshop-1.js" defer></script>
@@ -275,31 +331,12 @@
   <main class="polarization-workshop" id="polarization-workshop">
     <header>
       <h1 data-text="heading">Explore polarization</h1>
-      <p data-text="intro">Combine two perpendicular electric-field components and follow the tip of the resulting vector over a cycle.</p>
-    </header>
-
-    <section class="polarization-controls" aria-labelledby="field-controls">
-      <h2 id="field-controls" data-text="controls">Field settings</h2>
       <div class="polarization-buttons">
         <button type="button" data-preset="linear" data-text="presetLinear" aria-pressed="true">Linear at 45°</button>
         <button type="button" data-preset="circular" data-text="presetCircular" aria-pressed="false">Circular</button>
         <button type="button" data-preset="elliptical" data-text="presetElliptical" aria-pressed="false">Tilted ellipse</button>
       </div>
-      <div class="parameter-list">
-        <label for="amplitude-x">
-          <span class="parameter-label"><span data-text="amplitudeX">Horizontal amplitude Aₓ</span><output for="amplitude-x" id="amplitude-x-value" dir="ltr">0.70</output></span>
-          <input id="amplitude-x" type="range" min="0" max="1" step="0.01" value="0.7">
-        </label>
-        <label for="amplitude-y">
-          <span class="parameter-label"><span data-text="amplitudeY">Vertical amplitude Aᵧ</span><output for="amplitude-y" id="amplitude-y-value" dir="ltr">0.70</output></span>
-          <input id="amplitude-y" type="range" min="0" max="1" step="0.01" value="0.7">
-        </label>
-        <label for="phase">
-          <span class="parameter-label"><span data-text="phase">Phase of Eᵧ relative to Eₓ</span><output for="phase" id="phase-value" dir="ltr">0.00π</output></span>
-          <input id="phase" type="range" min="-1" max="1" step="0.01" value="0">
-        </label>
-      </div>
-    </section>
+    </header>
 
     <div class="polarization-view">
       <figure class="polarization-plot">
@@ -319,6 +356,8 @@
           <text x="131" y="39">1</text>
           <text x="122" y="227">−1</text>
           <path class="trajectory" id="ellipse-path"></path>
+          <line class="projection projection-x" id="projection-x" x1="150" y1="129" y2="129"></line>
+          <line class="projection projection-y" id="projection-y"></line>
           <line class="field-vector" id="field-vector" x1="150" y1="129"></line>
           <circle class="field-tip" id="field-tip" r="4.2"></circle>
         </svg>
@@ -352,13 +391,6 @@
           <circle class="current-x" id="current-x" r="4"></circle>
           <circle class="current-y" id="current-y" r="2.8"></circle>
         </svg>
-        <div class="playback">
-          <button type="button" id="play" data-text="play">Play</button>
-          <label for="time">
-            <span class="parameter-label"><span data-text="time">Time as a fraction of the period</span><output for="time" id="time-value" dir="ltr">0.16</output></span>
-            <input id="time" type="range" min="0" max="1" step="0.001" value="0.16">
-          </label>
-        </div>
       </figure>
     </div>
 
@@ -370,19 +402,47 @@
       <div><dt data-text="rotation">Rotation in this view</dt><dd id="rotation"></dd></div>
     </dl>
 
-    <section class="polarization-check" aria-labelledby="try-fields">
-      <h2 id="try-fields" data-text="tryHeading">Try it</h2>
-      <ol>
-        <li data-text="tryCircle">Start from the 45° line. Change the relative phase to +0.5π while keeping both amplitudes equal. Compare the line and circle ratios.</li>
-        <li data-text="tryRotate">With the same amplitudes, compare phases of +0.5π and −0.5π. Describe what changes in the time traces and the vector’s rotation.</li>
-      </ol>
-      <details>
-        <summary data-text="checkpoint">Check the axis ratio for unequal components</summary>
-        <p data-text="answer">Set Aₓ = 0.80, Aᵧ = 0.40 and δ = +0.5π. The principal axes are x and y and the minor-to-major ratio is 0.50. The textbook’s reciprocal convention reports a major-to-minor axial ratio of 2.00.</p>
-      </details>
+    <section class="polarization-controls" aria-labelledby="field-controls">
+      <h2 id="field-controls" data-text="controls">Field settings</h2>
+      <div class="parameter-list">
+        <label for="amplitude-x">
+          <span class="parameter-label"><span data-text="amplitudeX">Horizontal amplitude Aₓ</span><output for="amplitude-x" id="amplitude-x-value" dir="ltr">0.70</output></span>
+          <input id="amplitude-x" type="range" min="0" max="1" step="0.01" value="0.7">
+        </label>
+        <label for="amplitude-y">
+          <span class="parameter-label"><span data-text="amplitudeY">Vertical amplitude Aᵧ</span><output for="amplitude-y" id="amplitude-y-value" dir="ltr">0.70</output></span>
+          <input id="amplitude-y" type="range" min="0" max="1" step="0.01" value="0.7">
+        </label>
+        <label for="phase">
+          <span class="parameter-label"><span data-text="phase">Phase of Eᵧ relative to Eₓ</span><output for="phase" id="phase-value" dir="ltr">0.00π</output></span>
+          <input id="phase" type="range" min="-1" max="1" step="0.01" value="0">
+        </label>
+      </div>
+      <div class="playback">
+        <button type="button" id="play" data-text="play">Play</button>
+        <label for="time">
+          <span class="parameter-label"><span data-text="time">Time as a fraction of the period</span><output for="time" id="time-value" dir="ltr">0.16</output></span>
+          <input id="time" type="range" min="0" max="1" step="0.001" value="0.16">
+        </label>
+      </div>
     </section>
 
-    <p><a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/" data-text="source">Activity inspiration · Open-Photonics, Electromagnetic Theory for Photonics</a></p>
+    <div class="workshop-footer">
+      <details class="polarization-check">
+        <summary data-text="tryHeading">Try it</summary>
+        <p data-text="intro">Combine two perpendicular electric-field components and follow the tip of the resulting vector over a cycle.</p>
+        <ol>
+          <li data-text="tryCircle">Start from the 45° line. Change the relative phase to +0.5π while keeping both amplitudes equal. Compare the line and circle ratios.</li>
+          <li data-text="tryRotate">With the same amplitudes, compare phases of +0.5π and −0.5π. Describe what changes in the time traces and the vector’s rotation.</li>
+        </ol>
+        <details>
+          <summary data-text="checkpoint">Check the axis ratio for unequal components</summary>
+          <p data-text="answer">Set Aₓ = 0.80, Aᵧ = 0.40 and δ = +0.5π. The principal axes are x and y and the minor-to-major ratio is 0.50. The textbook’s reciprocal convention reports a major-to-minor axial ratio of 2.00.</p>
+        </details>
+      </details>
+
+      <p class="source-credit"><a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#24polarisation-and-power" data-text="source">Activity inspiration · Open-Photonics, Electromagnetic Theory for Photonics</a></p>
+    </div>
   </main>
 </body>
 </html>

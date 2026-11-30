@@ -78,6 +78,9 @@
   const playButton = document.getElementById('play');
   const fieldVector = document.getElementById('field-vector');
   const fieldTip = document.getElementById('field-tip');
+  const projectionX = document.getElementById('projection-x');
+  const projectionY = document.getElementById('projection-y');
+  if (window.parent !== window) document.documentElement.dataset.embedded = '';
   const timeCursor = document.getElementById('time-cursor');
   const xMarker = document.getElementById('current-x');
   const yMarker = document.getElementById('current-y');
@@ -143,6 +146,11 @@
     const traceX = 40 + 314 * fraction;
     fieldVector.setAttribute('x2', tipX);
     fieldVector.setAttribute('y2', tipY);
+    projectionX.setAttribute('x2', tipX);
+    projectionY.setAttribute('x1', tipX);
+    projectionY.setAttribute('x2', tipX);
+    projectionY.setAttribute('y1', 129);
+    projectionY.setAttribute('y2', tipY);
     fieldTip.setAttribute('cx', tipX);
     fieldTip.setAttribute('cy', tipY);
     timeCursor.setAttribute('x1', traceX);
@@ -223,17 +231,20 @@
     updateCursor(timeInput.valueAsNumber);
   });
 
+  function play() {
+    playing = true;
+    playButton.textContent = text.pause;
+    animationId = requestAnimationFrame(animate);
+  }
+
   playButton.addEventListener('click', () => {
     if (playing) pause();
-    else {
-      playing = true;
-      playButton.textContent = text.pause;
-      animationId = requestAnimationFrame(animate);
-    }
+    else play();
   });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
   });
   updateField();
+  if (!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) play();
 })();
