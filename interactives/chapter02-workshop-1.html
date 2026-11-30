@@ -58,7 +58,8 @@
       gap: .4rem;
     }
 
-    html[data-embedded] .polarization-workshop h1 {
+    html[data-embedded] .polarization-workshop h1,
+    #field-controls {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -170,7 +171,7 @@
     .polarization-plot svg {
       display: block;
       width: 100%;
-      height: clamp(8.25rem, 27vw, 11.6rem);
+      height: clamp(8.25rem, 27vw, 11.15rem);
       background: var(--surface, #fff);
       border-radius: .35rem;
     }
@@ -300,7 +301,6 @@
         grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr);
         align-items: end;
       }
-      .polarization-controls > h2 { grid-column: 1 / -1; }
       .workshop-footer { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     }
     .source-credit a { color: var(--accent); }
@@ -314,13 +314,6 @@
       .polarization-plot svg text { font-size: 17px; }
       .polarization-readouts > div:nth-child(2) { grid-column: span 2; }
       .polarization-readouts dt { font-size: .73rem; }
-      #field-controls {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
       .parameter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .parameter-list label:last-child { grid-column: 1 / -1; }
     }
@@ -441,7 +434,7 @@
         </details>
       </details>
 
-      <p class="source-credit"><a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#24polarisation-and-power" data-text="source">Activity inspiration · Open-Photonics, Electromagnetic Theory for Photonics</a></p>
+      <p class="source-credit"><a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#24polarisation-and-power" data-text="source">Activity inspiration · Open-Photonics, Chapter 2</a></p>
     </div>
   </main>
 </body>
