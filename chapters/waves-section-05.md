@@ -160,6 +160,14 @@ $$
 
 These relations matter because the unit cell's **subwavelength condition** usually refers to the effective wavelength inside the medium, not just the free-space wavelength. On a high-permittivity substrate, the effective wavelength decreases, so the resonant dimensions must be chosen smaller as well.
 
+```{figure} ../assets/chapter-02/open-photonics-plane-wave.svg
+:alt: The electric and magnetic fields of a plane wave are perpendicular to each other and to the propagation direction. The same optical frequency gives shorter wavelengths in silica and silicon than in air.
+
+**Transverse fields and wavelength in a dielectric.** The upper panel shows a wave traveling along $+z$, with $\mathbf{E}$ and $\mathbf{H}$ in phase. In the lower panel, light at approximately $193.4\,\mathrm{THz}$ has wavelengths of $1550$, $1073$, and $446\,\mathrm{nm}$ in air, silica, and silicon, respectively. Follow one crest to the next in each medium to see how $\lambda=\lambda_0/n$ changes while the frequency stays fixed.
+
+Reproduced unchanged from [Figure 2.1 in *Electromagnetic Theory for Photonics*](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#fig-2-1). © 2026 the Open-Photonics authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+```
+
 ### 2.5.3 The plane-wave phasor representation
 
 Microwave frequency-domain analysis represents sinusoidal fields with phasors. The source book uses $e^{j\omega t}$. The real field corresponding to a vector phasor, $\mathbf E(z)$, is:

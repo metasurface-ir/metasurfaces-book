@@ -47,6 +47,14 @@ At oblique incidence, the fields depend on their polarization relative to the **
 - **Perpendicular polarization (TE or s):** the electric field $\mathbf E$ is perpendicular to the incidence plane, along $\hat{\mathbf a}_y$.
 - **Parallel polarization (TM or p):** the magnetic field $\mathbf H$ is perpendicular to the incidence plane, while the electric field lies within it.
 
+```{figure} ../assets/chapter-02/open-photonics-fresnel-polarizations.svg
+:alt: Silicon-to-silica rays at 15 degrees of incidence and 38.5 degrees of refraction, with electric field out of the incidence plane for TE and in it for TM.
+
+**TE and TM at a silicon–silica interface.** Both inputs refract at approximately $38.5^\circ$ for the same $15^\circ$ incidence. At that angle the reflected power fractions are about $24.7\%$ for TE and $10.4\%$ for TM. The ray directions follow Snell’s law, and the two power fractions follow from the Fresnel coefficients below.
+
+Reproduced unchanged from [Figure 2.3 in *Electromagnetic Theory for Photonics*](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#fig-2-3). © 2026 the Open-Photonics authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+```
+
 ### 2.12.4 Fresnel coefficients
 
 Applying the boundary conditions to tangential $\mathbf E$ and $\mathbf H$ gives the Fresnel reflection and transmission coefficients.
@@ -92,6 +100,16 @@ $$
 $$
 
 No power passes into the second medium and all incident power is reflected. The field in medium 2 becomes an **evanescent wave**, decaying exponentially along the interface normal, $+z$, while propagating along the surface, $+x$.
+
+```{figure} ../assets/chapter-02/open-photonics-total-internal-reflection.svg
+:alt: Three incidence regimes at a silicon–silica boundary, a plot of evanescent amplitude decay length versus angle for three interfaces, and TE and TM reflection phase curves.
+
+**Crossing the critical angle.** The upper panels show partial transmission, a grazing transmitted ray at the threshold, and an evanescent field at $55^\circ$. The lower panels compare amplitude decay lengths and show how reflection phase varies with angle. In panel (c), the source defines the reflected TM basis with the opposite sign to this lesson’s $\Gamma_{\mathrm{TM}}$. Multiplying the plotted TM coefficient by $-1$ converts between the bases and leaves the power reflectance unchanged.
+
+Reproduced unchanged from [Figure 2.4 in *Electromagnetic Theory for Photonics*](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#fig-2-4). © 2026 the Open-Photonics authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+```
+
+Sweep the incidence angle and compare TE and TM in [Chapter 2 Workshop 2](waves-workshop-02.md).
 
 ::::{admonition} Booklet example: TE oblique incidence
 :class: book-exercise

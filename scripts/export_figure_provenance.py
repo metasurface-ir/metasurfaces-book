@@ -11,6 +11,12 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+# Original Open-Photonics artwork is separately credited in assets/chapter-02/README.md.
+OPEN_PHOTONICS_FIGURES = {
+    ROOT / 'assets/chapter-02/open-photonics-plane-wave.svg',
+    ROOT / 'assets/chapter-02/open-photonics-fresnel-polarizations.svg',
+    ROOT / 'assets/chapter-02/open-photonics-total-internal-reflection.svg',
+}
 
 
 def inventory():
@@ -27,7 +33,7 @@ def inventory():
                     cell_index=i, tags=cell.get('metadata', {}).get('tags', [])))
     rows = []
     for path in sorted((ROOT/'assets').glob('chapter-*/*')):
-        if path.suffix not in ('.png', '.svg'): continue
+        if path.suffix not in ('.png', '.svg') or path in OPEN_PHOTONICS_FIGURES: continue
         # Git normalizes editable SVG line endings across Windows/Linux.
         raw = (path.read_text(encoding='utf-8').encode('utf-8')
                if path.suffix == '.svg' else path.read_bytes())

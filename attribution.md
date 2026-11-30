@@ -32,6 +32,8 @@ Write original explanations, cite primary scientific sources and verify bibliogr
 
 Chapter 7 restores the instructor booklet’s complete reading and five worked problems from pages 174–202 in both languages, with separately documented scientific edits. Chapter 8 restores the booklet reading and six worked problems from pages 204–242 in both languages, with scientific edits documented in the source coverage record. Chapter 9 restores the reading and five worked problems from booklet pages 244–270 in both languages, with scientific edits recorded in the coverage record. The original schematic of the Chapter 8 space–time modulation figure is credited near the figure. The source rights reservation above applies.
 
+Chapter 2 includes three original Open-Photonics illustrations by Kithmin Ramaweera and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each caption links to the source. The figure record lists original files, credits and hashes. The two workshops use new code and credit the activities that inspired them. [Chapter 2 figure record](https://github.com/metasurface-ir/metasurfaces-book/blob/main/assets/chapter-02/README.md)
+
 (reuse-citation)=
 ## Cite a reproducible version
 

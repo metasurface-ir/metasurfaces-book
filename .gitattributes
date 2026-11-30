@@ -3,3 +3,4 @@
 *.yml text eol=lf
 *.py text eol=lf
 *.ipynb text eol=lf
+assets/chapter-02/open-photonics-*.svg text eol=lf whitespace=-blank-at-eol
