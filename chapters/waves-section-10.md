@@ -257,3 +257,4 @@ $$
 
 For linear input this becomes Malus's law; for a normalized circular state it is $1/2$ for every analyzer angle. These are coherent, fully polarized models. A single Jones vector does not represent unpolarized or partially coherent light. Chapter [5](05-metasurface-synthesis.md) builds ideal Jones transformations; a physical element still needs conversion and leakage data.
 
+In [Workshop 1](waves-workshop-01.md), vary the relative phase and watch the two field components trace the polarization ellipse.

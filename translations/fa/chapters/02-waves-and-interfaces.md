@@ -25,3 +25,8 @@ description: زبان موج، قطبش، شرایط مرزی و توان را �
 - [۲.۱۴ شرایط مرزی تعمیم‌یافته (GSTC)](waves-section-14.md)
 - [۲.۱۵ ماتریس پراکندگی و پارامترهای S در فراسطوح](waves-section-15.md)
 - [۲.۱۶ مدل‌سازی مدار معادل (Equivalent Circuit Modeling) در فراسطوح](waves-section-16.md)
+
+## کارگاه‌های فصل ۲
+
+- [کارگاه ۱ — قطبش](waves-workshop-01.md)
+- [کارگاه ۲ — نور در مرز دو محیط](waves-workshop-02.md)

@@ -432,6 +432,16 @@
       "route": "waves-section-16"
     },
     {
+      "source": "chapters/waves-workshop-01.md",
+      "translation": "translations/fa/chapters/waves-workshop-01.md",
+      "route": "waves-workshop-01"
+    },
+    {
+      "source": "chapters/waves-workshop-02.md",
+      "translation": "translations/fa/chapters/waves-workshop-02.md",
+      "route": "waves-workshop-02"
+    },
+    {
       "source": "chapters/unit-cell-section-01.md",
       "translation": "translations/fa/chapters/unit-cell-section-01.md",
       "route": "unit-cell-section-01"

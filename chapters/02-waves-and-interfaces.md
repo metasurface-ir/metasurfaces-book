@@ -24,3 +24,8 @@ We follow the instructor-supplied booklet in its original section order, retaini
 - [2.14 Generalized sheet transition conditions (GSTCs)](waves-section-14.md)
 - [2.15 Scattering matrices and S-parameters in metasurfaces](waves-section-15.md)
 - [2.16 Equivalent-circuit modeling of metasurfaces](waves-section-16.md)
+
+## Chapter 2 workshops
+
+- [Workshop 1 — Polarization](waves-workshop-01.md)
+- [Workshop 2 — Light at an interface](waves-workshop-02.md)

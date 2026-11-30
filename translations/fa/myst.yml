@@ -64,6 +64,8 @@ project:
     - file: chapters/waves-section-14.md
     - file: chapters/waves-section-15.md
     - file: chapters/waves-section-16.md
+    - file: chapters/waves-workshop-01.md
+    - file: chapters/waves-workshop-02.md
     - file: chapters/02-waves-guide.md
     - file: chapters/02-waves-review.md
     - file: labs/02-waves-lab.md

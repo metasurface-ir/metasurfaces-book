@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 2 Workshop 2 · Light at a dielectric interface</title>
+  <link rel="stylesheet" href="./chapter02-workshops.css">
+  <style>
+    #interface-workshop {
+      max-inline-size: 65rem;
+      margin-inline: auto;
+      padding: clamp(0.75rem, 3vw, 1.5rem);
+      display: grid;
+      gap: 1rem;
+    }
+    #interface-workshop, #interface-workshop * { box-sizing: border-box; }
+    #interface-workshop :is(h1, h2, p, figure, dl, dd) { margin: 0; }
+    #interface-workshop h1 { font-size: clamp(1.5rem, 4.2vw, 2rem); line-height: 1.25; }
+    #interface-workshop h2 { font-size: 1.05rem; }
+    #interface-workshop .intro { display: grid; gap: 0.38rem; }
+    #interface-workshop .panel {
+      background: var(--side);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding: clamp(0.65rem, 2vw, 1rem);
+      min-inline-size: 0;
+      display: grid;
+      gap: 0.68rem;
+    }
+    #interface-workshop .controls,
+    #interface-workshop .lower-plots { display: grid; gap: 0.85rem; }
+    #interface-workshop .controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+    #interface-workshop .lower-plots { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+    #interface-workshop .controls label { display: grid; gap: 0.3rem; font-size: 0.9rem; }
+    #interface-workshop .reading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      column-gap: 0.5rem;
+    }
+    #interface-workshop :is(output, .numeral) { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+    #interface-workshop input[type="range"] { margin: 0; inline-size: 100%; min-block-size: 1.8rem; accent-color: var(--accent); }
+    #interface-workshop .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.42rem; }
+    #interface-workshop button {
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.45rem;
+      font: inherit;
+      font-size: 0.87rem;
+      padding: 0.35rem 0.62rem;
+      min-height: 2rem;
+      cursor: pointer;
+    }
+    #interface-workshop button:hover:not(:disabled) { border-color: var(--accent); }
+    #interface-workshop button[aria-pressed="true"] { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+    #interface-workshop button:disabled { color: var(--muted); opacity: 0.68; cursor: default; }
+    #interface-workshop :is(button, input, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    #interface-workshop .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.9rem), 1fr));
+      gap: 0.5rem;
+    }
+    #interface-workshop .results > div {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      padding: 0.58rem 0.7rem;
+    }
+    #interface-workshop dt,
+    #interface-workshop figcaption,
+    #interface-workshop .caption { color: var(--muted); font-size: 0.83rem; }
+    #interface-workshop dd { font-weight: 650; }
+    #interface-workshop canvas {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+    #interface-workshop figure { display: grid; gap: 0.38rem; }
+    #interface-workshop .field-legend {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    #interface-workshop .field-legend::before {
+      content: "";
+      inline-size: 3.5rem;
+      block-size: 0.5rem;
+      border-radius: 2rem;
+      background: linear-gradient(to right, var(--field-negative), var(--surface), var(--field-positive));
+      border: 1px solid var(--line);
+    }
+    #interface-workshop .key { display: inline-flex; align-items: center; gap: 0.28rem; white-space: nowrap; }
+    #interface-workshop .key::before {
+      content: "";
+      inline-size: 0.9rem;
+      block-size: 0.22rem;
+      border-radius: 0.5rem;
+      background: var(--key-color);
+    }
+    #interface-workshop .secondary { color: var(--muted); }
+    #interface-workshop .regime { color: var(--accent); font-weight: 650; }
+    #interface-workshop ol { margin: 0; padding-inline-start: 1.3rem; }
+    #interface-workshop summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    #interface-workshop details p { padding-block-start: 0.35rem; }
+  </style>
+  <script src="./chapter02-workshop-2.js" defer></script>
+</head>
+<body>
+  <main id="interface-workshop">
+    <header class="intro">
+      <h1 data-fa="نور در مرز دو دی‌الکتریک">Light at a dielectric interface</h1>
+      <p data-fa="زاویه و قطبشِ موج فرودی را تغییر دهید و ببینید میدان، مسیر پرتوها و توان بازتابی چطور با هم تغییر می‌کنند.">Change the incidence angle and polarization to see how the field, ray directions, and reflected power respond together.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title" data-fa="شرایط برخورد">Incidence settings</h2>
+      <div class="actions">
+        <button type="button" id="polar-te" aria-pressed="true">s (TE)</button>
+        <button type="button" id="polar-tm" aria-pressed="false">p (TM)</button>
+        <button type="button" id="preset-silica" data-fa="سیلیسیم به سیلیکا">Silicon to silica</button>
+        <button type="button" id="preset-air" data-fa="سیلیسیم به هوا">Silicon to air</button>
+        <button type="button" id="swap-media" data-fa="جابه‌جایی دو محیط">Swap media</button>
+      </div>
+      <div class="controls">
+        <label>
+          <span class="reading">
+            <span data-fa="ضریب شکست محیط فرودی">Incident index</span>
+            <output id="incident-index-value" for="incident-index">3.476</output>
+          </span>
+          <input id="incident-index" type="range" min="1" max="4" value="3.476" step="0.001">
+        </label>
+        <label>
+          <span class="reading">
+            <span data-fa="ضریب شکست محیط دوم">Far-side index</span>
+            <output id="transmission-index-value" for="transmission-index">1.444</output>
+          </span>
+          <input id="transmission-index" type="range" min="1" max="4" value="1.444" step="0.001">
+        </label>
+        <label>
+          <span class="reading">
+            <span data-fa="زاویهٔ فرود نسبت به خط عمود">Angle from the normal</span>
+            <output id="incidence-value" for="incidence">30°</output>
+          </span>
+          <input id="incidence" type="range" min="0" max="89.9" step="0.1" value="30">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" id="select-brewster" data-fa="قطبش TM در زاویهٔ بروستر">TM at Brewster’s angle</button>
+        <button type="button" id="select-critical" data-fa="رفتن به زاویهٔ بحرانی">Go to the critical angle</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="field-title">
+      <div class="reading">
+        <h2 id="field-title" data-fa="میدان در دو سوی مرز">Field on both sides of the interface</h2>
+        <button type="button" id="pause-field" data-fa="مکث نمایش">Pause animation</button>
+      </div>
+      <figure>
+        <canvas class="field-view" id="field-view" width="768" height="368" role="img" aria-describedby="field-caption"></canvas>
+        <figcaption id="field-caption">
+          <span id="field-component" class="numeral">E<sub>y</sub></span>
+          <span data-fa="در قطبش جاری، نسبت به دامنهٔ میدان الکتریکی مماسِ موج فرودی. میدان بالای مرز از جمع موج فرودی و بازتابی به دست می‌آید. میدان پایین مرز از ضریب عبور فرسنل به دست می‌آید. نمایش زمانی کند شده و مقیاس مکانی بر پایهٔ طول موج خلأ ۱۵۵۰ نانومتر است.">for the selected polarization, normalized to the incident tangential electric field. The upper half combines the incident and reflected waves. The lower half shows the transmitted field. Time is slowed down and distances use a vacuum wavelength of 1550 nm.</span>
+        </figcaption>
+      </figure>
+      <div class="field-legend caption" dir="ltr">−2 &nbsp; 0 &nbsp; +2</div>
+      <div class="regime" id="regime" role="status" aria-live="polite"></div>
+      <p id="cutoff-note" class="caption" hidden data-fa="در زاویهٔ بحرانی، مؤلفهٔ مماسِ میدان الکتریکیِ عبوری برای TM به صفر می‌رسد و مؤلفهٔ عمود بر مرز باقی می‌ماند.">At the critical angle the transmitted TM field has zero tangential electric component and retains a normal component.</p>
+      <dl class="results">
+        <div><dt data-fa="توان بازتابی R">Reflected power R</dt><dd class="numeral" id="reflection-value">—</dd></div>
+        <div><dt data-fa="توان عبوری در راستای عمود T">Normal transmitted power T</dt><dd class="numeral" id="transmission-value">—</dd></div>
+        <div><dt data-fa="زاویهٔ بحرانی">Critical angle</dt><dd class="numeral" id="critical-value">—</dd></div>
+        <div><dt data-fa="زاویهٔ بروستر برای TM">TM Brewster angle</dt><dd class="numeral" id="brewster-value">—</dd></div>
+        <div><dt data-fa="عمق افت دامنه تا ۱/e">1/e amplitude depth</dt><dd class="numeral" id="decay-value">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="lower-plots">
+      <section class="panel" aria-labelledby="ray-title">
+        <h2 id="ray-title" data-fa="جهت پرتوها">Ray directions</h2>
+        <figure>
+          <canvas id="ray-view" width="520" height="290" role="img" aria-describedby="ray-caption"></canvas>
+          <figcaption id="ray-caption">
+            <span class="key" style="--key-color: var(--plot-x)" data-fa="فرودی">Incident</span>
+            <span class="key" style="--key-color: var(--plot-y)" data-fa="بازتابی">Reflected</span>
+            <span class="key" style="--key-color: var(--plot-z)" data-fa="عبوری">Transmitted</span>
+            <span data-fa="پهنای هر پرتو، سهم توان آن را نشان می‌دهد. سایهٔ کاهنده در محیط دوم، میدان میرا را نشان می‌دهد.">Ray widths indicate power fractions. Fading color in the far medium represents an evanescent field.</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="panel" aria-labelledby="reflectance-title">
+        <h2 id="reflectance-title" data-fa="توان بازتابی بر حسب زاویهٔ فرود">Reflectance versus incidence angle</h2>
+        <figure>
+          <canvas id="reflection-view" width="520" height="290" role="img" aria-describedby="reflectance-caption"></canvas>
+          <figcaption id="reflectance-caption">
+            <span class="key" style="--key-color: var(--plot-x)">TE</span>
+            <span class="key" style="--key-color: var(--plot-y)">TM</span>
+            <span data-fa="نقطه، تنظیم فعلی را نشان می‌دهد. خط‌های عمودی نقطه‌چین جای زاویه‌های بحرانی و بروستر را مشخص می‌کنند.">The dot marks your setting. Dashed lines mark the critical and Brewster angles.</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="test-title">
+      <h2 id="test-title" data-fa="پیش‌بینی خود را بیازمایید">Test a prediction</h2>
+      <ol>
+        <li data-fa="برای سیلیسیم و سیلیکا، زاویه را از ۲۰ تا ۳۰ درجه بالا ببرید. نزدیک زاویهٔ بحرانی، توان عبوری و جهت پرتو چه تغییری می‌کند؟">With silicon and silica selected, sweep from 20° to 30°. Watch how the transmitted power and ray direction change around the critical angle.</li>
+        <li data-fa="دکمهٔ بروستر را بزنید و به پرتو بازتابی نگاه کنید. در همان زاویه، قطبش را به TE تغییر دهید و نمودار را مقایسه کنید.">Use the Brewster button and inspect the reflection. At that same angle, switch to TE and compare the curve and field.</li>
+      </ol>
+      <details>
+        <summary data-fa="پاسخ را ببینید">Reveal the explanation</summary>
+        <p data-fa="در زاویهٔ بحرانی، موج عبوری در امتداد مرز حرکت می‌کند و توانی در راستای عمود از مرز نمی‌گذرد. بالاتر از این زاویه، میدان محیط دوم در راستای عمود میراست. در زاویهٔ بروستر فقط بازتاب TM صفر می‌شود و مؤلفهٔ TE همچنان بازتاب دارد.">At the critical angle the refracted wave runs along the interface, so it carries zero normal power. At higher angles its field decays into the far medium. At Brewster’s angle TM reflection vanishes, while TE reflection remains.</p>
+      </details>
+      <p class="secondary caption" data-fa="این مدل یک موج صفحه‌ای و مرزی تخت بین دو دی‌الکتریک همسانگرد، غیرمغناطیسی و بی‌اتلاف را بررسی می‌کند.">The model uses one plane wave at a flat interface between isotropic, nonmagnetic, lossless dielectrics.</p>
+      <p class="caption">
+        <span data-fa="ایدهٔ آموزشی از">Teaching inspiration from</span>
+        <a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/" target="_blank" rel="noopener noreferrer">Open-Photonics, Ch. 2</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
