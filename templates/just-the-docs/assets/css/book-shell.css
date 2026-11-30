@@ -236,3 +236,15 @@ html[lang=en] .chapter-body :is(code,pre) { font-family: "IBM Plex Mono", Consol
 
 /* Keep absolutely positioned KaTeX accessibility labels inside the table's scroll container. */
 .chapter-body .table-wrapper { position: relative; }
+
+/* Put the controls and both plots near the top of the polarization lesson. */
+:root .main:has(.polarization-workshop-frame) .main-content-wrap { padding-block-start: .55rem; }
+.main:has(.polarization-workshop-frame) .breadcrumb-nav,
+.main:has(.polarization-workshop-frame) .lesson-title > a { display: none; }
+.main:has(.polarization-workshop-frame) .lesson-title { padding-block-end: .3rem; margin-block-end: .3rem; }
+.main:has(.polarization-workshop-frame) .lesson-title h1 {
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  margin: 0;
+}
+.chapter-body .polarization-workshop-frame { margin: 0; }
+.chapter-body .polarization-workshop-frame iframe { border: 0; }

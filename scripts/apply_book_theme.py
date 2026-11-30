@@ -194,7 +194,12 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             actions = []
             if children:
                 actions.append((children[0]['route'], 'شروع مطالعه' if lang == 'fa' else 'Start reading'))
-            if chapter == 3:
+            if chapter == 2:
+                actions.extend((
+                    ('waves-workshop-01', 'کارگاه ۱ — قطبش' if lang == 'fa' else 'Workshop 1 — Polarization'),
+                    ('waves-workshop-02', 'کارگاه ۲ — مرز دو محیط' if lang == 'fa' else 'Workshop 2 — Light at an interface'),
+                ))
+            elif chapter == 3:
                 actions.append((WORKSHOP, 'کارگاه فراسطوح فصل ۳' if lang == 'fa' else 'Chapter 3 workshop'))
             lab = next((item for item in children if item['source'].startswith('labs/')), None)
             if lab:
