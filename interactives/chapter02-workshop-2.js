@@ -275,9 +275,8 @@ function drawRays() {
   if (model.normal > 0) {
     arrow(context, center, interfaceY, center + length * model.tangential / farIndex,
       interfaceY + length * model.normal / farIndex, colors.transmission, Math.max(0.8, 5 * model.transmittance));
-  } else {
-    const parallelY = model.cutoff ? interfaceY : interfaceY + 7;
-    arrow(context, center, parallelY, center + width * 0.33, parallelY, colors.transmission, 2);
+  } else if (model.cutoff) {
+    arrow(context, center, interfaceY, center + width * 0.33, interfaceY, colors.transmission, 1.2);
   }
 
   context.fillStyle = colors.ink;
