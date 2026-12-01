@@ -160,7 +160,10 @@ $$
 
 These relations matter because the unit cell's **subwavelength condition** usually refers to the effective wavelength inside the medium, not just the free-space wavelength. On a high-permittivity substrate, the effective wavelength decreases, so the resonant dimensions must be chosen smaller as well.
 
+Compare the spacing of the crests in the [plane-wave figure](#wave-fields-dielectric).
+
 ```{figure} ../assets/chapter-02/open-photonics-plane-wave.svg
+:label: wave-fields-dielectric
 :alt: The electric and magnetic fields of a plane wave are perpendicular to each other and to the propagation direction. The same optical frequency gives shorter wavelengths in silica and silicon than in air.
 
 **Transverse fields and wavelength in a dielectric.** The upper panel shows a wave traveling along $+z$, with $\mathbf{E}$ and $\mathbf{H}$ in phase. In the lower panel, light at approximately $193.4\,\mathrm{THz}$ has wavelengths of $1550$, $1073$, and $446\,\mathrm{nm}$ in air, silica, and silicon, respectively. Follow one crest to the next in each medium to see how $\lambda=\lambda_0/n$ changes while the frequency stays fixed.

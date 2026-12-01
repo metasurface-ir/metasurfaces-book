@@ -3,10 +3,7 @@ layout: default
 ---
 {% assign fa = false %}{% if site.lang == 'fa' %}{% assign fa = true %}{% endif %}
 <header class="{% if page.chapter_home or page.route == '' %}chapter-lead{% else %}lesson-title{% endif %}">
-  {% if page.chapter and page.chapter_home != true %}
-    <a href="{{ page.chapter.href | relative_url }}">{% if fa %}فصل{% else %}Chapter{% endif %} {{ page.chapter.number }}</a>
-  {% endif %}
-  <h1>{{ page.heading | escape }}</h1>
+  <h1>{% if page.section_number %}<span class="section-number">{{ page.section_number }}</span> {% endif %}{{ page.heading | escape }}</h1>
   {% if page.chapter_home and page.actions %}
     <div class="chapter-actions">
     {% for action in page.actions %}
@@ -14,7 +11,6 @@ layout: default
     {% endfor %}
     </div>
   {% endif %}
-  {% if page.notebook %}<a class="btn" href="{{ page.notebook | relative_url }}" download>{% if fa %}دریافت دفترچهٔ ژوپیتر{% else %}Download Jupyter notebook{% endif %}</a>{% endif %}
 </header>
 <div class="chapter-grid{% if page.workshop %} workshop-grid{% endif %}">
   <div class="chapter-flow">

@@ -15,6 +15,7 @@ html { scroll-padding-block-start: calc(var(--top) + 1rem); }
 :root .side-bar { background: var(--side); }
 :root .main { max-width: none; }
 :root .main-header { display: flex; flex-wrap: nowrap; min-height: var(--top); align-items: center; padding-inline: 1.15rem; gap: .85rem; background: var(--surface); border-color: var(--line); }
+:root[data-theme=dark] .main-header { background: var(--surface) !important; color: var(--ink); }
 :root .site-header { height: var(--top); border-color: var(--line); background: var(--side); }
 .site-title { gap: .6rem; display: flex; align-items: center; justify-content: flex-start; font-weight: 640; color: var(--ink); }
 .site-title span { direction: ltr; }
@@ -51,21 +52,22 @@ html { scroll-padding-block-start: calc(var(--top) + 1rem); }
 [dir=rtl] .nav-list .nav-list-item .nav-list .nav-list-item .nav-list-expander { right: 1rem; left: auto; }
 .site-footer,.preview-credit { color: var(--muted); }
 .site-footer a,.main-content a,.search-result-title { color: var(--accent); }
-:root .main-content-wrap { padding: clamp(1rem, 3vw, 2.4rem); }
+:root .main-content-wrap { padding: clamp(.85rem, 2vw, 1.8rem); }
 .lesson-title,.chapter-lead { max-inline-size: 80rem; margin-inline: auto; margin-block-end: 1.6rem; border-bottom: 1px solid var(--line); padding-block-end: .8rem; }
-.lesson-title > a { font-size: .85rem; text-decoration: underline; text-underline-offset: .2rem; }
 .lesson-title h1,.chapter-lead h1 { color: var(--ink); line-height: 1.25; font-size: clamp(1.85rem, 3.5vw, 3.05rem); margin: .45rem 0 .7rem; }
 .chapter-lead { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .75rem; background: linear-gradient(125deg,var(--accent-mild),var(--surface) 88%); }
 .chapter-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1.05rem; }
 .main-content .btn { border: 1px solid var(--line); background: var(--surface); box-shadow: none; text-decoration: none; border-radius: .42rem; }
 .main-content .btn-primary { background: var(--accent); color: var(--accent-text); }
-.chapter-grid { max-inline-size: 80rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.75rem; }
+.chapter-grid { max-inline-size: 86rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(.85rem, 1.8vw, 1.6rem); }
 .chapter-flow,.chapter-body,.local-outline { min-width: 0; }
 .chapter-body { line-height: 1.75; overflow-wrap: break-word; }
+.chapter-body :where(p, li, dd) { text-align: justify; text-align-last: start; }
+html[lang=en] .chapter-body :where(p, li, dd) { hyphens: auto; }
 .chapter-body :is(h2,h3,h4) { color: var(--ink); line-height: 1.45; }
 .chapter-body h2 { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
 .local-outline { background: var(--side); padding: .75rem; border-radius: .5rem; border: 1px solid var(--line); }
-.local-outline h2 { font-family: inherit!important; font-size: .85rem; font-weight: 700; margin: 0 0 .45rem; }
+.local-outline h2 { font-family: inherit !important; font-size: .84rem !important; line-height: 1.5; white-space: nowrap; font-weight: 700; margin: 0 0 .45rem; }
 .local-outline ul { margin: 0; padding: 0; list-style: none; }
 .local-outline li { margin-block: .3rem; line-height: 1.45; font-size: .84rem; }
 .local-outline ul li::before { display: none; }
@@ -79,9 +81,12 @@ html { scroll-padding-block-start: calc(var(--top) + 1rem); }
 .chapter-body figure { margin: 1.3rem 0; }
 .chapter-body img,.chapter-body svg,.chapter-body iframe { max-inline-size: 100%; }
 .chapter-body figcaption { color: var(--muted); font-size: .86rem; margin-block: .7rem; }
+.chapter-body .figure-number { font-weight: 650; }
+.chapter-body :is(.figure-number, .figure-reference) { text-underline-offset: .16em; }
+.chapter-body .figure-anchor { display: block; }
 .chapter-body .overflow-auto,.chapter-body pre { overflow-x: auto; max-width: 100%; }
 .chapter-body .katex-display { direction: ltr; padding-block: .25rem; }
-.chapter-body .katex { direction: ltr; }
+.chapter-body .katex { direction: ltr; unicode-bidi: isolate; font-size: 1.12em; }
 .chapter-body .katex-html { unicode-bidi: isolate; }
 .chapter-body :has(> .katex-display) { max-width: 100%; }
 .chapter-body :is(td,th) { color: var(--ink); background: var(--surface); border-color: var(--line); }
@@ -203,9 +208,9 @@ html { scroll-padding-block-start: calc(var(--top) + 1rem); }
 }
 
 /* Style the semantic blocks emitted by MyST, including their original captions and citations. */
-:root { --math-surface: #f5f4fc; --warning: #fff5e6; --figure-surface: #fbfcff; }
-html[data-theme=dark] { --math-surface: #26253a; --warning: #3d3022; --figure-surface: #212534; }
-.book-equation { margin-block: .85rem; padding: .3rem .4rem; border-radius: .35rem; background: var(--math-surface); }
+:root { --warning: #fff5e6; --figure-surface: #fbfcff; --section-number: #087c86; }
+html[data-theme=dark] { --warning: #3d3022; --figure-surface: #212534; --section-number: #69cbd1; }
+.book-equation { margin-block: .8rem; }
 .chapter-body .myst-admonition :is(div,p):first-child { margin-block-start: 0; }
 .chapter-body .myst-admonition > div:first-child p { font-weight: 700; }
 .chapter-body .myst-admonition-tip,.chapter-body .book-exercise { border-inline-start-color: #27847c; }
@@ -223,6 +228,8 @@ html[lang=en] {
 }
 html[lang=en] .chapter-lead h1,html[lang=en] .lesson-title h1 { font-weight: 700; }
 html[lang=en] .chapter-body :is(h2,h3,h4) { font-weight: 600; }
+html[lang=en] .section-number { color: var(--section-number); }
+html[lang=en] .chapter-body figcaption { font-size: .9rem; }
 html[lang=en] .chapter-lead + .chapter-grid .chapter-body > p:first-of-type {
   font-family: var(--book-heading-font);
   color: var(--muted);
@@ -237,14 +244,11 @@ html[lang=en] .chapter-body :is(code,pre) { font-family: "IBM Plex Mono", Consol
 /* Keep absolutely positioned KaTeX accessibility labels inside the table's scroll container. */
 .chapter-body .table-wrapper { position: relative; }
 
-/* Put the controls and both plots near the top of the polarization lesson. */
-:root .main:has(.polarization-workshop-frame) .main-content-wrap { padding-block-start: .55rem; }
-.main:has(.polarization-workshop-frame) .breadcrumb-nav,
-.main:has(.polarization-workshop-frame) .lesson-title > a { display: none; }
-.main:has(.polarization-workshop-frame) .lesson-title { padding-block-end: .3rem; margin-block-end: .3rem; }
-.main:has(.polarization-workshop-frame) .lesson-title h1 {
-  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+/* Workshops flow with the reading area from the first paint. */
+:root .main-content-wrap:has([data-book-workshop]) { padding-block-start: .55rem; }
+.main-content-wrap:has([data-book-workshop]) .breadcrumb-nav { display: none; }
+.main-content-wrap:has([data-book-workshop]) .lesson-title { padding-block-end: .3rem; margin-block-end: .3rem; }
+.main-content-wrap:has([data-book-workshop]) .lesson-title h1 {
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem) !important;
   margin: 0;
 }
-.chapter-body .polarization-workshop-frame { margin: 0; }
-.chapter-body .polarization-workshop-frame iframe { border: 0; }
