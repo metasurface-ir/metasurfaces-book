@@ -101,16 +101,18 @@ html[data-theme="dark"] #interface-workshop {
 #interface-workshop figcaption,
 #interface-workshop .caption { color: var(--muted); font-size: .74rem; }
 #interface-workshop dd { font-weight: 650; }
+#interface-workshop dt { margin: 0; text-align: start; }
+#interface-workshop dt::after { content: none; }
 #interface-workshop canvas {
   display: block;
   inline-size: 100%;
-  block-size: clamp(6.6rem, 21dvh, 15rem);
+  block-size: clamp(6.6rem, 20dvh, 15rem);
   border: 1px solid var(--line);
   border-radius: .35rem;
   background: var(--surface);
 }
 
-#interface-workshop .field-view { block-size: clamp(6.6rem, 21dvh, 18rem); }
+#interface-workshop .field-view { block-size: clamp(6.6rem, 20dvh, 18rem); }
 #interface-workshop .field-legend,
 #interface-workshop .key {
   display: inline-flex;
@@ -143,7 +145,13 @@ html[data-theme="dark"] #interface-workshop {
 #interface-workshop .workshop-footer a { color: var(--accent); }
 
 @media (max-width: 40rem) {
-  #interface-workshop .results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #interface-workshop .results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .28rem; }
+  #interface-workshop .results > div { padding: .23rem .36rem; }
+  #interface-workshop .field-status {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #interface-workshop .field-status .regime { grid-column: 1 / -1; grid-row: 2; font-size: .8rem; }
   #interface-workshop canvas { block-size: clamp(7rem, 15dvh, 10rem); }
-  #interface-workshop .field-view { block-size: clamp(7.5rem, 17dvh, 12rem); }
+  #interface-workshop .field-view { block-size: clamp(7.5rem, 14.8dvh, 12rem); }
 }

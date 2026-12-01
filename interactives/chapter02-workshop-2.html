@@ -24,6 +24,7 @@
         <button type="button" id="swap-media" data-fa="جابه‌جایی دو محیط">Swap media</button>
         <button type="button" id="select-brewster" data-fa="قطبش TM در زاویهٔ بروستر">TM at Brewster’s angle</button>
         <button type="button" id="select-critical" data-fa="رفتن به زاویهٔ بحرانی">Go to the critical angle</button>
+        <button type="button" id="pause-field" data-fa="مکث نمایش">Pause animation</button>
       </div>
       <div class="controls">
         <label>
@@ -51,17 +52,14 @@
     </section>
 
     <section class="panel" aria-labelledby="field-title">
-      <div class="reading">
+      <div class="reading field-status">
         <h2 id="field-title" data-fa="میدان در دو سوی مرز">Field on both sides of the interface</h2>
-        <button type="button" id="pause-field" data-fa="مکث نمایش">Pause animation</button>
+        <div class="regime" id="regime" role="status" aria-live="polite" data-fa="بازتاب کلی داخلی · میدان میرا">Total internal reflection · evanescent field</div>
+        <div class="field-legend caption" dir="ltr">−2 &nbsp; 0 &nbsp; +2</div>
       </div>
       <figure>
         <canvas class="field-view" id="field-view" width="768" height="368" role="img" aria-describedby="field-caption"></canvas>
       </figure>
-      <div class="reading field-status">
-        <div class="regime" id="regime" role="status" aria-live="polite" data-fa="بازتاب کلی داخلی · میدان میرا">Total internal reflection · evanescent field</div>
-        <div class="field-legend caption" dir="ltr">−2 &nbsp; 0 &nbsp; +2</div>
-      </div>
     </section>
 
     <dl class="results">

@@ -155,6 +155,7 @@ def figure_key(match):
 
 def link_figures(content, rows, base, lang):
     """Keep authored figure numbers and give unnumbered figures chapter labels."""
+    tags = BeautifulSoup('', 'lxml')
     figures = []
     reserved = set()
     for row in rows:
@@ -182,12 +183,11 @@ def link_figures(content, rows, base, lang):
             label = f'شکل {number.translate(DIGITS)}' if lang == 'fa' else f'Figure {number}'
         else:
             label = match[0]
-        soup = caption.find_parent('article').parent
         anchor = f'figure-{key[0]}-{key[1]}{key[2]}'
-        link = soup.new_tag('a', href=f'#{anchor}')
+        link = tags.new_tag('a', href=f'#{anchor}')
         link['class'] = 'figure-number'
         link.string = label
-        marker = soup.new_tag('span', id=anchor)
+        marker = tags.new_tag('span', id=anchor)
         marker['class'] = 'figure-anchor'
         caption.parent.insert(0, marker)
         existing_number = caption.find('a', href=f'#{caption.parent.get("id")}')
@@ -216,7 +216,7 @@ def link_figures(content, rows, base, lang):
                 references = targets.get(figure_key(match), [])
                 if len(references) != 1:
                     continue
-                link = article.parent.new_tag('a', href=references[0])
+                link = tags.new_tag('a', href=references[0])
                 link['class'] = 'figure-reference'
                 link.string = match[0]
                 text.insert_before(text[position:match.start()])

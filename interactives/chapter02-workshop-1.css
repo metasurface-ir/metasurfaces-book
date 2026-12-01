@@ -164,7 +164,7 @@
   direction: ltr;
   display: block;
   width: 100%;
-  height: clamp(8.25rem, 28.5dvh, 17rem);
+  height: clamp(8.25rem, 34dvh, 19rem);
   background: var(--surface, #fff);
   border-radius: .35rem;
 }
@@ -239,7 +239,7 @@
   margin: 0;
 }
 
-.polarization-readouts {
+.polarization-workshop .polarization-readouts {
   display: grid;
   grid-template-columns: 1fr 1.75fr 1fr 1fr 1.25fr;
   gap: .4rem;
@@ -249,7 +249,9 @@
   padding: .32rem .5rem;
 }
 
-.polarization-readouts dt {
+.polarization-workshop dt {
+  margin: 0;
+  text-align: start;
   color: var(--muted, #566176);
   font-size: .8rem;
 }
@@ -259,6 +261,8 @@
   font-weight: 650;
   overflow-wrap: anywhere;
 }
+
+.polarization-workshop dt::after { content: none; }
 
 .polarization-check {
   padding: .3rem .55rem;
@@ -300,7 +304,7 @@
 .source-credit a { color: var(--accent); }
 
 @media (max-width: 36rem) {
-  .polarization-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .polarization-workshop .polarization-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 29rem) {
