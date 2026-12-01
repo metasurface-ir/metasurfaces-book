@@ -75,9 +75,6 @@ html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::be
 html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::marker {
   color: var(--muted);
 }
-html[lang=fa] .main-content-wrap:has(.workshop-body) {
-  --book-heading-font: "B Nazanin", BNazanin, Vazirmatn, Tahoma, serif;
-}
 .chapter-body :is(h2,h3,h4) { color: var(--ink); line-height: 1.45; }
 .chapter-body h2 { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
 .local-outline { background: var(--side); padding: .75rem; border-radius: .5rem; border: 1px solid var(--line); }
