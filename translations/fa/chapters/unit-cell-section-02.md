@@ -40,13 +40,27 @@ $$
 :::
 
 ```{figure} ../assets/chapter-03/source-geometries.svg
+:label: resonator-geometries
 :alt: پچ، دیسک، صلیب، حلقه شکاف‌دار و دیپل روی زیرلایه، همراه با نشانه‌گذاری شکاف و مسیر جریان.
 
 شکل ۳.۲ الف. پنج گزینه برای متااتم؛ محل شکاف و مسیر جریان، نقش خازنی و سلفی را به شکل مفهومی نشان می‌دهند، نه مقدار مدار استخراج‌شده را.
 ```
 
+:::{iframe} ../interactives/meta-atom-3d.html?lang=fa&gallery=resonators
+:width: 100%
+:class: meta-atom-3d-frame
+:title: پنج شکل تشدیدگر را سه‌بعدی ببینید
+:::
+
 ```{figure} ../assets/chapter-03/source-pb.svg
+:label: rotated-meta-atoms
 :alt: سه مستطیل هم‌اندازه روی زیرلایه با زاویه‌های صفر، چهل‌وپنج و نود درجه.
 
 شکل ۳.۲ ب. ابعاد ثابت است و فقط زاویه تغییر می‌کند. رابطه فاز هندسی مربوط به کانال قطبش دایروی تبدیل‌شده است.
 ```
+
+:::{iframe} ../interactives/meta-atom-3d.html?lang=fa&gallery=rotation
+:width: 100%
+:class: meta-atom-3d-frame
+:title: چرخش المان روی زیرلایه را سه‌بعدی ببینید
+:::

@@ -64,6 +64,20 @@ html { scroll-padding-block-start: calc(var(--top) + 1rem); }
 .chapter-body { line-height: 1.75; overflow-wrap: break-word; }
 .chapter-body :where(p, li, dd) { text-align: justify; text-align-last: start; }
 html[lang=en] .chapter-body :where(p, li, dd) { hyphens: auto; }
+/* Native list markers honor RTL placement and authored start/value attributes. */
+html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol {
+  list-style: persian outside;
+  padding-inline: 1.65em 0;
+}
+html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::before {
+  content: none;
+}
+html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::marker {
+  color: var(--muted);
+}
+html[lang=fa] .main-content-wrap:has(.workshop-body) {
+  --book-heading-font: "B Nazanin", BNazanin, Vazirmatn, Tahoma, serif;
+}
 .chapter-body :is(h2,h3,h4) { color: var(--ink); line-height: 1.45; }
 .chapter-body h2 { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
 .local-outline { background: var(--side); padding: .75rem; border-radius: .5rem; border: 1px solid var(--line); }

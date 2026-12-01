@@ -30,6 +30,11 @@ WAVE_WORKSHOPS = {
     'waves-workshop-01': 'chapter02-workshop-1',
     'waves-workshop-02': 'chapter02-workshop-2',
 }
+ATOM_VIEWER = 'meta-atom-3d'
+ATOM_GALLERIES = {
+    'foundations-section-02': {'meta-atom-gallery': 'foundations'},
+    'unit-cell-section-02': {'resonator-geometries': 'resonators', 'rotated-meta-atoms': 'rotation'},
+}
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 FIGURE_LABEL = re.compile(r'(?<!\w)(?:Figure|شکل)\s+(\d+)[.٫–-](\d+)([a-z]|\s+(?:الف|ب))?(?!\w)', re.I)
 
@@ -63,7 +68,12 @@ def nav_rows(toc, files):
                 else:
                     chapter_number = chapter
                 row = dict(route=route, nav_title=title, parent_route=parent,
-                           number=chapter_number, chapter_root=bool(match and parent is None), source=filename)
+                           number=chapter_number, chapter_root=bool(match and parent is None),
+                           source=filename)
+                # MyST must export these pages for existing lab links. The
+                # published chapter navigation omits them and their search rows.
+                if chapter_number is not None and filename.endswith('.ipynb'):
+                    row['hidden'] = True
             else:
                 route = {1: 'orientation', 2: 'computational-investigations'}[position]
                 row = dict(route=route, nav_title=title, parent_route=parent, number=None, group=True)
@@ -76,22 +86,26 @@ def nav_rows(toc, files):
     return rows
 
 
-def inline_wave_workshop(edition, lang, name, article):
+def read_interactive(edition, lang, name):
     source = edition / 'interactives' / f'{name}.html'
-    workshop = BeautifulSoup(source.read_bytes(), 'lxml', from_encoding='utf-8').main
-    if workshop is None or article.iframe is None:
-        raise ValueError(f'Missing workshop markup for {name}')
-    workshop.name = 'div'
-    workshop['data-book-workshop'] = ''
-    workshop['lang'] = lang
+    interactive = BeautifulSoup(source.read_bytes(), 'lxml', from_encoding='utf-8').main
+    if interactive is None:
+        raise ValueError(f'Missing interactive markup for {name}')
+    interactive.name = 'div'
+    interactive['lang'] = lang
     if lang == 'fa':
-        for node in workshop.select('[data-fa]'):
+        if interactive.has_attr('data-fa-label'):
+            interactive['aria-label'] = interactive['data-fa-label']
+        for node in interactive.select('[data-fa]'):
             node.string = node['data-fa']
-        for node in workshop.select('[data-fa-label]'):
+        for node in interactive.select('[data-fa-label]'):
             node['aria-label'] = node['data-fa-label']
-    placeholder = article.iframe.find_parent('figure') or article.iframe
+    return interactive
+
+
+def remove_frame(frame):
+    placeholder = frame.find_parent('figure') or frame
     placeholder.decompose()
-    return str(workshop)
 
 
 def extract(edition, lang, route, routes):
@@ -143,7 +157,31 @@ def extract(edition, lang, route, routes):
         frame['class'] = ['workshop-frame']
         frame['loading'] = 'eager'
     article['class'] = classes
-    embedded = inline_wave_workshop(edition, lang, WAVE_WORKSHOPS[route], article) if route in WAVE_WORKSHOPS else ''
+    embedded = ''
+    if route in WAVE_WORKSHOPS:
+        workshop = read_interactive(edition, lang, WAVE_WORKSHOPS[route])
+        workshop['data-book-workshop'] = ''
+        remove_frame(article.iframe)
+        embedded = str(workshop)
+    if route in ATOM_GALLERIES:
+        for label, gallery in ATOM_GALLERIES[route].items():
+            viewer = read_interactive(edition, lang, ATOM_VIEWER)
+            viewer['data-gallery'] = gallery
+            viewer['role'] = 'region'
+            for node in viewer.select('[id]'):
+                node['id'] = f'{label}-{node["id"]}'
+            canvas = viewer.canvas
+            canvas['aria-describedby'] = ' '.join(f'{label}-{ref}' for ref in canvas['aria-describedby'].split())
+            figure = article.find('figure', id=label)
+            image = figure.find('img', recursive=False)
+            details = soup.new_tag('details', attrs={'class': 'atom-static-gallery'})
+            summary = soup.new_tag('summary')
+            summary.string = 'نمای دوبعدی شکل' if lang == 'fa' else 'Original 2D figure'
+            details.append(summary)
+            image.insert_before(viewer, details)
+            details.append(image.extract())
+        for frame in article.select('iframe[src*="meta-atom-3d.html"]'):
+            remove_frame(frame)
     return title, outline, article, embedded
 
 
@@ -164,7 +202,9 @@ def link_figures(content, rows, base, lang):
         if chapter is None or article is None:
             continue
         for caption in article.select('figure.fig-figure > figcaption:first-of-type'):
-            text = next((node for node in caption.strings if node.strip()), '')
+            figure_href = f'#{caption.parent.get("id")}'
+            text = next((node for node in caption.strings
+                         if node.strip() and not node.find_parent('a', href=figure_href)), '')
             match = FIGURE_LABEL.match(text)
             key = figure_key(match) if match else None
             if key:
@@ -191,11 +231,13 @@ def link_figures(content, rows, base, lang):
         marker['class'] = 'figure-anchor'
         caption.parent.insert(0, marker)
         existing_number = caption.find('a', href=f'#{caption.parent.get("id")}')
-        if existing_number:
-            existing_number.replace_with(link, ' · ')
-        elif match:
+        if match:
+            if existing_number:
+                existing_number.decompose()
             text.insert_before(link)
             text.replace_with(text[match.end():])
+        elif existing_number:
+            existing_number.replace_with(link, ' · ')
         else:
             text_parent = text.parent if text else caption
             text_parent.insert(0, ' · ')
@@ -268,7 +310,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
     write(stage / '_config.yml', yaml.safe_dump(config, allow_unicode=True))
     write(stage / 'assets' / 'workshop-outline.json', json.dumps(workshop_outline(edition, lang), ensure_ascii=False))
 
-    real_rows = [row for row in rows if not row.get('group')]
+    real_rows = [row for row in rows if not (row.get('group') or row.get('hidden'))]
     positions = {row['route']: i for i, row in enumerate(real_rows)}
     by_route = {row['route']: row for row in rows}
     for order, row in enumerate(rows, 1):
@@ -280,20 +322,23 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             'route': route, 'permalink': f'/{route}/' if route else '/',
             'nav_order': order, 'has_toc': bool(row.get('group')),
             'render_with_liquid': False, 'outline': outline, 'workshop': route == WORKSHOP,
-            'chapter_home': row.get('chapter_root', False), 'wave_workshop': WAVE_WORKSHOPS.get(route),
+            'chapter_home': row.get('chapter_root', False),
+            'interactive': ATOM_VIEWER if route in ATOM_GALLERIES else WAVE_WORKSHOPS.get(route),
             'legacy': legacy.get(route, {}), 'shared_anchors': shared_anchors.get(route, []),
         }
         if lang == 'en' and (number := re.match(r'^\d+(?:\.\d+)+(?=\s)', title)):
             attrs['section_number'] = number[0]
             attrs['heading'] = title[number.end():].lstrip()
         parent = row['parent_route']
-        if parent is not None:
+        if row.get('hidden'):
+            attrs.update(nav_exclude=True, search_exclude=True)
+        elif parent is not None:
             attrs['parent'] = labels[parent]
             grandparent = by_route[parent]['parent_route']
             if grandparent is not None:
                 attrs['grand_parent'] = labels[grandparent]
         if row.get('chapter_root'):
-            children = [item for item in rows if item['parent_route'] == route]
+            children = [item for item in real_rows if item['parent_route'] == route]
             actions = []
             if children:
                 actions.append((children[0]['route'], 'شروع مطالعه' if lang == 'fa' else 'Start reading'))
