@@ -1,0 +1,90 @@
+.atom-viewer {
+  display: grid;
+  gap: .55rem;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.atom-viewer .atom-options,
+.atom-viewer .atom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.atom-viewer .atom-controls { column-gap: .85rem; }
+.atom-viewer[data-gallery=foundations] [data-galleries]:not([data-galleries~=foundations]),
+.atom-viewer[data-gallery=resonators] [data-galleries]:not([data-galleries~=resonators]),
+.atom-viewer[data-gallery=rotation] [data-galleries]:not([data-galleries~=rotation]) { display: none; }
+.atom-viewer button {
+  min-block-size: 2rem;
+  padding: .2rem .64rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.atom-viewer button[aria-pressed=true] {
+  background: #136c73;
+  border-color: #136c73;
+  color: #fff;
+}
+
+.atom-viewer :is(button, canvas):focus-visible {
+  outline: 2px solid #289ba0;
+  outline-offset: 3px;
+}
+
+.atom-viewer .atom-scene {
+  position: relative;
+  border-radius: .65rem;
+  background: radial-gradient(ellipse at 38% 30%, #254e74, #162e4b 57%, #0c1e35 100%);
+}
+
+.atom-viewer canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(14rem, 45vw, 23rem);
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+.atom-viewer canvas:active { cursor: grabbing; }
+.atom-viewer .atom-zoom {
+  position: absolute;
+  inset: auto .65rem .65rem auto;
+  display: flex;
+  gap: .3rem;
+}
+
+.atom-viewer .atom-zoom button {
+  min-inline-size: 2rem;
+  padding: .2rem;
+  border-color: #4a6b8a;
+  background: #142a43;
+  color: #eff6fd;
+  font-size: 1rem;
+}
+
+.atom-viewer .atom-layers button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.atom-viewer .atom-layers button[aria-pressed=false] { opacity: .6; text-decoration: line-through; }
+.atom-viewer .atom-swatch { inline-size: .75rem; block-size: .75rem; border-radius: .2rem; background: #87bddd; }
+.atom-viewer [data-layer=element] .atom-swatch { background: #d9a854; }
+.atom-viewer[data-cell=post] [data-layer=element] .atom-swatch { background: #5ab9bc; }
+.atom-viewer p { margin: 0; }
+.atom-viewer :is(.atom-note, .atom-credit) { color: var(--muted); font-size: .8rem; }
+.atom-static-gallery img { display: block; max-inline-size: 100%; margin-block-start: .45rem; }

@@ -38,13 +38,27 @@ A single resonance does not guarantee useful full-circle phase coverage at high 
 :::
 
 ```{figure} ../assets/chapter-03/source-geometries.svg
+:label: resonator-geometries
 :alt: Patch, disk, cross, split ring and dipole resting on dielectric slabs, with gap and current-path annotations.
 
 Figure 3.2a. Five possible meta-atoms. Gap and current-path annotations identify conceptual capacitive and inductive regions, not extracted circuit values.
 ```
 
+:::{iframe} ../interactives/meta-atom-3d.html?gallery=resonators
+:width: 100%
+:class: meta-atom-3d-frame
+:title: Explore five resonator shapes in 3D
+:::
+
 ```{figure} ../assets/chapter-03/source-pb.svg
+:label: rotated-meta-atoms
 :alt: Identical rectangular elements on a substrate rotated through zero, forty-five and ninety degrees.
 
 Figure 3.2b. Fixed dimensions, different rotation angles. The geometric-phase relation applies to the converted circular-polarization channel.
 ```
+
+:::{iframe} ../interactives/meta-atom-3d.html?gallery=rotation
+:width: 100%
+:class: meta-atom-3d-frame
+:title: Explore the in-plane rotation in 3D
+:::

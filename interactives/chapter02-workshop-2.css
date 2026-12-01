@@ -9,16 +9,15 @@
   --plot-x: #2175c5;
   --plot-y: #11818b;
   --plot-z: #b85916;
-  --field-positive: #bb551b;
-  --field-negative: #195da0;
+  --field-zero: #142a43;
+  --field-positive: #e56452;
+  --field-negative: #278ac3;
 }
 
 html[data-theme="dark"] #interface-workshop {
   --plot-x: #82bfff;
   --plot-y: #4bc5ce;
   --plot-z: #ec984f;
-  --field-positive: #f0a166;
-  --field-negative: #72aaf0;
 }
 
 #interface-workshop, #interface-workshop * { box-sizing: border-box; }
@@ -126,7 +125,7 @@ html[data-theme="dark"] #interface-workshop {
 #interface-workshop .field-legend::before {
   inline-size: 3rem;
   block-size: .45rem;
-  background: linear-gradient(to right, var(--field-negative), var(--surface), var(--field-positive));
+  background: linear-gradient(to right, var(--field-negative), var(--field-zero), var(--field-positive));
   border: 1px solid var(--line);
 }
 #interface-workshop .key::before {

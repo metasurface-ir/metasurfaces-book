@@ -75,9 +75,7 @@ const farInput = document.getElementById('transmission-index');
 const angleInput = document.getElementById('incidence');
 const fieldCanvas = document.getElementById('field-view');
 const fieldContext = fieldCanvas.getContext('2d');
-let fieldImage, realField, imagField;
-const fieldWidthMicrometers = 1.84;
-const lengthPerPixel = fieldWidthMicrometers / fieldCanvas.width;
+let fieldImage, realField, imagField, fieldWidthMicrometers, lengthPerPixel;
 const colorCanvas = document.createElement('canvas');
 colorCanvas.width = colorCanvas.height = 1;
 const colorContext = colorCanvas.getContext('2d', { willReadFrequently: true });
@@ -108,8 +106,9 @@ function readColors() {
     te: get('--plot-x', '#5043a5'),
     tm: get('--plot-y', '#0e7e79'),
     transmission: get('--plot-z', '#b06023'),
-    positive: get('--field-positive', '#ac5d20'),
-    negative: get('--field-negative', '#5043a5'),
+    fieldZero: get('--field-zero', '#142a43'),
+    positive: get('--field-positive', '#e56452'),
+    negative: get('--field-negative', '#278ac3'),
   };
 
   function rgb(color) {
@@ -118,13 +117,18 @@ function readColors() {
     colorContext.fillRect(0, 0, 1, 1);
     return colorContext.getImageData(0, 0, 1, 1).data;
   }
-  const neutral = rgb(colors.surface);
+  const neutral = rgb(colors.fieldZero);
   const positive = rgb(colors.positive);
   const negative = rgb(colors.negative);
   palette = Array.from({ length: 257 }, (_, index) => {
     const strength = Math.abs(index - 128) / 128;
     const peak = index < 128 ? negative : positive;
-    return [0, 1, 2].map(channel => Math.round(neutral[channel] + strength * (peak[channel] - neutral[channel])));
+    const colorWeight = Math.min(1, strength / .72);
+    const highlight = Math.max(0, (strength - .72) / .28) * .55;
+    return [0, 1, 2].map(channel => {
+      const shade = neutral[channel] + colorWeight * (peak[channel] - neutral[channel]);
+      return Math.round(shade + highlight * (255 - shade));
+    });
   });
 }
 
@@ -132,6 +136,9 @@ function sampleField() {
   // Sample the field with square spatial pixels. Change the visible depth as
   // the available plot height changes while keeping the horizontal scale.
   const displayWidth = Math.max(1, fieldCanvas.clientWidth);
+  // Show several wavelengths at once without changing the model wavelength.
+  fieldWidthMicrometers = Math.max(5.5, Math.min(16, displayWidth * .017));
+  lengthPerPixel = fieldWidthMicrometers / fieldCanvas.width;
   const newHeight = Math.max(2, Math.round(fieldCanvas.width * fieldCanvas.clientHeight / displayWidth));
   if (!fieldImage || fieldCanvas.height !== newHeight) {
     fieldCanvas.height = newHeight;
@@ -190,37 +197,66 @@ function drawField() {
 
   const width = fieldCanvas.clientWidth;
   const height = fieldCanvas.clientHeight;
-  const middle = height / 2;
   fieldContext.save();
   fieldContext.setTransform(fieldCanvas.width / width, 0, 0, fieldCanvas.height / height, 0, 0);
   fieldContext.direction = 'ltr';
-  fieldContext.strokeStyle = colors.ink;
-  fieldContext.lineWidth = 1.5;
-  fieldContext.beginPath();
-  fieldContext.moveTo(0, middle);
-  fieldContext.lineTo(width, middle);
-  fieldContext.stroke();
-
-  fieldContext.fillStyle = colors.surface;
-  fieldContext.fillRect(6, 6, 86, 21);
-  fieldContext.fillRect(6, middle + 6, 86, 21);
-  fieldContext.fillStyle = colors.ink;
-  fieldContext.font = '13px system-ui, sans-serif';
-  fieldContext.fillText('n₁ = ' + indexNumber.format(incidentIndex), 10, 21);
-  fieldContext.fillText('n₂ = ' + indexNumber.format(farIndex), 10, middle + 21);
-
-  // A 250 nm scale is drawn with the same length-per-pixel as the field.
-  const scaleWidth = width * 0.25 / fieldWidthMicrometers;
-  const anchor = width - 10;
-  const label = number.format(250) + translate(' nm', ' نانومتر');
-  const labelWidth = Math.max(scaleWidth, fieldContext.measureText(label).width);
-  fieldContext.fillStyle = colors.surface;
-  fieldContext.fillRect(anchor - labelWidth - 6, height - 29, labelWidth + 12, 24);
-  fieldContext.fillStyle = colors.ink;
-  fieldContext.fillRect(anchor - scaleWidth, height - 10, scaleWidth, 2);
-  fieldContext.textAlign = 'right';
-  fieldContext.fillText(label, anchor, height - 14);
+  drawFieldAnnotations(fieldContext, width, height);
   fieldContext.restore();
+}
+
+function drawFieldAnnotations(context, width, height) {
+  const center = width / 2, middle = height / 2;
+  const ink = '#f2f7ff', background = '#0b1c31e8';
+  const font = persian ? 'Vazirmatn, Tahoma, sans-serif' : 'system-ui, sans-serif';
+  context.font = '11px ' + font;
+  context.textBaseline = 'middle';
+
+  function label(text, x, y, align = 'left', color = ink) {
+    const box = context.measureText(text).width + 8;
+    const left = align === 'left' ? x : x - box;
+    context.fillStyle = background;
+    context.fillRect(left, y - 7, box, 14);
+    context.fillStyle = color;
+    context.fillText(text, left + 4, y);
+  }
+
+  line(context, 0, middle, width, middle, '#ebf4ff96');
+  line(context, center, 0, center, height, '#ebf4ff75', 1, [3, 4]);
+  label('n₁ = ' + indexNumber.format(incidentIndex), 6, 11);
+  label('n₂ = ' + indexNumber.format(farIndex), 6, middle + 12);
+  label('λ₁ = ' + number.format(Math.round(1000 * wavelengthMicrometers / incidentIndex)) +
+    translate(' nm', ' نانومتر'), 6, height - 11);
+
+  const length = middle * .69;
+  const dx = length * Math.sin(angle * degrees), dy = length * Math.cos(angle * degrees);
+  arrow(context, center - dx, middle - dy, center, middle, background, 4);
+  arrow(context, center - dx, middle - dy, center, middle, ink, 1.5);
+  label(translate('Incident', 'فرودی'), center - dx - 7, Math.max(13, middle - dy - 7), 'right');
+  if (model.reflectance > 1e-8) {
+    arrow(context, center, middle, center + dx, middle - dy, background, 4);
+    arrow(context, center, middle, center + dx, middle - dy, ink, 1.5);
+    label(translate('Reflected', 'بازتابی') + ' ' + percentNumber.format(model.reflectance),
+      center + dx + 7, Math.max(13, middle - dy - 7));
+  }
+  if (model.attenuation || model.cutoff) {
+    const color = '#91e5c4';
+    const endpoint = center + Math.min(width * .14, 58);
+    arrow(context, center, middle + 3, endpoint, middle + 3, color, 1.4);
+    label(model.attenuation ? translate('Evanescent', 'میدان میرا') : translate('Grazing', 'مماس بر مرز'),
+      endpoint + 6, middle + 13, 'left', color);
+  } else if (model.transmittance > 1e-8) {
+    const tx = center + length * model.tangential / farIndex;
+    const ty = middle + length * model.normal / farIndex;
+    arrow(context, center, middle, tx, ty, background, 4);
+    arrow(context, center, middle, tx, ty, ink, 1.5);
+    label(translate('Transmitted', 'عبوری'), tx + 7, ty);
+  }
+
+  const right = width - 11;
+  const bar = width * .50 / fieldWidthMicrometers;
+  label(number.format(500) + translate(' nm', ' نانومتر'), right + 4, height - 22, 'right');
+  line(context, right - bar, height - 9, right, height - 9, background, 4);
+  line(context, right - bar, height - 9, right, height - 9, ink, 1.5);
 }
 
 function getDiagram(canvas) {

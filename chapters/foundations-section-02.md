@@ -30,8 +30,14 @@ $$
 Increasing effective capacitance with approximately fixed inductance lowers the resonance frequency. Geometry, substrate, radiation, loss, and coupling determine whether this approximation is accurate; it is not a universal formula for every element.
 
 ```{figure} ../assets/chapter-01/meta-atom-gallery.svg
+:label: meta-atom-gallery
 :alt: Substrate-supported elements: original schematic of a strip, split ring, unequal-arm cross and dielectric post; arrows mark the ring gap and a possible circulating current.
 
 Conceptual building blocks, without assigned dimensions or calculated device performance. The arrows are illustrative, not simulated field data.
 ```
 
+:::{iframe} ../interactives/meta-atom-3d.html
+:width: 100%
+:class: meta-atom-3d-frame
+:title: Explore the meta-atoms in 3D
+:::

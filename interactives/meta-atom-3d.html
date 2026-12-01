@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta-atoms in 3D</title>
+  <link rel="stylesheet" href="./chapter02-workshops.css">
+  <link rel="stylesheet" href="./meta-atom-3d.css">
+  <script defer src="./meta-atom-3d.js"></script>
+</head>
+<body>
+  <main class="atom-viewer" data-gallery="foundations" aria-label="Meta-atom geometry viewer" data-fa-label="نمایش سه‌بعدی هندسهٔ المان‌های فراسطح">
+    <div class="atom-options" role="group" aria-label="Unit cell" data-fa-label="سلول واحد">
+      <button type="button" data-cell="strip" data-galleries="foundations" aria-pressed="true" data-fa="نوار فلزی">Metal strip</button>
+      <button type="button" data-cell="patch" data-galleries="resonators" aria-pressed="false" data-fa="پچ مربعی">Square patch</button>
+      <button type="button" data-cell="disk" data-galleries="resonators" aria-pressed="false" data-fa="دیسک">Disk</button>
+      <button type="button" data-cell="ring" data-galleries="foundations resonators" aria-pressed="false" data-fa="حلقهٔ شکاف‌دار">Split ring</button>
+      <button type="button" data-cell="cross" data-galleries="foundations resonators" aria-pressed="false" data-fa="صلیب نامتقارن">Unequal-arm cross</button>
+      <button type="button" data-cell="post" data-galleries="foundations" aria-pressed="false" data-fa="ستون دی‌الکتریک">Dielectric post</button>
+      <button type="button" data-cell="dipole" data-galleries="resonators" aria-pressed="false" data-fa="دوقطبی">Dipole</button>
+      <button type="button" data-cell="angle-0" data-galleries="rotation" aria-pressed="false" data-fa="۰°">0°</button>
+      <button type="button" data-cell="angle-45" data-galleries="rotation" aria-pressed="false" data-fa="۴۵°">45°</button>
+      <button type="button" data-cell="angle-90" data-galleries="rotation" aria-pressed="false" data-fa="۹۰°">90°</button>
+    </div>
+    <div class="atom-scene">
+      <canvas tabindex="0" aria-label="Rotatable 3D schematic of the selected unit cell" data-fa-label="نمای سه‌بعدی چرخش‌پذیر سلول واحد انتخاب‌شده" aria-describedby="atom-viewer-help atom-description"></canvas>
+      <div class="atom-zoom" role="group" aria-label="Zoom" data-fa-label="بزرگ‌نمایی">
+        <button type="button" data-zoom="out" aria-label="Zoom out" data-fa-label="کوچک‌نمایی">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in" data-fa-label="بزرگ‌نمایی">+</button>
+      </div>
+    </div>
+    <div class="atom-controls">
+      <div class="atom-options" role="group" aria-label="Assembly" data-fa-label="نحوهٔ نمایش لایه‌ها">
+        <button type="button" data-assembly="assembled" aria-pressed="true" data-fa="مونتاژشده">Assembled</button>
+        <button type="button" data-assembly="exploded" aria-pressed="false" data-fa="نمای انفجاری">Exploded</button>
+      </div>
+      <div class="atom-options" role="group" aria-label="Vertical scale" data-fa-label="مقیاس عمودی">
+        <button type="button" data-height="1" aria-pressed="true" data-fa="ارتفاع ۱×">1× height</button>
+        <button type="button" data-height="3" aria-pressed="false" data-fa="ارتفاع ۳×">3× height</button>
+      </div>
+      <button type="button" data-reset data-fa="بازنشانی نما">Reset view</button>
+    </div>
+    <div class="atom-options atom-layers" role="group" aria-label="Visible layers" data-fa-label="لایه‌های قابل مشاهده">
+      <button type="button" data-layer="slab" aria-pressed="true"><span class="atom-swatch" aria-hidden="true"></span><span data-fa="زیرلایه">Substrate</span></button>
+      <button type="button" data-layer="element" aria-pressed="true"><span class="atom-swatch" aria-hidden="true"></span><span data-atom-material data-fa="فلز">Metal</span></button>
+    </div>
+    <p id="atom-description" data-atom-description aria-live="polite"></p>
+    <p class="atom-note" data-fa="ابعاد نسبی برای دیدن هندسه‌اند؛ این شکل دادهٔ شبیه‌سازی میدان ندارد.">Relative dimensions illustrate the geometry. The view shows no simulated field data.</p>
+    <p id="atom-viewer-help" class="atom-note" data-fa="برای چرخاندن، شکل را بکشید یا کلیدهای جهت را بزنید. بعد از انتخاب شکل، با چرخ ماوس یا کلیدهای + و − بزرگ‌نمایی را تغییر دهید. با انتخاب هر لایه، آن را پنهان یا نمایان کنید. اگر کلید Shift را نگه دارید، فقط همان لایه نمایش داده می‌شود.">Drag or use the arrow keys to rotate. With the diagram focused, use the mouse wheel or + and − to zoom. Select a layer to toggle it. Shift-click to show that layer alone.</p>
+    <p class="atom-credit"><a href="https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-5/ch19/" data-fa="الهام از شیوهٔ نمایش سه‌بعدی Open-Photonics، فصل ۱۹">Interaction inspiration · Open-Photonics, Chapter 19</a></p>
+  </main>
+</body>
+</html>
