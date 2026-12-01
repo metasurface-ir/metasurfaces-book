@@ -2,28 +2,8 @@
   'use strict';
 
   const translations = {
-    heading: 'آزمایش قطبش',
-    intro: 'دو مؤلفهٔ متعامد میدان الکتریکی را ترکیب کنید و مسیر نوک بردار حاصل را در یک تناوب ببینید.',
-    controls: 'تنظیم میدان',
-    presetLinear: 'خطی با زاویهٔ ۴۵ درجه',
-    presetCircular: 'دایره‌ای',
-    presetElliptical: 'بیضوی مایل',
-    amplitudeX: 'دامنهٔ افقی Aₓ',
-    amplitudeY: 'دامنهٔ عمودی Aᵧ',
-    phase: 'فاز Eᵧ نسبت به Eₓ',
-    trajectory: 'مسیر بردار میدان الکتریکی',
-    trajectoryTitle: 'مسیر قطبش و بردار لحظه‌ای میدان الکتریکی',
-    viewing: 'دید به‌سمت منبع است، یعنی +z به‌سمت بیننده است و +y رو به بالا است.',
-    components: 'مؤلفه‌ها در یک دورهٔ تناوب',
-    componentsTitle: 'نمودار مؤلفه‌های افقی و عمودی میدان برحسب زمان نرمال‌شده',
-    time: 'زمان به‌صورت کسری از دورهٔ تناوب',
     play: 'پخش',
     pause: 'مکث',
-    state: 'نوع قطبش',
-    jones: 'بردار جونز',
-    orientation: 'زاویهٔ محور بزرگ ψ',
-    ratio: 'محور کوچک / محور بزرگ',
-    rotation: 'جهت چرخش در این نما',
     linear: 'خطی',
     circular: 'دایره‌ای',
     elliptical: 'بیضوی',
@@ -32,12 +12,6 @@
     noRotation: 'بدون چرخش',
     clockwise: 'ساعت‌گرد',
     counterclockwise: 'پادساعت‌گرد',
-    tryHeading: 'امتحان کنید',
-    tryCircle: 'با حالت خطی ۴۵ درجه شروع کنید. دامنه‌ها را برابر نگه دارید و اختلاف فاز را به +۰٫۵π برسانید. نسبت محورهای خط و دایره را مقایسه کنید.',
-    tryRotate: 'با همین دامنه‌ها، فازهای +۰٫۵π و −۰٫۵π را مقایسه کنید. در نمودار زمانی و جهت چرخش بردار چه تغییری می‌بینید؟',
-    checkpoint: 'نسبت محورها را برای دو مؤلفه با دامنهٔ نابرابر بررسی کنید',
-    answer: 'Aₓ را ۰٫۸۰، Aᵧ را ۰٫۴۰ و δ را +۰٫۵π تنظیم کنید. محورهای اصلی در امتداد x و y هستند و نسبت محور کوچک به بزرگ ۰٫۵۰ است. در تعریف معکوس کتاب، نسبت محور بزرگ به کوچک ۲٫۰۰ است.',
-    source: 'الهام آموزشی · Open-Photonics، فصل ۲',
   };
 
   const englishStates = {
@@ -53,15 +27,20 @@
     pause: 'Pause',
   };
 
-  const isPersian = new URLSearchParams(location.search).get('lang') === 'fa';
+  const workshop = document.getElementById('polarization-workshop');
+  const inBook = workshop.hasAttribute('data-book-workshop');
+  const root = document.documentElement;
+  const language = new URLSearchParams(location.search).get('lang');
+  const fromPersianEdition = /(?:^|\/)fa(?:\/|$)/.test(location.pathname);
+  const isPersian = inBook ? root.lang === 'fa' : language === 'fa' || (language !== 'en' && fromPersianEdition);
   const text = isPersian ? translations : englishStates;
 
-  if (isPersian) {
+  if (isPersian && !inBook) {
     document.documentElement.lang = 'fa';
     document.documentElement.dir = 'rtl';
     document.title = 'کارگاه ۱ فصل ۲ · قطبش';
-    for (const element of document.querySelectorAll('[data-text]')) {
-      element.textContent = translations[element.dataset.text];
+    for (const element of workshop.querySelectorAll('[data-fa]')) {
+      element.textContent = element.dataset.fa;
     }
   }
 
@@ -80,12 +59,11 @@
   const fieldTip = document.getElementById('field-tip');
   const projectionX = document.getElementById('projection-x');
   const projectionY = document.getElementById('projection-y');
-  if (window.parent !== window) document.documentElement.dataset.embedded = '';
   const timeCursor = document.getElementById('time-cursor');
   const xMarker = document.getElementById('current-x');
   const yMarker = document.getElementById('current-y');
   const timeValue = document.getElementById('time-value');
-  const presetButtons = document.querySelectorAll('[data-preset]');
+  const presetButtons = workshop.querySelectorAll('[data-preset]');
 
   let field;
   let playing = false;

@@ -1,11 +1,14 @@
 <link rel="stylesheet" href="{{ '/book-fonts.css' | relative_url }}">
 {% if site.lang == 'en' %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Libre+Franklin:wght@400;500;600;700&amp;family=Spectral:wght@400;600;700&amp;display=swap">
+<link rel="preload" href="{{ '/assets/fonts/libre-franklin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/book-reading-fonts.css' | relative_url }}">
 {% endif %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css">
 <link rel="stylesheet" href="{{ '/assets/css/book-shell.css' | relative_url }}">
+{% if page.wave_workshop %}
+<link rel="stylesheet" href="{{ '/interactives/' | append: page.wave_workshop | append: '.css' | relative_url }}">
+<script defer src="{{ '/interactives/' | append: page.wave_workshop | append: '.js' | relative_url }}"></script>
+{% endif %}
 <link rel="alternate" hreflang="en" href="{{ site.book_base }}{{ page.url }}">
 <link rel="alternate" hreflang="fa" href="{{ site.book_base }}/fa{{ page.url }}">
 <script id="book-routing" type="application/json">{"legacy":{{ page.legacy | jsonify }},"anchors":{{ page.shared_anchors | jsonify }},"bookBase":{{ site.book_base | jsonify }}}</script>

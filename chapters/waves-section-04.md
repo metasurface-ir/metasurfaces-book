@@ -8,12 +8,13 @@ short_title: "2.4 Boundary conditions between two media"
 
 The differential form of Maxwell's equations describes fields at a continuous point. To find a unique solution to an electromagnetic problem, we must also specify its initial and boundary conditions. Without them, a problem may have infinitely many solutions. In microwave and metasurface engineering, boundary conditions therefore matter as much as the governing equations: the boundaries determine the final field response and how the wave behaves.
 
-Boundary conditions relate fields on either side of an interface. It can be a real interface between two materials, such as air and a dielectric, or an ideal artificial boundary used in a simulation. We usually decompose each field at the interface into two components, as in Figure 1:
+Boundary conditions relate fields on either side of an interface. It can be a real interface between two materials, such as air and a dielectric, or an ideal artificial boundary used in a simulation. We usually decompose each field at the interface into two components, as in [Figure 1](#wave-boundary-components):
 
 - **Normal component, $F_n$:** perpendicular to the surface; its relations follow from the divergence equations, or Gauss laws.
 - **Tangential component, $F_t$:** in the interface plane; its relations follow from the curl equations, Faraday and Ampère laws.
 
 ```{figure} ../assets/chapter-02/textbook-normal-tangential.svg
+:label: wave-boundary-components
 :alt: Redrawing of textbook page 22: the field at a two-medium boundary is resolved into normal and tangential components.
 
 Textbook Figure 1: field decomposition at a real or artificial boundary. The vertical arrow is the normal component, $F_n$, the arrow along the interface is $F_t$, and the diagonal arrow is the total field, $\mathbf F$. The picture applies to $\mathbf E$, $\mathbf H$, $\mathbf D$, and $\mathbf B$. Original book redrawing based on source page 22.

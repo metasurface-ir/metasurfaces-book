@@ -50,15 +50,18 @@ function solveInterface(incidentIndex, farIndex, angle, polarization) {
 }
 
 const root = document.documentElement;
+const workshop = document.getElementById('interface-workshop');
+const inBook = workshop.hasAttribute('data-book-workshop');
 const fromPersianEdition = /(?:^|\/)fa(?:\/|$)/.test(location.pathname);
 const language = new URLSearchParams(location.search).get('lang');
-const persian = language === 'fa' || (language !== 'en' && fromPersianEdition);
+const persian = inBook ? root.lang === 'fa' : language === 'fa' || (language !== 'en' && fromPersianEdition);
 const translate = (english, farsi) => persian ? farsi : english;
-if (persian) {
+if (persian && !inBook) {
   root.lang = 'fa';
   root.dir = 'rtl';
   document.title = 'کارگاه ۲ فصل ۲ · نور در مرز دو دی‌الکتریک';
-  document.querySelectorAll('[data-fa]').forEach(element => { element.textContent = element.dataset.fa; });
+  workshop.querySelectorAll('[data-fa]').forEach(element => { element.textContent = element.dataset.fa; });
+  workshop.querySelectorAll('[data-fa-label]').forEach(element => element.setAttribute('aria-label', element.dataset.faLabel));
 }
 const number = new Intl.NumberFormat(root.lang, { maximumFractionDigits: 3 });
 const indexNumber = new Intl.NumberFormat(root.lang, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
@@ -72,9 +75,7 @@ const farInput = document.getElementById('transmission-index');
 const angleInput = document.getElementById('incidence');
 const fieldCanvas = document.getElementById('field-view');
 const fieldContext = fieldCanvas.getContext('2d');
-const fieldImage = fieldContext.createImageData(fieldCanvas.width, fieldCanvas.height);
-const realField = new Float32Array(fieldCanvas.width * fieldCanvas.height);
-const imagField = new Float32Array(realField.length);
+let fieldImage, realField, imagField;
 const fieldWidthMicrometers = 1.84;
 const lengthPerPixel = fieldWidthMicrometers / fieldCanvas.width;
 const colorCanvas = document.createElement('canvas');
@@ -95,7 +96,7 @@ let animationFrame = null;
 let palette;
 
 function readColors() {
-  const style = getComputedStyle(root);
+  const style = getComputedStyle(workshop);
   const get = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
   colors = {
     surface: get('--surface', '#ffffff'),
@@ -128,6 +129,16 @@ function readColors() {
 }
 
 function sampleField() {
+  // Sample the field with square spatial pixels. Change the visible depth as
+  // the available plot height changes while keeping the horizontal scale.
+  const displayWidth = Math.max(1, fieldCanvas.clientWidth);
+  const newHeight = Math.max(2, Math.round(fieldCanvas.width * fieldCanvas.clientHeight / displayWidth));
+  if (!fieldImage || fieldCanvas.height !== newHeight) {
+    fieldCanvas.height = newHeight;
+    fieldImage = fieldContext.createImageData(fieldCanvas.width, newHeight);
+    realField = new Float32Array(fieldCanvas.width * newHeight);
+    imagField = new Float32Array(realField.length);
+  }
   const width = fieldCanvas.width;
   const height = fieldCanvas.height;
   const xCos = new Float64Array(width);
@@ -177,9 +188,12 @@ function drawField() {
   }
   fieldContext.putImageData(fieldImage, 0, 0);
 
-  const width = fieldCanvas.width;
-  const height = fieldCanvas.height;
+  const width = fieldCanvas.clientWidth;
+  const height = fieldCanvas.clientHeight;
   const middle = height / 2;
+  fieldContext.save();
+  fieldContext.setTransform(fieldCanvas.width / width, 0, 0, fieldCanvas.height / height, 0, 0);
+  fieldContext.direction = 'ltr';
   fieldContext.strokeStyle = colors.ink;
   fieldContext.lineWidth = 1.5;
   fieldContext.beginPath();
@@ -188,38 +202,39 @@ function drawField() {
   fieldContext.stroke();
 
   fieldContext.fillStyle = colors.surface;
-  fieldContext.fillRect(12, 12, 154, 39);
-  fieldContext.fillRect(12, middle + 12, 154, 39);
+  fieldContext.fillRect(6, 6, 86, 21);
+  fieldContext.fillRect(6, middle + 6, 86, 21);
   fieldContext.fillStyle = colors.ink;
-  fieldContext.font = '26px system-ui, sans-serif';
-  fieldContext.fillText('n₁ = ' + indexNumber.format(incidentIndex), 20, 40);
-  fieldContext.fillText('n₂ = ' + indexNumber.format(farIndex), 20, middle + 40);
+  fieldContext.font = '13px system-ui, sans-serif';
+  fieldContext.fillText('n₁ = ' + indexNumber.format(incidentIndex), 10, 21);
+  fieldContext.fillText('n₂ = ' + indexNumber.format(farIndex), 10, middle + 21);
 
   // A 250 nm scale is drawn with the same length-per-pixel as the field.
-  const scaleWidth = 0.25 / lengthPerPixel;
-  const anchor = width - 20;
+  const scaleWidth = width * 0.25 / fieldWidthMicrometers;
+  const anchor = width - 10;
+  const label = number.format(250) + translate(' nm', ' نانومتر');
+  const labelWidth = Math.max(scaleWidth, fieldContext.measureText(label).width);
   fieldContext.fillStyle = colors.surface;
-  fieldContext.fillRect(anchor - scaleWidth - 14, height - 56, scaleWidth + 27, 44);
+  fieldContext.fillRect(anchor - labelWidth - 6, height - 29, labelWidth + 12, 24);
   fieldContext.fillStyle = colors.ink;
-  fieldContext.fillRect(anchor - scaleWidth, height - 23, scaleWidth, 3);
-  fieldContext.font = '21px system-ui, sans-serif';
+  fieldContext.fillRect(anchor - scaleWidth, height - 10, scaleWidth, 2);
   fieldContext.textAlign = 'right';
-  fieldContext.fillText(number.format(250) + translate(' nm', ' نانومتر'), anchor, height - 31);
-  fieldContext.textAlign = 'left';
+  fieldContext.fillText(label, anchor, height - 14);
+  fieldContext.restore();
 }
 
 function getDiagram(canvas) {
-  const width = Math.max(260, canvas.clientWidth);
-  const height = Math.round(width * 0.60);
+  const width = Math.max(1, canvas.clientWidth);
+  const height = Math.max(1, canvas.clientHeight);
   const density = Math.min(devicePixelRatio || 1, 2);
-  canvas.style.aspectRatio = '5 / 3';
   canvas.width = Math.round(width * density);
   canvas.height = Math.round(height * density);
   const context = canvas.getContext('2d');
   context.scale(density, density);
   context.fillStyle = colors.surface;
   context.fillRect(0, 0, width, height);
-  context.font = '13px ' + (persian ? 'Vazirmatn, Tahoma, sans-serif' : 'system-ui, sans-serif');
+  context.font = (width < 240 ? '11px ' : '13px ') + (persian ? 'Vazirmatn, Tahoma, sans-serif' : 'system-ui, sans-serif');
+  context.direction = 'ltr';
   return { context, width, height };
 }
 
@@ -290,18 +305,19 @@ function drawRays() {
 
 function drawReflectance() {
   const { context, width, height } = getDiagram(curveCanvas);
-  const left = 50, right = width - 12, top = 24, bottom = height - 41;
+  const compact = width < 240;
+  const left = compact ? 35 : 48, right = width - 14, top = 19, bottom = height - 33;
   const x = theta => left + theta / 90 * (right - left);
   const y = power => bottom - power * (bottom - top);
 
   context.fillStyle = colors.muted;
   context.textAlign = 'right';
-  for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
+  for (const fraction of compact ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]) {
     line(context, left, y(fraction), right, y(fraction), colors.line);
     context.fillText(percentNumber.format(fraction), left - 6, y(fraction) + 4);
   }
   context.textAlign = 'center';
-  for (const theta of [0, 15, 30, 45, 60, 75, 90]) {
+  for (const theta of compact ? [0, 30, 60, 90] : [0, 15, 30, 45, 60, 75, 90]) {
     line(context, x(theta), top, x(theta), bottom, colors.line);
     context.fillText(number.format(theta) + '°', x(theta), bottom + 17);
   }
@@ -438,9 +454,9 @@ motionPreference.addEventListener('change', event => setAnimation(!event.matches
 darkPreference.addEventListener('change', redraw);
 new MutationObserver(redraw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 new ResizeObserver(() => {
-  drawRays();
-  drawReflectance();
-}).observe(document.getElementById('interface-workshop'));
+  sampleField();
+  redraw();
+}).observe(workshop);
 
 refresh();
 setAnimation(running);

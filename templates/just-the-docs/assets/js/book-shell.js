@@ -144,19 +144,6 @@
     pre.before(copy);
   }
 
-  const wavesWorkshops = [...document.querySelectorAll('.chapter02-workshop-frame iframe')];
-  if (wavesWorkshops.length) {
-    const syncWorkshopTheme = () => {
-      for (const frame of wavesWorkshops) {
-        const frameRoot = frame.contentDocument?.documentElement;
-        if (frameRoot) frameRoot.dataset.theme = active('theme') ? 'dark' : 'light';
-      }
-    };
-    for (const frame of wavesWorkshops) frame.addEventListener('load', syncWorkshopTheme);
-    new MutationObserver(syncWorkshopTheme).observe(root, {attributes: true, attributeFilter: ['data-theme']});
-    syncWorkshopTheme();
-  }
-
   for (const lab of document.querySelectorAll('.chapter-body iframe:not(.workshop-frame)')) {
 
     function fitLab() {

@@ -1,0 +1,313 @@
+.polarization-workshop {
+  line-height: 1.35;
+  font-size: .9rem;
+  --accent: light-dark(#17558c, #82bfff);
+  --accent-text: light-dark(#fff, #111b30);
+  --accent-mild: light-dark(#edf2f8, #303347);
+  --plot-x: light-dark(#2175c5, #6caaf1);
+  --plot-y: light-dark(#11818b, #4bc5ce);
+  --orbit: light-dark(#b85916, #ec984f);
+}
+
+.polarization-workshop {
+  box-sizing: border-box;
+  display: grid;
+  gap: .45rem;
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  padding: .125rem .5rem .3rem;
+}
+
+.polarization-workshop h1,
+.polarization-workshop h2,
+.polarization-workshop p,
+.polarization-workshop dl,
+.polarization-workshop dd,
+.polarization-workshop figure {
+  margin: 0;
+}
+
+.polarization-workshop h1 {
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+}
+
+.polarization-workshop h2 {
+  font-size: .88rem !important;
+  line-height: 1.35;
+}
+
+.polarization-workshop p,
+.polarization-workshop figcaption {
+  color: var(--muted, #566176);
+}
+
+.polarization-workshop header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+
+.polarization-workshop[data-book-workshop] h1,
+.polarization-workshop #field-controls {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.polarization-controls,
+.polarization-plot,
+.polarization-readouts > div,
+.polarization-check {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: 1px solid var(--line, #dce0e9);
+  border-radius: .65rem;
+  background: var(--side, #f5f6fa);
+}
+
+.polarization-controls {
+  display: grid;
+  gap: .45rem;
+  padding: .4rem .55rem;
+}
+
+.polarization-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.polarization-workshop button {
+  font: inherit;
+  font-weight: 620;
+  color: var(--ink, #222a37);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #dce0e9);
+  border-radius: .4rem;
+  padding: .22rem .55rem;
+  min-height: 1.95rem;
+  cursor: pointer;
+}
+
+.polarization-workshop button:hover {
+  background: var(--accent-mild, #eeecfa);
+}
+
+.polarization-workshop button[aria-pressed="true"] {
+  color: var(--accent-text, white);
+  background: var(--accent, #5043a5);
+  border-color: var(--accent, #5043a5);
+}
+
+.polarization-workshop :is(button, input, summary, a):focus-visible {
+  outline: 2px solid var(--accent, #5043a5);
+  outline-offset: 3px;
+}
+
+.parameter-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .25rem .7rem;
+}
+
+.parameter-list label,
+.playback label {
+  display: grid;
+  gap: .2rem;
+  min-inline-size: 0;
+}
+
+.parameter-label {
+  display: flex;
+  gap: .25rem .6rem;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: .81rem;
+}
+
+.polarization-workshop output,
+.polarization-workshop dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.polarization-workshop input[type="range"] {
+  direction: ltr;
+  accent-color: var(--accent, #5043a5);
+  width: 100%;
+  min-inline-size: 0;
+  min-height: 1.2rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.polarization-view {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  align-items: stretch;
+}
+
+.polarization-plot {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  padding: .35rem .45rem;
+}
+
+.polarization-plot svg {
+  direction: ltr;
+  display: block;
+  width: 100%;
+  height: clamp(8.25rem, 28.5dvh, 17rem);
+  background: var(--surface, #fff);
+  border-radius: .35rem;
+}
+
+.polarization-plot figcaption {
+  font-size: .73rem;
+}
+
+.polarization-plot .axis {
+  stroke: var(--muted, #566176);
+  stroke-width: 1;
+}
+
+.polarization-plot .gridline {
+  stroke: var(--line, #dce0e9);
+  stroke-width: 1;
+}
+
+.polarization-plot text {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  fill: var(--muted, #566176);
+}
+
+.polarization-plot .trajectory,
+.polarization-plot .component-x,
+.polarization-plot .component-y {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+.polarization-plot .trajectory { stroke: var(--orbit); }
+.polarization-plot .component-x { stroke: var(--plot-x, #285fa6); }
+.polarization-plot .component-y { stroke: var(--plot-y, #188375); stroke-dasharray: 5 3; }
+
+.polarization-plot .field-vector {
+  stroke: var(--accent, #5043a5);
+  stroke-width: 1.6;
+  opacity: .9;
+}
+
+.polarization-plot .field-tip {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.polarization-plot .projection {
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.polarization-plot .projection-x { stroke: var(--plot-x); }
+.polarization-plot .projection-y { stroke: var(--plot-y); }
+
+.polarization-plot .time-cursor {
+  stroke: var(--muted, #566176);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.polarization-plot .current-x { fill: var(--plot-x, #285fa6); }
+.polarization-plot .current-y { fill: var(--plot-y, #188375); }
+
+.playback {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: .5rem;
+  margin: 0;
+}
+
+.polarization-readouts {
+  display: grid;
+  grid-template-columns: 1fr 1.75fr 1fr 1fr 1.25fr;
+  gap: .4rem;
+}
+
+.polarization-readouts > div {
+  padding: .32rem .5rem;
+}
+
+.polarization-readouts dt {
+  color: var(--muted, #566176);
+  font-size: .8rem;
+}
+
+.polarization-readouts dd {
+  min-block-size: 1.35em;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.polarization-check {
+  padding: .3rem .55rem;
+}
+
+.polarization-check ol {
+  margin-block: .3rem .85rem;
+  padding-inline-start: 1.4rem;
+}
+
+.polarization-check li + li {
+  margin-block-start: .3rem;
+}
+
+.polarization-check summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.polarization-check details p {
+  margin-block-start: .35rem;
+}
+
+.workshop-footer {
+  display: grid;
+  gap: .3rem .6rem;
+  align-items: start;
+}
+
+.source-credit { font-size: .74rem; }
+
+@media (min-width: 41rem) {
+  .polarization-controls {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr);
+    align-items: end;
+  }
+  .workshop-footer { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+.source-credit a { color: var(--accent); }
+
+@media (max-width: 36rem) {
+  .polarization-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 29rem) {
+  .polarization-plot svg { height: 8.15rem; }
+  .polarization-plot svg text { font-size: 17px; }
+  .polarization-readouts > div:nth-child(2) { grid-column: span 2; }
+  .polarization-readouts dt { font-size: .73rem; }
+  .parameter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parameter-list label:last-child { grid-column: 1 / -1; }
+}

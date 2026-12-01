@@ -26,7 +26,12 @@ PUBLISH = BUILD / 'pages'
 BASE = os.environ.get('BASE_URL', '').rstrip('/')
 LANGUAGES = ('en', 'fa')
 WORKSHOP = 'unit-cell-workshop'
+WAVE_WORKSHOPS = {
+    'waves-workshop-01': 'chapter02-workshop-1',
+    'waves-workshop-02': 'chapter02-workshop-2',
+}
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+FIGURE_LABEL = re.compile(r'(?<!\w)(?:Figure|شکل)\s+(\d+)[.٫–-](\d+)([a-z]|\s+(?:الف|ب))?(?!\w)', re.I)
 
 
 def read_json(path):
@@ -71,7 +76,25 @@ def nav_rows(toc, files):
     return rows
 
 
-def extract(edition, route, routes):
+def inline_wave_workshop(edition, lang, name, article):
+    source = edition / 'interactives' / f'{name}.html'
+    workshop = BeautifulSoup(source.read_bytes(), 'lxml', from_encoding='utf-8').main
+    if workshop is None or article.iframe is None:
+        raise ValueError(f'Missing workshop markup for {name}')
+    workshop.name = 'div'
+    workshop['data-book-workshop'] = ''
+    workshop['lang'] = lang
+    if lang == 'fa':
+        for node in workshop.select('[data-fa]'):
+            node.string = node['data-fa']
+        for node in workshop.select('[data-fa-label]'):
+            node['aria-label'] = node['data-fa-label']
+    placeholder = article.iframe.find_parent('figure') or article.iframe
+    placeholder.decompose()
+    return str(workshop)
+
+
+def extract(edition, lang, route, routes):
     path = edition / route / 'index.html'
     soup = BeautifulSoup(path.read_bytes(), 'lxml', parse_only=SoupStrainer('article'))
     article = soup.select_one('article')
@@ -120,7 +143,87 @@ def extract(edition, route, routes):
         frame['class'] = ['workshop-frame']
         frame['loading'] = 'eager'
     article['class'] = classes
-    return title, outline, str(article)
+    embedded = inline_wave_workshop(edition, lang, WAVE_WORKSHOPS[route], article) if route in WAVE_WORKSHOPS else ''
+    return title, outline, article, embedded
+
+
+def figure_key(match):
+    chapter, number, suffix = match.groups()
+    suffix = (suffix or '').strip().lower()
+    return int(chapter), int(number), {'الف': 'a', 'ب': 'b'}.get(suffix, suffix)
+
+
+def link_figures(content, rows, base, lang):
+    """Keep authored figure numbers and give unnumbered figures chapter labels."""
+    figures = []
+    reserved = set()
+    for row in rows:
+        chapter = row['number']
+        article = content[row['route']][2]
+        if chapter is None or article is None:
+            continue
+        for caption in article.select('figure.fig-figure > figcaption'):
+            text = next((node for node in caption.strings if node.strip()), '')
+            match = FIGURE_LABEL.match(text)
+            key = figure_key(match) if match else None
+            if key:
+                reserved.add(key[:2])
+            figures.append((row['route'], chapter, caption, text, match, key))
+
+    next_number = Counter()
+    targets = {}
+    for route, chapter, caption, text, match, key in figures:
+        if key is None:
+            next_number[chapter] += 1
+            while (chapter, next_number[chapter]) in reserved:
+                next_number[chapter] += 1
+            key = (chapter, next_number[chapter], '')
+            number = f'{chapter}.{key[1]}'
+            label = f'شکل {number.translate(DIGITS)}' if lang == 'fa' else f'Figure {number}'
+        else:
+            label = match[0]
+        soup = caption.find_parent('article').parent
+        anchor = f'figure-{key[0]}-{key[1]}{key[2]}'
+        link = soup.new_tag('a', href=f'#{anchor}')
+        link['class'] = 'figure-number'
+        link.string = label
+        marker = soup.new_tag('span', id=anchor)
+        marker['class'] = 'figure-anchor'
+        caption.parent.insert(0, marker)
+        existing_number = caption.find('a', href=f'#{caption.parent.get("id")}')
+        if existing_number:
+            existing_number.replace_with(link, ' · ')
+        elif match:
+            text.insert_before(link)
+            text.replace_with(text[match.end():])
+        else:
+            text_parent = text.parent if text else caption
+            text_parent.insert(0, ' · ')
+            text_parent.insert(0, link)
+        if match:
+            targets.setdefault(key, []).append(f'{base}{route_href(route)}#{anchor}')
+
+    for _, _, article, _ in content.values():
+        if article is None:
+            continue
+        for text in article.find_all(string=FIGURE_LABEL):
+            if text.find_parent(['a', 'figcaption', 'code', 'pre', 'math', 'style', 'script']):
+                continue
+            if not text.find_parent(['p', 'li', 'dd']):
+                continue
+            position = 0
+            for match in FIGURE_LABEL.finditer(text):
+                references = targets.get(figure_key(match), [])
+                if len(references) != 1:
+                    continue
+                link = article.parent.new_tag('a', href=references[0])
+                link['class'] = 'figure-reference'
+                link.string = match[0]
+                text.insert_before(text[position:match.start()])
+                text.insert_before(link)
+                position = match.end()
+            if position:
+                text.replace_with(text[position:])
 
 
 def workshop_outline(edition, lang):
@@ -147,9 +250,10 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
     for row in rows:
         route = row['route']
         if row.get('group'):
-            content[route] = (row['nav_title'], [], '')
+            content[route] = (row['nav_title'], [], None, '')
         else:
-            content[route] = extract(edition, route, all_routes)
+            content[route] = extract(edition, lang, route, all_routes)
+    link_figures(content, rows, base, lang)
     labels = {row['route']: row['nav_title'] or content[row['route']][0] for row in rows}
 
     shutil.copytree(THEME, stage, dirs_exist_ok=True, ignore=shutil.ignore_patterns('rollout.yml'))
@@ -169,26 +273,25 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
     by_route = {row['route']: row for row in rows}
     for order, row in enumerate(rows, 1):
         route = row['route']
-        title, outline, body = content[route]
+        title, outline, article, embedded = content[route]
         chapter = row['number']
         attrs = {
             'title': labels[route], 'heading': title, 'layout': 'chapter',
             'route': route, 'permalink': f'/{route}/' if route else '/',
             'nav_order': order, 'has_toc': bool(row.get('group')),
             'render_with_liquid': False, 'outline': outline, 'workshop': route == WORKSHOP,
-            'chapter_home': row.get('chapter_root', False),
+            'chapter_home': row.get('chapter_root', False), 'wave_workshop': WAVE_WORKSHOPS.get(route),
             'legacy': legacy.get(route, {}), 'shared_anchors': shared_anchors.get(route, []),
         }
+        if lang == 'en' and (number := re.match(r'^\d+(?:\.\d+)+(?=\s)', title)):
+            attrs['section_number'] = number[0]
+            attrs['heading'] = title[number.end():].lstrip()
         parent = row['parent_route']
         if parent is not None:
             attrs['parent'] = labels[parent]
             grandparent = by_route[parent]['parent_route']
             if grandparent is not None:
                 attrs['grand_parent'] = labels[grandparent]
-        if chapter is not None:
-            root = next(item for item in rows if item['number'] == chapter and item.get('chapter_root'))
-            attrs['chapter'] = dict(href=route_href(root['route']),
-                                    number=str(chapter).translate(DIGITS) if lang == 'fa' else chapter)
         if row.get('chapter_root'):
             children = [item for item in rows if item['parent_route'] == route]
             actions = []
@@ -205,8 +308,6 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             if lab:
                 actions.append((lab['route'], 'آزمایشگاه محاسباتی' if lang == 'fa' else 'Computational lab'))
             attrs['actions'] = [{'href': route_href(target), 'label': label} for target, label in actions]
-        if row.get('source', '').endswith('.ipynb'):
-            attrs['notebook'] = '/' + row['source']
         if route in positions:
             i = positions[route]
             for key, offset in [('previous', -1), ('next', 1)]:
@@ -214,6 +315,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
                     neighbor = real_rows[i + offset]['route']
                     attrs[key] = {'href': route_href(neighbor), 'title': labels[neighbor]}
         filename = (route or 'index') + '.html'
+        body = embedded + (str(article) if article is not None else '')
         write(stage / filename, '---\n' + yaml.safe_dump(attrs, allow_unicode=True, width=180) + '---\n' + body)
 
 
