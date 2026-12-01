@@ -163,7 +163,7 @@ def link_figures(content, rows, base, lang):
         article = content[row['route']][2]
         if chapter is None or article is None:
             continue
-        for caption in article.select('figure.fig-figure > figcaption'):
+        for caption in article.select('figure.fig-figure > figcaption:first-of-type'):
             text = next((node for node in caption.strings if node.strip()), '')
             match = FIGURE_LABEL.match(text)
             key = figure_key(match) if match else None
