@@ -1,6 +1,8 @@
 .atom-viewer {
   display: grid;
   gap: .55rem;
+  max-inline-size: 25rem;
+  margin-inline: auto;
   color: var(--ink);
   font-size: .9rem;
   line-height: 1.5;
@@ -50,7 +52,7 @@
 .atom-viewer canvas {
   display: block;
   inline-size: 100%;
-  block-size: clamp(14rem, 45vw, 23rem);
+  aspect-ratio: 3 / 2;
   border-radius: inherit;
   cursor: grab;
   touch-action: none;

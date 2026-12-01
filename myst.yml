@@ -75,7 +75,6 @@ project:
     - file: chapters/02-waves-review.md
     - file: labs/02-waves-lab.md
     - file: notebooks/02-waves-and-interfaces.ipynb
-      hidden: true
   - file: chapters/03-unit-cell-design.md
     title: "Chapter 3: Unit Cell Design and Simulation"
     children:
@@ -88,7 +87,6 @@ project:
     - file: chapters/unit-cell-workshop.md
     - file: labs/03-unit-cell-lab.md
     - file: notebooks/03-unit-cell-library.ipynb
-      hidden: true
   - file: chapters/04-periodic-floquet.md
     title: "Chapter 4: Periodic Structures, Floquet Analysis, and Diffraction Orders"
     children:
@@ -117,7 +115,6 @@ project:
     - file: chapters/04-floquet-guide.md
     - file: labs/04-floquet-lab.md
     - file: notebooks/04-floquet-orders.ipynb
-      hidden: true
   - file: chapters/05-metasurface-synthesis.md
     title: "Chapter 5: Metasurface Synthesis"
     children:
@@ -143,9 +140,7 @@ project:
     - file: chapters/05-synthesis-guide.md
     - file: labs/05-synthesis-lab.md
     - file: notebooks/05-beam-steering.ipynb
-      hidden: true
     - file: notebooks/05-wavefront-models.ipynb
-      hidden: true
   - file: chapters/06-numerical-methods.md
     title: "Chapter 6: Numerical Modeling and Simulation Methods"
     children:
@@ -173,7 +168,6 @@ project:
     - file: chapters/06-numerical-guide.md
     - file: labs/06-numerical-lab.md
     - file: notebooks/06-numerical-methods.ipynb
-      hidden: true
   - file: chapters/07-active-tunable.md
     title: "Chapter 7: Active, Tunable, and Intelligent Metasurfaces"
     children:
@@ -188,7 +182,6 @@ project:
     - file: chapters/07-tunable-guide.md
     - file: labs/07-tunable-lab.md
     - file: notebooks/07-tunable-metasurfaces.ipynb
-      hidden: true
   - file: chapters/08-communications.md
     title: "Chapter 8: Emerging Applications of Metasurfaces in Communications Engineering"
     children:
@@ -203,7 +196,6 @@ project:
     - file: chapters/08-communications-guide.md
     - file: labs/08-communications-lab.md
     - file: notebooks/08-communication-links.ipynb
-      hidden: true
   - file: chapters/09-materials-measurement.md
     title: "Chapter 9: Materials, Fabrication Technologies, and Measurement Methods"
     children:
@@ -216,16 +208,13 @@ project:
     - file: chapters/09-measurement-guide.md
     - file: labs/09-measurement-lab.md
     - file: notebooks/09-fabrication-measurement.ipynb
-      hidden: true
   - file: chapters/10-ai-metasurfaces.md
     title: Chapter 10 - AI and Metasurfaces
     children:
     - file: chapters/10-pilot-guide.md
     - file: labs/13-ai-metasurfaces.md
     - file: notebooks/10-resonant-surrogate.ipynb
-      hidden: true
     - file: notebooks/10-neural-comparison.ipynb
-      hidden: true
 site:
   template: book-theme
   options:

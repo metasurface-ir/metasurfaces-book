@@ -69,7 +69,11 @@ def nav_rows(toc, files):
                     chapter_number = chapter
                 row = dict(route=route, nav_title=title, parent_route=parent,
                            number=chapter_number, chapter_root=bool(match and parent is None),
-                           source=filename, hidden=entry.get('hidden', False))
+                           source=filename)
+                # MyST must export these pages for existing lab links. The
+                # published chapter navigation omits them and their search rows.
+                if chapter_number is not None and filename.endswith('.ipynb'):
+                    row['hidden'] = True
             else:
                 route = {1: 'orientation', 2: 'computational-investigations'}[position]
                 row = dict(route=route, nav_title=title, parent_route=parent, number=None, group=True)
