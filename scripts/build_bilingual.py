@@ -155,7 +155,8 @@ def decorate(output, language):
     for interactive in (output / 'interactives').glob('*.html'):
         value = interactive.read_text(encoding='utf-8')
         if interactive.name == WORKSHOP_ASSET:
-            value = localize_workshop(value, language).replace('</head>', favicon + '</head>', 1)
+            workshop_fonts = '<link rel="stylesheet" href="../book-fonts.css">' if language == 'fa' else ''
+            value = localize_workshop(value, language).replace('</head>', workshop_fonts + favicon + '</head>', 1)
         else:
             value = value.replace('</head>', f'<link rel="stylesheet" href="../book-fonts.css">{favicon}</head>', 1)
         interactive.write_text(value, encoding='utf-8', newline='\n')
