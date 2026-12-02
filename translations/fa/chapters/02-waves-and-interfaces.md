@@ -28,5 +28,5 @@ description: زبان موج، قطبش، شرایط مرزی و توان را �
 
 ## کارگاه‌های فصل ۲
 
-- [کارگاه ۱ — قطبش](waves-workshop-01.md)
-- [کارگاه ۲ — نور در مرز دو محیط](waves-workshop-02.md)
+- [کارگاه ۱ — قطبش](waves-workshop-01.md#polarization)
+- [کارگاه ۲ — نور در مرز دو محیط](waves-workshop-01.md#interface)

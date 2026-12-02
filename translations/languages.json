@@ -127,6 +127,11 @@
       "route": "synthesis-guide"
     },
     {
+      "source": "chapters/synthesis-workshop.md",
+      "translation": "translations/fa/chapters/synthesis-workshop.md",
+      "route": "synthesis-workshop"
+    },
+    {
       "source": "labs/05-synthesis-lab.md",
       "translation": "translations/fa/labs/05-synthesis-lab.md",
       "route": "synthesis-lab"

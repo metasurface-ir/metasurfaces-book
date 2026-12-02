@@ -5,10 +5,11 @@
 {% endif %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.2/dist/katex.min.css">
 <link rel="stylesheet" href="{{ '/assets/css/book-shell.css' | relative_url }}">
-{% if page.interactive %}
-<link rel="stylesheet" href="{{ '/interactives/' | append: page.interactive | append: '.css' | relative_url }}">
-<script defer src="{{ '/interactives/' | append: page.interactive | append: '.js' | relative_url }}"></script>
-{% endif %}
+{% for interactive in page.interactives %}
+<link rel="stylesheet" href="{{ '/interactives/' | append: interactive | append: '.css' | relative_url }}">
+<script defer src="{{ '/interactives/' | append: interactive | append: '.js' | relative_url }}"></script>
+{% endfor %}
+{% if page.redirect_to %}<meta http-equiv="refresh" content="0; url={{ page.redirect_to | escape }}">{% endif %}
 <link rel="alternate" hreflang="en" href="{{ site.book_base }}{{ page.url }}">
 <link rel="alternate" hreflang="fa" href="{{ site.book_base }}/fa{{ page.url }}">
 <script id="book-routing" type="application/json">{"legacy":{{ page.legacy | jsonify }},"anchors":{{ page.shared_anchors | jsonify }},"bookBase":{{ site.book_base | jsonify }}}</script>

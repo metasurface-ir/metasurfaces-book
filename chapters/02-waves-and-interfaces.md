@@ -27,5 +27,5 @@ We follow the instructor-supplied booklet in its original section order, retaini
 
 ## Chapter 2 workshops
 
-- [Workshop 1 — Polarization](waves-workshop-01.md)
-- [Workshop 2 — Light at an interface](waves-workshop-02.md)
+- [Workshop 1 — Polarization](waves-workshop-01.md#polarization)
+- [Workshop 2 — Light at an interface](waves-workshop-01.md#interface)
