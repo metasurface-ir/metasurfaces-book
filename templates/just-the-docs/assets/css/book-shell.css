@@ -125,8 +125,10 @@ html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::ma
   .site-nav { padding: 1rem .6rem; }
 }
 @media (min-width: 66rem) {
-  .chapter-grid:has(.local-outline):not(.workshop-grid) { grid-template-columns: minmax(0,1fr) var(--outline); }
-  [data-outline=off] .chapter-grid:has(.local-outline):not(.workshop-grid) { grid-template-columns: minmax(0,1fr); }
+  .lesson-title + .chapter-grid:not(.workshop-grid),
+  :root:not([data-outline=off]) .chapter-grid:has(.local-outline):not(.workshop-grid) {
+    grid-template-columns: minmax(0,1fr) var(--outline);
+  }
   .local-outline { position: sticky; top: calc(var(--top) + 1rem); max-height: calc(100dvh - var(--top) - 2rem); overflow: auto; }
 }
 @media (max-width: 65.99rem) {
@@ -166,7 +168,12 @@ html[lang=fa] .main-content :is(.chapter-body, [data-book-workshop]) ol > li::ma
 :root .search-result:hover { background: var(--accent-mild); }
 :root .search-result-preview { color: var(--muted); }
 :root .search-result-highlight { color: var(--accent); }
-.chapter-grid:not(.workshop-grid) .chapter-body > :is(p,ul,ol) { max-inline-size: 96ch; }
+.chapter-grid:not(.workshop-grid) .chapter-body > :is(p,ul,ol),
+.lesson-title + .chapter-grid:not(.workshop-grid) .chapter-body > :is(aside,details),
+.lesson-title + .chapter-grid:not(.workshop-grid) .lesson-links {
+  box-sizing: border-box;
+  max-inline-size: 96ch;
+}
 .chapter-grid:not(.workshop-grid) .chapter-body > p:has(img) { max-inline-size: none; }
 .site-nav .nav-list .nav-list-item { padding: 1px 0; }
 .site-nav .nav-list .nav-list-item .nav-list-link { line-height: 1.45; padding-block: .4rem; }
