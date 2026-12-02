@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup, SoupStrainer
 import yaml
@@ -40,6 +40,11 @@ ATOM_GALLERIES = {
 }
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 FIGURE_LABEL = re.compile(r'(?<!\w)(?:Figure|شکل)\s+(\d+)[.٫–-](\d+)([a-z]|\s+(?:الف|ب))?(?!\w)', re.I)
+SECTION_LABEL = re.compile(r'^\d+(?:[.٫]\d+)+(?=\s)')
+READING_SECTION_PREFIXES = (
+    'foundations-section-', 'waves-section-', 'unit-cell-section-',
+    'floquet-section-', 'synthesis-section-',
+)
 
 
 def read_json(path):
@@ -117,13 +122,23 @@ def remove_frame(frame):
     placeholder.decompose()
 
 
-def extract(edition, lang, route, routes):
+def is_reading_lesson(route, chapter, title):
+    number = SECTION_LABEL.match(title)
+    return (
+        route.startswith(READING_SECTION_PREFIXES)
+        and number is not None
+        and int(re.split(r'[.٫]', number[0], maxsplit=1)[0]) == chapter
+    )
+
+
+def extract(edition, lang, route, routes, chapter):
     path = edition / route / 'index.html'
     soup = BeautifulSoup(path.read_bytes(), 'lxml', parse_only=SoupStrainer('article'))
     article = soup.select_one('article')
     if article is None or article.h1 is None:
         raise ValueError(f'Missing article or title in {path}')
     title = title_text(article.h1)
+    reading_lesson = is_reading_lesson(route, chapter, title)
     for node in article.find_all(recursive=False):
         classes = node.get('class', [])
         if node.get('id') in {'skip-to-frontmatter', 'skip-to-article'} or set(classes) & {
@@ -137,6 +152,12 @@ def extract(edition, lang, route, routes):
                 link.decompose()
         if not heading.find_parent(['details', 'aside']):
             outline.append({'id': heading['id'], 'label': title_text(heading)})
+        if reading_lesson and (heading_text := heading.select_one('.heading-text')):
+            first = next(heading_text.strings, '')
+            if number := SECTION_LABEL.match(first):
+                label = soup.new_tag('span', attrs={'class': 'section-number'})
+                label.string = number[0]
+                first.replace_with(label, first[number.end():])
     # The MyST theme normally sizes these decorative SVGs. The links and
     # their accessible labels carry through to Just the Docs on their own.
     for icon in article.select('a > svg.link-icon[aria-hidden="true"]'):
@@ -156,6 +177,8 @@ def extract(edition, lang, route, routes):
         if frame.parent.name == 'div':
             frame.parent.attrs.pop('style', None)
     classes = ['chapter-body']
+    if reading_lesson:
+        classes.append('reading-lesson')
     if route == WORKSHOP:
         classes.append('workshop-body')
         frame = article.iframe
@@ -243,6 +266,7 @@ def link_figures(content, rows, base, lang):
 
     next_number = Counter()
     targets = {}
+    figure_links = {}
     for route, chapter, caption, text, match, key in figures:
         if key is None:
             next_number[chapter] += 1
@@ -274,10 +298,24 @@ def link_figures(content, rows, base, lang):
             text_parent.insert(0, link)
         if match:
             targets.setdefault(key, []).append(f'{base}{route_href(route)}#{anchor}')
+        if figure_id := caption.parent.get('id'):
+            figure_links[f'{base}{route_href(route)}#{figure_id}'] = label
 
-    for _, _, article, _ in content.values():
+    for route, (_, _, article, _) in content.items():
         if article is None:
             continue
+        if 'reading-lesson' in article['class']:
+            # Authors can use a stable figure label. Display the number assigned
+            # to that figure in this edition, including after figures move.
+            origin = f'{base}{route_href(route)}'
+            for link in article.select('p a[href], li a[href], dd a[href]'):
+                if link.find_parent('figcaption'):
+                    continue
+                label = figure_links.get(urljoin(origin, link['href']))
+                text = link.get_text(strip=True)
+                if label and (text in {'Figure', 'شکل'} or FIGURE_LABEL.fullmatch(text)):
+                    link.string = label
+                    link['class'] = link.get('class', []) + ['figure-reference']
         for text in article.find_all(string=FIGURE_LABEL):
             if text.find_parent(['a', 'figcaption', 'code', 'pre', 'math', 'style', 'script']):
                 continue
@@ -324,7 +362,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
         if row.get('group'):
             content[route] = (row['nav_title'], [], None, '')
         else:
-            content[route] = extract(edition, lang, route, all_routes)
+            content[route] = extract(edition, lang, route, all_routes, row['number'])
     link_figures(content, rows, base, lang)
     labels = {row['route']: row['nav_title'] or content[row['route']][0] for row in rows}
 
@@ -364,7 +402,8 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             if paragraph is not None:
                 attrs['workshop_intro'] = title_text(paragraph)
                 paragraph.decompose()
-        if lang == 'en' and (number := re.match(r'^\d+(?:\.\d+)+(?=\s)', title)):
+        reading_lesson = article is not None and 'reading-lesson' in article['class']
+        if (lang == 'en' or reading_lesson) and (number := SECTION_LABEL.match(title)):
             attrs['section_number'] = number[0]
             attrs['heading'] = title[number.end():].lstrip()
         parent = row['parent_route']

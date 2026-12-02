@@ -154,7 +154,7 @@ The structure is predominantly **transmitting**.
 :::
 ::::
 
-:::{note} Magnitude is an amplitude, not a power fraction
+:::{warning} Magnitude is an amplitude, not a power fraction
 For properly power-normalized propagating port waves, reflected and transmitted fractions are the squared magnitudes of the relevant S-parameters. The magnitudes themselves are amplitude ratios. Raw electric transmission coefficients require the corresponding admittance ratio. The two-term absorption formula applies only when those are all outgoing channels: include other polarizations and diffraction orders before identifying missing power as absorption. The two-port example assumes power-wave normalization, a matched receiving port, and no other outgoing modes.
 :::
 

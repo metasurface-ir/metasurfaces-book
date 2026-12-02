@@ -68,9 +68,13 @@ A cell illuminated by circular polarization with $\sigma=+1$ is rotated through 
 
 The geometric-phase relation is
 
+:::{admonition} Geometric phase of the converted term
+:class: book-key-equation
+
 $$
 \Phi_{\rm PB}=-2\sigma\theta.
 $$
+:::
 
 Therefore,
 
@@ -206,7 +210,10 @@ The geometric exponential is frequency independent, but $t_u,t_v$, conversion ef
 :::
 
 
+The rotation angle changes while the element geometry stays fixed ([Figure](#synthesis-rotated-elements)).
+
 ```{figure} ../assets/chapter-03/source-pb.svg
+:label: synthesis-rotated-elements
 :alt: Conceptual cells on their substrate; this illustration is not the simulated six-ridge device.
 
 Conceptual cells on their substrate; this illustration is not the simulated six-ridge device.

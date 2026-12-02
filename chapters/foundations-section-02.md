@@ -7,7 +7,7 @@ short_title: "1.2 From natural materials to engineered structures: playing with 
 
 When we hear the word “material,” its intrinsic properties come to mind. We know, for example, that glass transmits light and copper conducts electricity. Ordinarily, a material's composition and chemistry determine its behavior.
 
-But electromagnetics has a big secret: shape and geometry can matter just as much as the material itself!
+But electromagnetics has a big secret: **shape and geometry** can matter just as much as the material itself!
 
 Suppose we have a piece of copper sheet. Cut it into a straight strip, and it interacts with a wave in one way. Bend that same strip into a ring or a U shape, and the arriving wave encounters a completely different response. Why?
 
@@ -23,17 +23,23 @@ Instead, we roll up our sleeves and ask, “What geometry should I build to make
 
 The swing analogy concerns a driven, damped response: radiation and dissipation prevent unlimited growth in a real steady-state resonator. For a simple split-ring equivalent circuit,
 
+:::{admonition} Resonance of an LC model
+:class: book-key-equation
+
 $$
 \omega_0\approx\frac{1}{\sqrt{LC}},\qquad f_0\approx\frac{1}{2\pi\sqrt{LC}}.
 $$
+:::
 
 Increasing effective capacitance with approximately fixed inductance lowers the resonance frequency. Geometry, substrate, radiation, loss, and coupling determine whether this approximation is accurate; it is not a universal formula for every element.
+
+Compare the four element geometries on their substrates ([Figure](#meta-atom-gallery)).
 
 ```{figure} ../assets/chapter-01/meta-atom-gallery.svg
 :label: meta-atom-gallery
 :alt: Substrate-supported elements: original schematic of a strip, split ring, unequal-arm cross and dielectric post; arrows mark the ring gap and a possible circulating current.
 
-Conceptual building blocks, without assigned dimensions or calculated device performance. The arrows are illustrative, not simulated field data.
+**Four substrate-supported meta-atoms.** These are conceptual building blocks without assigned dimensions or calculated device performance. The arrows are illustrative, not simulated field data.
 ```
 
 :::{iframe} ../interactives/meta-atom-3d.html

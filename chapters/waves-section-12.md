@@ -47,7 +47,7 @@ At oblique incidence, the fields depend on their polarization relative to the **
 - **Perpendicular polarization (TE or s):** the electric field $\mathbf E$ is perpendicular to the incidence plane, along $\hat{\mathbf a}_y$.
 - **Parallel polarization (TM or p):** the magnetic field $\mathbf H$ is perpendicular to the incidence plane, while the electric field lies within it.
 
-The [ray diagram](#wave-fresnel-rays) compares the field directions and reflected powers for the two polarizations.
+Compare the field directions and reflected powers for the two polarizations ([Figure](#wave-fresnel-rays)).
 
 ```{figure} ../assets/chapter-02/open-photonics-fresnel-polarizations.svg
 :label: wave-fresnel-rays
@@ -60,7 +60,10 @@ Reproduced unchanged from [Figure 2.3 in *Electromagnetic Theory for Photonics*]
 
 ### 2.12.4 Fresnel coefficients
 
-Applying the boundary conditions to tangential $\mathbf E$ and $\mathbf H$ gives the Fresnel reflection and transmission coefficients.
+Applying the boundary conditions to tangential $\mathbf E$ and $\mathbf H$ gives the **Fresnel reflection and transmission coefficients**.
+
+:::{admonition} Fresnel field coefficients
+:class: book-key-equation
 
 For TE polarization:
 
@@ -84,6 +87,7 @@ $$
 \tau_{\mathrm{TM}}=
 \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}.
 $$
+:::
 
 ### 2.12.5 Brewster angle and total internal reflection
 
@@ -104,7 +108,7 @@ $$
 
 No power passes into the second medium and all incident power is reflected. The field in medium 2 becomes an **evanescent wave**, decaying exponentially along the interface normal, $+z$, while propagating along the surface, $+x$.
 
-The [critical-angle figure](#wave-critical-angle-figure) shows the transmitted field on either side of the threshold.
+Compare the transmitted field on either side of the threshold ([Figure](#wave-critical-angle-figure)).
 
 ```{figure} ../assets/chapter-02/open-photonics-total-internal-reflection.svg
 :label: wave-critical-angle-figure

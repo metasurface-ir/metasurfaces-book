@@ -47,7 +47,7 @@ $$
 - **قطبش عمودی (TE یا s-polarized):** بردار میدان الکتریکی $\mathbf E$ عمود بر صفحهٔ برخورد است (در امتداد $\hat{\mathbf a}_y$).
 - **قطبش موازی (TM یا p-polarized):** بردار میدان مغناطیسی $\mathbf H$ عمود بر صفحهٔ برخورد بوده و بردار میدان الکتریکی در داخل صفحهٔ برخورد قرار دارد.
 
-در [شکل پرتوها](#wave-fresnel-rays)، جهت میدان‌ها و توان بازتابی دو قطبش را با هم مقایسه کنید.
+جهت میدان‌ها و توان بازتابی دو قطبش را با هم مقایسه کنید ([شکل](#wave-fresnel-rays)).
 
 ```{figure} ../assets/chapter-02/open-photonics-fresnel-polarizations.svg
 :label: wave-fresnel-rays
@@ -60,7 +60,10 @@ $$
 
 ### ۲.۱۲.۴ ضرایب فرسنل (Fresnel Coefficients)
 
-با اعمال شرایط مرزی برای مؤلفه‌های مماس $\mathbf E$ و $\mathbf H$، ضرایب بازتاب و انتقال فرسنل به دست می‌آیند.
+با اعمال شرایط مرزی برای مؤلفه‌های مماس $\mathbf E$ و $\mathbf H$، **ضرایب بازتاب و انتقال فرسنل** به دست می‌آیند.
+
+:::{admonition} ضرایب میدان فرسنل
+:class: book-key-equation
 
 برای قطبش TE:
 
@@ -84,6 +87,7 @@ $$
 \tau_{\mathrm{TM}}=
 \frac{2\eta_2\cos\theta_i}{\eta_2\cos\theta_t+\eta_1\cos\theta_i}.
 $$
+:::
 
 ### ۲.۱۲.۵ پدیده‌های ویژه؛ زاویهٔ بروستر و بازتاب کلی
 
@@ -104,7 +108,7 @@ $$
 
 هیچ توانی به محیط دوم منتقل نشده و تمام انرژی بازتاب می‌شود. در محیط دوم، موج به یک **موج میرا (Evanescent Wave)** تبدیل می‌شود که به صورت نمایی در راستای عمود بر مرز ($+z$) میرا می‌گردد اما در امتداد سطح ($+x$) منتشر می‌شود.
 
-[شکل زاویهٔ بحرانی](#wave-critical-angle-figure) میدان عبوری را در دو سوی آستانه نشان می‌دهد.
+میدان عبوری را در دو سوی آستانه مقایسه کنید ([شکل](#wave-critical-angle-figure)).
 
 ```{figure} ../assets/chapter-02/open-photonics-total-internal-reflection.svg
 :label: wave-critical-angle-figure

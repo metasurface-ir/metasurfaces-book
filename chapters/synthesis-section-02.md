@@ -42,9 +42,13 @@ Subtract the input phase from the output phase to find the phase change required
 :class: note
 The printed $T=e^{+i\Phi}$ conflicts algebraically with the preceding fields and the definition $\Phi=\phi_{\rm out}-\phi_{\rm inc}$. Taking their ratio gives
 
+:::{admonition} Transmission coefficient in the book convention
+:class: book-key-equation
+
 $$
 T=\frac{E_{\rm out}}{E_{\rm inc}}=\frac{A_{\rm out}}{A_{\rm inc}}e^{-i\Phi},\qquad\arg T=-\Phi\pmod{2\pi}.
 $$
+:::
 
 The steering and focusing expressions in the reading describe phase lag. Library phases are signed complex arguments, so match them to $-\Phi$, not $+\Phi$. This is the correction used in the existing computational work.
 
