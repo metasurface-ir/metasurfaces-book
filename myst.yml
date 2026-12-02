@@ -113,6 +113,7 @@ project:
     - file: chapters/floquet-computational-11.md
     - file: chapters/floquet-computational-12.md
     - file: chapters/04-floquet-guide.md
+    - file: chapters/floquet-workshop.md
     - file: labs/04-floquet-lab.md
     - file: notebooks/04-floquet-orders.ipynb
   - file: chapters/05-metasurface-synthesis.md

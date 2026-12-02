@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optical phased array</title>
+  <link rel="stylesheet" href="chapter04-optical-array.css">
+  <script defer src="chapter04-optical-array.js"></script>
+</head>
+<body>
+  <main data-optical-array aria-label="Optical phased array simulator" data-fa-label="شبیه‌ساز آرایۀ فازی نوری">
+    <div class="array-presets">
+      <button type="button" data-array-preset="wide" data-fa="۱۶ گسیلنده، فاصلۀ ۲ میکرومتر">16 emitters, 2 μm pitch</button>
+      <button type="button" data-array-preset="compact" data-fa="۱۶ گسیلنده، فاصلۀ ۰٫۷۵ میکرومتر">16 emitters, 0.75 μm pitch</button>
+      <button type="button" data-array-preset="narrow" data-fa="۳۲ گسیلنده، فاصلۀ ۰٫۷۵ میکرومتر">32 emitters, 0.75 μm pitch</button>
+      <button type="button" data-array-pause data-fa="مکث پویانمایی">Pause animation</button>
+    </div>
+
+    <div class="array-plots">
+      <figure>
+        <figcaption data-fa="میدان اسکالرِ نزدیک آرایه">Scalar field near the array</figcaption>
+        <canvas data-array-field width="500" height="270" role="img" aria-label="Animated field, emitter phases, and phase-matched beam directions" data-fa-label="پویانمایی میدان، فاز گسیلنده‌ها و جهت‌ پرتوهای هم‌فاز"></canvas>
+      </figure>
+      <figure>
+        <figcaption data-fa="توان نرمال‌شدۀ دوردست (dB)">Normalized far-field power (dB)</figcaption>
+        <canvas data-array-pattern width="500" height="270" role="img" aria-label="Array factor from −90 to +90 degrees, with the matched diffraction orders marked" data-fa-label="ضریب آرایه از منفی ۹۰ تا مثبت ۹۰ درجه و نشانۀ مرتبه‌های هم‌فاز"></canvas>
+      </figure>
+    </div>
+    <p class="array-legend">
+      <span class="array-main" data-fa="پرتو اصلی (m = ۰)">Main beam (m = 0)</span>
+      <span class="array-extra" data-fa="گلبرگ توری یا مرتبهٔ مماسی">Grating lobe or grazing order</span>
+      <span class="array-sign" data-fa="میدان مثبت: گرم · منفی: آبی">Positive field: warm · negative: blue</span>
+    </p>
+
+    <dl class="array-stats">
+      <div><dt data-fa="زاویۀ هدایت">Steering angle</dt><dd data-array-result="angle">—</dd></div>
+      <div><dt data-fa="پهنای نیم‌توان">Half-power width</dt><dd data-array-result="width">—</dd></div>
+      <div><dt data-fa="گلبرگ‌های توری">Grating lobes</dt><dd data-array-result="lobes">—</dd></div>
+      <div><dt data-fa="بازهٔ هدایت بدون گلبرگ توری">Grating-lobe-free scan</dt><dd data-array-result="scan">—</dd></div>
+    </dl>
+
+    <div class="array-controls">
+      <label>
+        <span data-fa="تعداد گسیلنده‌ها N">Emitters N</span>
+        <output for="array-count" data-array-output="count">16</output>
+        <input id="array-count" name="count" type="range" min="4" max="64" step="1" value="16">
+      </label>
+      <label>
+        <span data-fa="فاصلۀ گسیلنده‌ها d (µm)">Emitter pitch d (µm)</span>
+        <output for="array-pitch" data-array-output="pitch">2.00</output>
+        <input id="array-pitch" name="pitch" type="range" min="0.45" max="3.2" step="0.01" value="2">
+      </label>
+      <label>
+        <span data-fa="عقب‌افتادگی فاز ΔΦ (°)">Phase lag ΔΦ (°)</span>
+        <output for="array-lag" data-array-output="lag">60</output>
+        <input id="array-lag" name="lag" type="range" min="-180" max="180" step="1" value="60">
+      </label>
+    </div>
+    <p class="array-orders" data-array-orders></p>
+  </main>
+</body>
+</html>

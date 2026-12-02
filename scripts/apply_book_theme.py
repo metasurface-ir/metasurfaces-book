@@ -28,6 +28,7 @@ LANGUAGES = ('en', 'fa')
 WORKSHOP = 'unit-cell-workshop'
 WORKSHOP_HUBS = {
     'waves-workshop-01': ['chapter02-workshop-1', 'chapter02-workshop-2'],
+    'floquet-workshop': ['chapter04-floquet', 'chapter04-optical-array'],
     'synthesis-workshop': ['synthesis-workshop'],
 }
 WORKSHOP_REDIRECT = 'waves-workshop-02'
@@ -383,6 +384,8 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
                 actions.append(('waves-workshop-01', 'کارگاه فراسطوح فصل ۲' if lang == 'fa' else 'Chapter 2 workshop'))
             elif chapter == 3:
                 actions.append((WORKSHOP, 'کارگاه فراسطوح فصل ۳' if lang == 'fa' else 'Chapter 3 workshop'))
+            elif chapter == 4:
+                actions.append(('floquet-workshop', 'کارگاه فراسطوح فصل ۴' if lang == 'fa' else 'Chapter 4 workshop'))
             elif chapter == 5:
                 actions.append(('synthesis-workshop', 'کارگاه فراسطوح فصل ۵' if lang == 'fa' else 'Chapter 5 workshop'))
             lab = next((item for item in children if item['source'].startswith('labs/')), None)
