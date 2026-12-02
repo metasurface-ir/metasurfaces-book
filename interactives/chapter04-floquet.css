@@ -1,0 +1,166 @@
+[data-floquet-workshop] {
+  --floquet-ink: #242b3b;
+  --floquet-muted: #526179;
+  --floquet-teal: #11766f;
+  --floquet-red: #b43162;
+  --floquet-blue: #1c66b1;
+  --floquet-gold: #9a4e16;
+  --floquet-light: #e7f2ef;
+  --floquet-rule: #d7dce8;
+  --floquet-paper: #fafbfe;
+  min-inline-size: 0;
+  color: var(--ink, var(--floquet-ink));
+}
+
+html[data-theme="dark"] [data-floquet-workshop] {
+  --floquet-ink: #e6ebf7;
+  --floquet-muted: #b1bed7;
+  --floquet-teal: #65cfbf;
+  --floquet-red: #f182ab;
+  --floquet-blue: #76b2ef;
+  --floquet-gold: #ffba79;
+  --floquet-light: #213d43;
+  --floquet-rule: #444e66;
+  --floquet-paper: #1b2030;
+}
+
+[data-floquet-workshop] :is(.floquet-tabs, .presets, .legend) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-block: .6rem;
+}
+
+[data-floquet-workshop] .floquet-tabs {
+  padding-block-end: .6rem;
+  border-block-end: 1px solid var(--floquet-rule);
+}
+
+[data-floquet-workshop] button {
+  background: var(--floquet-paper);
+  color: var(--floquet-ink);
+  border: 1px solid var(--floquet-rule);
+  border-radius: .4rem;
+  padding: .36rem .62rem;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+[data-floquet-workshop] button:is(:hover, .active) {
+  border-color: var(--floquet-blue);
+  color: var(--floquet-blue);
+}
+
+[data-floquet-workshop] [role="tab"].active {
+  background: var(--floquet-light);
+  font-weight: 650;
+}
+
+[data-floquet-workshop] :is(.controls, .columns) {
+  display: grid;
+  gap: .6rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin-block: .6rem;
+}
+
+[data-floquet-workshop] .columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+
+[data-floquet-workshop] .controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: .14rem .4rem;
+  font-size: .87rem;
+}
+
+[data-floquet-workshop] output {
+  color: var(--floquet-teal);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-floquet-workshop] input[type="range"] {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  accent-color: var(--floquet-blue);
+}
+
+[data-floquet-workshop] canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--floquet-rule);
+  border-radius: .45rem;
+}
+
+[data-floquet-workshop] .equation {
+  text-align: center;
+  font-size: clamp(.85rem, 2vw, 1rem);
+}
+
+[data-floquet-workshop] .prompt {
+  background: var(--floquet-light);
+  border-inline-start: 3px solid var(--floquet-teal);
+  border-radius: .25rem;
+  padding: .55rem .75rem;
+  margin-block: .75rem;
+}
+
+[data-floquet-workshop] .legend {
+  column-gap: .9rem;
+}
+
+[data-floquet-workshop] .legend b {
+  display: inline-block;
+  inline-size: .6em;
+  block-size: .6em;
+  border-radius: 50%;
+  margin-inline-end: .35em;
+}
+
+[data-floquet-workshop] .legend .open { background: var(--floquet-teal); }
+[data-floquet-workshop] .legend .grazing { background: var(--floquet-gold); }
+[data-floquet-workshop] .legend .closed { background: var(--floquet-red); }
+[data-floquet-workshop] .prop { color: var(--floquet-teal); }
+[data-floquet-workshop] .graz { color: var(--floquet-gold); }
+[data-floquet-workshop] .evan { color: var(--floquet-red); }
+
+[data-floquet-workshop] table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: clamp(.72rem, 2.4vw, .9rem);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-floquet-workshop] :is(th, td) {
+  padding: .35em;
+  text-align: center;
+  min-width: 0;
+}
+
+[data-floquet-workshop] td:not(.prop, .graz, .evan) {
+  direction: ltr;
+}
+
+[data-floquet-workshop] :is(.small, .floquet-references, .legend) {
+  color: var(--floquet-muted);
+  font-size: .88rem;
+}
+
+[data-floquet-workshop] .floquet-references {
+  margin-block-start: 1rem;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--floquet-rule);
+}
+
+[data-floquet-workshop] .floquet-references p { margin-block: .25rem; }
+
+main[data-floquet-workshop]:not([data-book-workshop]) {
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  padding: 1rem;
+  font: 1rem/1.6 system-ui, sans-serif;
+}

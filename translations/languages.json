@@ -107,6 +107,11 @@
       "route": "floquet-guide"
     },
     {
+      "source": "chapters/floquet-workshop.md",
+      "translation": "translations/fa/chapters/floquet-workshop.md",
+      "route": "floquet-workshop"
+    },
+    {
       "source": "labs/04-floquet-lab.md",
       "translation": "translations/fa/labs/04-floquet-lab.md",
       "route": "floquet-lab"
