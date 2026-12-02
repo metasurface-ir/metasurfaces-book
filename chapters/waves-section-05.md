@@ -63,9 +63,13 @@ $$
 
 Equating the two results yields the **electric-field wave equation**:
 
+:::{admonition} Wave equation in a lossless dielectric
+:class: book-key-equation
+
 $$
 \nabla^2\mathbf E=\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}.
 $$
+:::
 
 Since the wave speed is $v=1/\sqrt{\mu\varepsilon}$, we can write its standard form:
 
@@ -160,7 +164,7 @@ $$
 
 These relations matter because the unit cell's **subwavelength condition** usually refers to the effective wavelength inside the medium, not just the free-space wavelength. On a high-permittivity substrate, the effective wavelength decreases, so the resonant dimensions must be chosen smaller as well.
 
-Compare the spacing of the crests in the [plane-wave figure](#wave-fields-dielectric).
+Compare the spacing of the crests in the three media ([Figure](#wave-fields-dielectric)).
 
 ```{figure} ../assets/chapter-02/open-photonics-plane-wave.svg
 :label: wave-fields-dielectric

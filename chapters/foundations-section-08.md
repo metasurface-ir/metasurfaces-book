@@ -62,9 +62,13 @@ The incident amplitudes are $a_1,a_2$ and the outgoing amplitudes $b_1,b_2$, all
 
 Use two unit-magnitude channel functions, $C_e$ and $C_m$:
 
+:::{admonition} Reflection and transmission from the two channels
+:class: book-key-equation
+
 $$
 r=\frac{C_e-C_m}{2},\qquad t=\frac{C_e+C_m}{2}.
 $$
+:::
 
 The even/odd eigenvalues of $S$ are $C_e$ and $-C_m$. The transparent limit $C_e=C_m=1$ gives $r=0,t=1$. The labels *electric-like* and *magnetic-like* are effective channel coordinates in this teaching model; their numerical values are not retrieved electric or magnetic dipole moments.
 
@@ -89,18 +93,20 @@ This model is deliberately restricted. It has no assigned width, height, materia
 | Balanced pair | Identical two channel functions | $r=0$, $t=C_e$, with unit transmitted power and varying phase |
 | Detuned pair | Different resonance frequencies | Cancellation generally breaks; reflection and transmission redistribute power |
 
-At the reference $f=200\,\mathrm{THz}$, the free-space wavelength is about $1.499\,\mu\mathrm m$. The electric-only preset has $r=-1,t=0$. The balanced preset has $r=0,t=-1$: zero reflected power and a transmission phase of $180^\circ$ relative to the transparent reference.
+At the reference $f=200\,\mathrm{THz}$, the free-space wavelength is about $1.499\,\mu\mathrm m$. The electric-only preset has $r=-1,t=0$. The balanced preset has $r=0,t=-1$: zero reflected power and a transmission phase of $180^\circ$ relative to the transparent reference. The power plot and the phasor diagram show how the same channel amplitudes produce both results ([Figure](#foundations-sheet-response) and [Figure](#foundations-channel-phasors)).
 
 ```{figure} ../assets/chapter-01/response.png
+:label: foundations-sheet-response
 :alt: Analytical reflected and transmitted powers and meaningful transmission phases for four sheet-response presets.
 
-Power and phase describe complementary parts of the response. The electric-only transmission phase is masked at its exact zero. Perfect balanced matching is imposed by this ideal model.
+**Power and phase of the sheet response.** Power and phase describe complementary parts of the response. The electric-only transmission phase is masked at its exact zero. Perfect balanced matching is imposed by this ideal model.
 ```
 
 ```{figure} ../assets/chapter-01/phasors.png
+:label: foundations-channel-phasors
 :alt: Head-to-tail complex channel vectors cancel in reflection and add in transmission for the ideal balanced sheet.
 
-Original complex-plane illustration of the model's channel contributions. These arrows are not separately retrieved dipole radiation fields.
+**Channel phasors in the complex plane.** Original illustration of the model's channel contributions. These arrows are not separately retrieved dipole radiation fields.
 ```
 
 Matching the channels over an entire frequency interval is an imposed idealization. Unit transmission in this model does not establish a practical, lossless, broadband Huygens surface or a geometry providing every desired phase.

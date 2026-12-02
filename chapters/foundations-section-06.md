@@ -41,15 +41,20 @@ Compare dimensions with the wavelength in the relevant medium, not only with $\l
 - **Supercell:** a computational or physical sequence containing multiple sites, possibly with different elements.
 - **Aperture:** the finite illuminated or fabricated extent, whose edges affect the outgoing field.
 
+Compare the physical length scales and the two-port description ([Figure](#foundations-geometry-ports)).
+
 ```{figure} ../assets/chapter-01/geometry-and-ports.svg
+:label: foundations-geometry-ports
 :alt: Annotated element width, height, pitch, supercell period, and a separate ideal sheet with two incoming and two outgoing port amplitudes.
 
-Original schematic of two descriptions. The upper drawing names physical scales; the lower drawing defines the ideal two-port experiment. No fitted relation between their geometry and channel strengths is assumed. An aperture can contain many periods.
+**Geometry and ports.** Original schematic of two descriptions. The upper drawing names physical scales; the lower drawing defines the ideal two-port experiment. No fitted relation between their geometry and channel strengths is assumed. An aperture can contain many periods.
 ```
 
 For six different sites spaced by $0.65\,\mu\mathrm m$, a repeated sequence has period $3.90\,\mu\mathrm m$. Six identical sites can preserve the smaller $0.65\,\mu\mathrm m$ primitive period. The available supercell labels and their actual amplitudes are different questions. [Chapter 4](04-periodic-floquet.md) derives the channels; [Chapter 5](05-metasurface-synthesis.md) verifies both sequences with a full-wave calculation.
 
+:::{warning} Check the full pattern period
 Subwavelength pitch alone does not guarantee that a varied supercell has only a zeroth diffraction order. Nor does it prove that each cell behaves independently of its neighbors.
+:::
 
 
 The meta-atom is the scattering object; the computational unit cell also includes the surrounding material and space needed to specify a repeat. A unit cell can contain several objects. The pixel/orchestra comparisons introduce coherence and coupling; they do not establish independent-cell behavior.

@@ -248,6 +248,103 @@ html[lang=en] .chapter-lead + .chapter-grid .chapter-body > p:first-of-type {
 }
 html[lang=en] .chapter-body :is(code,pre) { font-family: "IBM Plex Mono", Consolas, monospace; }
 
+/* Chapter reading pages share the same visual cues in English and Persian. */
+.reading-lesson {
+  --reading-link: #245aa3;
+  --key-surface: #e6f4f6;
+  --key-label: #164750;
+  --example-surface: #fbf1de;
+  --example-label: #81500f;
+  --caution-surface: #f9e9e7;
+  --caution-label: #953f3a;
+  line-height: 1.65;
+}
+
+html[data-theme=dark] .reading-lesson {
+  --reading-link: #a6caff;
+  --key-surface: #20383d;
+  --key-label: #245561;
+  --example-surface: #382e20;
+  --example-label: #784b17;
+  --caution-surface: #40282b;
+  --caution-label: #853b39;
+}
+
+.reading-lesson a:where(:not(.figure-number, .btn)) {
+  color: var(--reading-link);
+  text-underline-offset: .15em;
+}
+
+.reading-lesson a.figure-reference { white-space: nowrap; }
+.reading-lesson :is(strong, b) { color: var(--ink); font-weight: 700; }
+.reading-lesson :is(h2,h3), .lesson-title:has(+ .chapter-grid .reading-lesson) h1 { line-height: 1.35; }
+
+.reading-lesson > :is(h2,h3):not(:first-child) {
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.reading-lesson .section-number,
+.lesson-title:has(+ .chapter-grid .reading-lesson) .section-number {
+  color: var(--section-number);
+  unicode-bidi: isolate;
+}
+
+.reading-lesson figure.fig-figure > figcaption {
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: start;
+}
+
+.reading-lesson .figure-number { color: var(--ink); font-weight: 700; }
+.reading-lesson figure.fig-figure > figcaption p { margin-block: .4rem; }
+.reading-lesson .katex { font-size: 1.08em; }
+.reading-lesson .katex-display .katex { font-size: 1.12em; }
+
+.reading-lesson .book-key-equation {
+  --callout-surface: var(--key-surface);
+  --callout-label: var(--key-label);
+}
+
+.reading-lesson .book-exercise {
+  --callout-surface: var(--example-surface);
+  --callout-label: var(--example-label);
+}
+
+.reading-lesson .myst-admonition-warning {
+  --callout-surface: var(--caution-surface);
+  --callout-label: var(--caution-label);
+}
+
+.reading-lesson :is(.book-key-equation,.book-exercise,.myst-admonition-warning) {
+  background: var(--callout-surface);
+  border-inline-start-color: var(--callout-label);
+  margin-block: 1.15rem;
+}
+
+.reading-lesson :is(.book-key-equation,.book-exercise,.myst-admonition-warning) > .myst-admonition-header {
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
+.reading-lesson :is(.book-key-equation,.book-exercise,.myst-admonition-warning) > .myst-admonition-header .myst-admonition-header-text > p {
+  display: inline-block;
+  margin: 0;
+  padding: .18rem .55rem;
+  border-radius: .24rem;
+  background: var(--callout-label);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.reading-lesson .book-key-equation .book-equation:first-child { margin-block-start: .3rem; }
+.reading-lesson .book-key-equation .book-equation:last-child { margin-block-end: 0; }
+.reading-lesson .book-exercise details { background: var(--surface); }
+
 .chapter-body .katex-display.wrap-equation > .katex { white-space: normal; }
 .chapter-body .wrap-equation .katex-html > .base { display: inline-block; vertical-align: baseline; }
 .chapter-body .wrap-equation .katex-html > .equation-gap { margin-right: .45em !important; }
