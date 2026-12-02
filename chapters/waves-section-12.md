@@ -115,7 +115,7 @@ The [critical-angle figure](#wave-critical-angle-figure) shows the transmitted f
 Reproduced unchanged from [Figure 2.4 in *Electromagnetic Theory for Photonics*](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#fig-2-4). © 2026 the Open-Photonics authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ```
 
-Sweep the incidence angle and compare TE and TM in [Chapter 2 Workshop 2](waves-workshop-02.md).
+Sweep the incidence angle and compare TE and TM in [Chapter 2 Workshop 2](waves-workshop-01.md#interface).
 
 ::::{admonition} Booklet example: TE oblique incidence
 :class: book-exercise

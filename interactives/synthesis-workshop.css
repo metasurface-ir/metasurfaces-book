@@ -1,0 +1,68 @@
+.synthesis-activity {
+  --activity-blue: #1b70c3;
+  --activity-teal: #087c86;
+  --activity-orange: #c45814;
+  --activity-purple: #762fbb;
+  accent-color: var(--activity-blue);
+  min-inline-size: 0;
+  display: grid;
+  gap: .75rem;
+  font-size: .9rem;
+}
+
+html[data-theme=dark] .synthesis-activity {
+  --activity-blue: #7ab8f3;
+  --activity-teal: #52c3cd;
+  --activity-orange: #ffae6a;
+  --activity-purple: #cfa5ff;
+}
+
+.synthesis-activity .activity-controls,
+.synthesis-activity .activity-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .55rem;
+}
+.synthesis-activity label { display: grid; align-content: space-between; gap: .25rem; min-inline-size: 0; }
+.synthesis-activity input[type=range] { inline-size: 100%; margin: 0; direction: ltr; }
+.synthesis-activity select, .synthesis-activity button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: .3rem .5rem;
+  border-radius: .4rem;
+}
+.synthesis-activity .activity-readouts > span {
+  padding: .4rem .55rem;
+  border-inline-start: 3px solid var(--activity-teal);
+  border-radius: .35rem;
+  background: var(--side);
+}
+.synthesis-activity output { display: block; font-weight: 650; color: var(--ink); }
+.synthesis-activity canvas {
+  display: block;
+  width: min(100%, 25rem);
+  aspect-ratio: 2 / 1;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--surface);
+}
+.synthesis-activity .phase-legend {
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: .78rem;
+}
+.synthesis-activity .phase-legend span {
+  inline-size: min(65%, 11rem);
+  block-size: .45rem;
+  border-radius: .5rem;
+  background: linear-gradient(90deg, #19568e, #1d9eac, #eb8e46, #a7337a, #19568e);
+}
+.synthesis-activity .activity-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+.synthesis-activity table { width: 100%; font-variant-numeric: tabular-nums; }
+.synthesis-activity tr[data-selected] td { font-weight: 700; background: var(--accent-mild); }
+.synthesis-activity [hidden] { display: none; }

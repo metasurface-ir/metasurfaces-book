@@ -26,10 +26,11 @@ PUBLISH = BUILD / 'pages'
 BASE = os.environ.get('BASE_URL', '').rstrip('/')
 LANGUAGES = ('en', 'fa')
 WORKSHOP = 'unit-cell-workshop'
-WAVE_WORKSHOPS = {
-    'waves-workshop-01': 'chapter02-workshop-1',
-    'waves-workshop-02': 'chapter02-workshop-2',
+WORKSHOP_HUBS = {
+    'waves-workshop-01': ['chapter02-workshop-1', 'chapter02-workshop-2'],
+    'synthesis-workshop': ['synthesis-workshop'],
 }
+WORKSHOP_REDIRECT = 'waves-workshop-02'
 ATOM_VIEWER = 'meta-atom-3d'
 ATOM_GALLERIES = {
     'foundations-section-02': {'meta-atom-gallery': 'foundations'},
@@ -72,7 +73,7 @@ def nav_rows(toc, files):
                            source=filename)
                 # MyST must export these pages for existing lab links. The
                 # published chapter navigation omits them and their search rows.
-                if chapter_number is not None and filename.endswith('.ipynb'):
+                if (chapter_number is not None and filename.endswith('.ipynb')) or route == WORKSHOP_REDIRECT:
                     row['hidden'] = True
             else:
                 route = {1: 'orientation', 2: 'computational-investigations'}[position]
@@ -156,13 +157,30 @@ def extract(edition, lang, route, routes):
         article.append(frame.extract())
         frame['class'] = ['workshop-frame']
         frame['loading'] = 'eager'
+        frame['scrolling'] = 'no'
     article['class'] = classes
     embedded = ''
-    if route in WAVE_WORKSHOPS:
-        workshop = read_interactive(edition, lang, WAVE_WORKSHOPS[route])
-        workshop['data-book-workshop'] = ''
-        remove_frame(article.iframe)
-        embedded = str(workshop)
+    if route in WORKSHOP_HUBS:
+        for frame in article.select('iframe[src]'):
+            src = urlsplit(frame['src'])
+            name = Path(src.path).stem
+            if name not in WORKSHOP_HUBS[route]:
+                continue
+            workshop = read_interactive(edition, lang, name)
+            workshop['data-book-workshop'] = ''
+            if name == 'synthesis-workshop':
+                workshop['data-synthesis'] = src.query.removeprefix('activity=')
+            placeholder = frame.find_parent('figure') or frame
+            placeholder.replace_with(workshop)
+        # MyST exports headings as direct article children. Keep each complete
+        # activity together with its directions and original links.
+        section = None
+        for node in list(article.children):
+            if getattr(node, 'name', None) == 'h2':
+                section = soup.new_tag('section', attrs={'class': 'workshop-section'})
+                node.insert_before(section)
+            if section is not None:
+                section.append(node.extract())
     if route in ATOM_GALLERIES:
         for label, gallery in ATOM_GALLERIES[route].items():
             viewer = read_interactive(edition, lang, ATOM_VIEWER)
@@ -323,9 +341,17 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             'nav_order': order, 'has_toc': bool(row.get('group')),
             'render_with_liquid': False, 'outline': outline, 'workshop': route == WORKSHOP,
             'chapter_home': row.get('chapter_root', False),
-            'interactive': ATOM_VIEWER if route in ATOM_GALLERIES else WAVE_WORKSHOPS.get(route),
+            'interactives': [ATOM_VIEWER] if route in ATOM_GALLERIES else WORKSHOP_HUBS.get(route, []),
+            'workshop_hub': route in WORKSHOP_HUBS,
             'legacy': legacy.get(route, {}), 'shared_anchors': shared_anchors.get(route, []),
         }
+        if route == WORKSHOP_REDIRECT:
+            attrs['redirect_to'] = base + '/waves-workshop-01/#interface'
+        if route in WORKSHOP_HUBS:
+            paragraph = article.find('p', recursive=False)
+            if paragraph is not None:
+                attrs['workshop_intro'] = title_text(paragraph)
+                paragraph.decompose()
         if lang == 'en' and (number := re.match(r'^\d+(?:\.\d+)+(?=\s)', title)):
             attrs['section_number'] = number[0]
             attrs['heading'] = title[number.end():].lstrip()
@@ -343,12 +369,11 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             if children:
                 actions.append((children[0]['route'], 'شروع مطالعه' if lang == 'fa' else 'Start reading'))
             if chapter == 2:
-                actions.extend((
-                    ('waves-workshop-01', 'کارگاه ۱ — قطبش' if lang == 'fa' else 'Workshop 1 — Polarization'),
-                    ('waves-workshop-02', 'کارگاه ۲ — مرز دو محیط' if lang == 'fa' else 'Workshop 2 — Light at an interface'),
-                ))
+                actions.append(('waves-workshop-01', 'کارگاه فراسطوح فصل ۲' if lang == 'fa' else 'Chapter 2 workshop'))
             elif chapter == 3:
                 actions.append((WORKSHOP, 'کارگاه فراسطوح فصل ۳' if lang == 'fa' else 'Chapter 3 workshop'))
+            elif chapter == 5:
+                actions.append(('synthesis-workshop', 'کارگاه فراسطوح فصل ۵' if lang == 'fa' else 'Chapter 5 workshop'))
             lab = next((item for item in children if item['source'].startswith('labs/')), None)
             if lab:
                 actions.append((lab['route'], 'آزمایشگاه محاسباتی' if lang == 'fa' else 'Computational lab'))

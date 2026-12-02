@@ -208,6 +208,7 @@
     if (!rail || rail.dataset.mergedIntoBook) return;
     rail.dataset.mergedIntoBook = 'true';
     syncTheme();
+    doc.documentElement.style.overflow = 'hidden';
     function fit() {
       frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px';
     }

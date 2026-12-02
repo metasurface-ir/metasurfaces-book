@@ -9,7 +9,7 @@
   "labs/lab-template.md": "847812a1a51f605f9b2d61ebc28f79922c8b778d231b5e2a14dcaff1c6d2b36c",
   "chapters/01-metasurface-foundations.md": "bb4b455181086fc74551290a3cfd020a13e8905064b53dea6b714b60a392fd59",
   "notebooks/01-first-metasurface-model.ipynb": "9361d980138ce2c50204886b4e19581cc7201f31eb198577a2d2f81ced7f4a10",
-  "chapters/02-waves-and-interfaces.md": "973bd3481b8f6a9b41de623b9d055ab86d8673d5329a95478c0fe5cde0f85bbb",
+  "chapters/02-waves-and-interfaces.md": "399f7ed13652bf24220def0a59b74f5f73079c5fb144017f49e0b6d4002a69ab",
   "chapters/02-waves-guide.md": "1bff90c04ed4a4dce28aa83277a82f74e423e2e3e5c5de911d9d9b6319a0152c",
   "chapters/02-waves-review.md": "c69dd75e8fae328770d3a4f5486e8d1db32e70422714f555a564782a920701f7",
   "labs/02-waves-lab.md": "ba9ba608b62f4619773a874b7c8cac8f833250620e424c56240f8a311f3c1296",
@@ -82,9 +82,9 @@
   "chapters/waves-section-07.md": "b8d2633c1cedb7d57d5c0381f7f7f268134e42e785a84394830aebc1d466949c",
   "chapters/waves-section-08.md": "fd7e74f48ad527e72752a1049c2a3ea8c7af494cc2656bd8aa1aeeb5f474409d",
   "chapters/waves-section-09.md": "a277291fba9052371413ebf1105c1e58b90549ef7944b5f363ebcc071be292f3",
-  "chapters/waves-section-10.md": "a45eaaa0f9675957c3c2960d975830959bc8f9d7f7c7c17626f29eb4281553e9",
+  "chapters/waves-section-10.md": "4e1f2235d4ebe209c525bc8780f5dc3bcb24e94035ef2f99eeaeb1434895513a",
   "chapters/waves-section-11.md": "f7c07c15540615fc9d8a5d780bf44922a28813ceb16d4c3da76ec1e630f2e973",
-  "chapters/waves-section-12.md": "b0508cc16c6998aea9dca58295ff4c31a6ed0629d0a0d062d1fb6d1cf5a135f3",
+  "chapters/waves-section-12.md": "192a7c8a8b93a2004ae4c3b0ccd5db8e4241b0640562d226fec5d03ed2676050",
   "chapters/waves-section-13.md": "ff5d5fa1600577bbade4bc87f58daa75c3c1957fbcc311387d364062cb880e24",
   "chapters/waves-section-14.md": "1c6f60fbc5507901b55ce44fc828048bf59695d63927d05efbd67cb63ea26705",
   "chapters/waves-section-15.md": "f8f6dde05d4cdf9e327f74d853bc65a956680afa02849da38ec024209f69c495",
@@ -179,6 +179,7 @@
   "chapters/measurement-section-05.md": "ec290b13b8be536f6c0f1aa8176725248039dc8ef660484f393ddb6773bba80a",
   "chapters/measurement-computational.md": "9f77e0757a8b2929491866f767954f2ea9021e472b18e68bbd185e1831104cd6",
   "chapters/unit-cell-workshop.md": "9083abd50d3b4139bf01d3d7b12d58c28701bc97dabd0db1c7f2036cb61a98be",
-  "chapters/waves-workshop-01.md": "86139227d303bc2470bed59c1e1ea58350de1a146bd5c526e4f25e8ccb489d82",
-  "chapters/waves-workshop-02.md": "41fc7cdd208fbc4e463ba20d48b03286fca7733c702fb684a2e5179f08645950"
+  "chapters/waves-workshop-01.md": "b6a7ab2c863ca5fe62a33374c6a6fb8d83984357c373ab866f3518f0ba536801",
+  "chapters/waves-workshop-02.md": "9da9075086dd7e1e621d1f6f72eaadf747e722cd5a508381876008e4cb384a19",
+  "chapters/synthesis-workshop.md": "8ecf88370ac5a800aab9a31e48676a86949b6e6184c2726bcb95b1fb42f05818"
 }

@@ -115,7 +115,7 @@ $$
 بازنشر بدون تغییرِ [شکل ۲٫۴ از «نظریهٔ الکترومغناطیسی برای فوتونیک»](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-1/ch02/#fig-2-4). © ۲۰۲۶ نویسندگان Open-Photonics. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ```
 
-در [کارگاه ۲ فصل ۲](waves-workshop-02.md) زاویهٔ تابش را تغییر دهید و پاسخ دو قطبش TE و TM را مقایسه کنید.
+در [کارگاه ۲ فصل ۲](waves-workshop-01.md#interface) زاویهٔ تابش را تغییر دهید و پاسخ دو قطبش TE و TM را مقایسه کنید.
 
 ::::{admonition} مثال کتابچه؛ برخورد مایل با قطبش TE
 :class: book-exercise

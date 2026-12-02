@@ -2,8 +2,9 @@
 layout: default
 ---
 {% assign fa = false %}{% if site.lang == 'fa' %}{% assign fa = true %}{% endif %}
-<header class="{% if page.chapter_home or page.route == '' %}chapter-lead{% else %}lesson-title{% endif %}">
+<header class="{% if page.workshop_hub %}chapter-lead workshop-lead{% elsif page.chapter_home or page.route == '' %}chapter-lead{% else %}lesson-title{% endif %}">
   <h1>{% if page.section_number %}<span class="section-number">{{ page.section_number }}</span> {% endif %}{{ page.heading | escape }}</h1>
+  {% if page.workshop_intro %}<p>{{ page.workshop_intro | escape }}</p>{% endif %}
   {% if page.chapter_home and page.actions %}
     <div class="chapter-actions">
     {% for action in page.actions %}

@@ -138,6 +138,7 @@ project:
     - file: chapters/synthesis-computational-11.md
     - file: chapters/synthesis-computational-12.md
     - file: chapters/05-synthesis-guide.md
+    - file: chapters/synthesis-workshop.md
     - file: labs/05-synthesis-lab.md
     - file: notebooks/05-beam-steering.ipynb
     - file: notebooks/05-wavefront-models.ipynb
