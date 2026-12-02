@@ -44,7 +44,17 @@ def validate():
                     assert not b['outputs'], 'Translation source must not fork saved numerical outputs'
                 else:
                     assert re.search('[\u0600-\u06ff]', ''.join(b['source']))
-        if source.suffix == '.md' and source.parent.name == 'chapters':
+        if row.get('route') == 'synthesis-workshop':
+            # The Persian workshop preserves the complete supplied handout.
+            # Its sections link to the corresponding topics in the English summary.
+            asset = ROOT / 'interactives/synthesis-workshop-full.html'
+            markup = asset.read_text(encoding='utf-8')
+            en = source.read_text(encoding='utf-8')
+            anchors = re.findall(r'^\((synthesis-[a-z]+)\)=$', en, re.M)
+            assert all(f'id="{anchor}"' in markup for anchor in anchors)
+            assert markup.count('class="equation') == markup.count('class="katex-display"') > 0
+            assert '../interactives/synthesis-workshop-full.html' in text
+        elif source.suffix == '.md' and source.parent.name == 'chapters':
             equations = lambda value: re.findall(r'\$\$.*?\$\$', value, re.S)
             assert equations(source.read_text(encoding='utf-8')) == equations(text), 'Display equations differ between editions'
             assert len(re.findall(r'^## ', source.read_text(encoding='utf-8'), re.M)) == len(re.findall(r'^## ', text, re.M)), 'A translated chapter or guide section is missing'

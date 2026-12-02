@@ -31,6 +31,7 @@ WORKSHOP_HUBS = {
     'synthesis-workshop': ['synthesis-workshop'],
 }
 WORKSHOP_REDIRECT = 'waves-workshop-02'
+FULL_SYNTHESIS_ASSET = 'synthesis-workshop-full'
 ATOM_VIEWER = 'meta-atom-3d'
 ATOM_GALLERIES = {
     'foundations-section-02': {'meta-atom-gallery': 'foundations'},
@@ -51,6 +52,12 @@ def write(path, text):
 
 def title_text(heading):
     return heading.get_text(' ', strip=True)
+
+
+def workshop_assets(route, lang):
+    if route == 'synthesis-workshop' and lang == 'fa':
+        return [FULL_SYNTHESIS_ASSET]
+    return WORKSHOP_HUBS.get(route, [])
 
 
 def nav_rows(toc, files):
@@ -161,15 +168,19 @@ def extract(edition, lang, route, routes):
     article['class'] = classes
     embedded = ''
     if route in WORKSHOP_HUBS:
+        assets = workshop_assets(route, lang)
         for frame in article.select('iframe[src]'):
             src = urlsplit(frame['src'])
             name = Path(src.path).stem
-            if name not in WORKSHOP_HUBS[route]:
+            if name not in assets:
                 continue
             workshop = read_interactive(edition, lang, name)
             workshop['data-book-workshop'] = ''
             if name == 'synthesis-workshop':
                 workshop['data-synthesis'] = src.query.removeprefix('activity=')
+            if name == FULL_SYNTHESIS_ASSET:
+                outline.extend({'id': heading['id'], 'label': title_text(heading)}
+                               for heading in workshop.select('.unit-heading h2[id], .resource-block h3[id]'))
             placeholder = frame.find_parent('figure') or frame
             placeholder.replace_with(workshop)
         # MyST exports headings as direct article children. Keep each complete
@@ -341,7 +352,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             'nav_order': order, 'has_toc': bool(row.get('group')),
             'render_with_liquid': False, 'outline': outline, 'workshop': route == WORKSHOP,
             'chapter_home': row.get('chapter_root', False),
-            'interactives': [ATOM_VIEWER] if route in ATOM_GALLERIES else WORKSHOP_HUBS.get(route, []),
+            'interactives': [ATOM_VIEWER] if route in ATOM_GALLERIES else workshop_assets(route, lang),
             'workshop_hub': route in WORKSHOP_HUBS,
             'legacy': legacy.get(route, {}), 'shared_anchors': shared_anchors.get(route, []),
         }
@@ -411,6 +422,13 @@ def build_theme():
                 set(anchor_pattern.findall((ROOT / row['source']).read_text(encoding='utf-8'))) &
                 set(anchor_pattern.findall((ROOT / row['translation']).read_text(encoding='utf-8')))
             )
+            if row['route'] == 'synthesis-workshop':
+                full = BeautifulSoup((ROOT / 'interactives' / f'{FULL_SYNTHESIS_ASSET}.html').read_bytes(),
+                                     'lxml', from_encoding='utf-8')
+                anchors[row['route']] = sorted(
+                    set(anchor_pattern.findall((ROOT / row['source']).read_text(encoding='utf-8'))) &
+                    {heading['id'] for heading in full.select('h2[id]')}
+                )
 
     for lang, book_map in [('en', files), ('fa', translations)]:
         edition = SOURCE / ('fa' if lang == 'fa' else '')
