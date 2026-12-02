@@ -329,7 +329,7 @@ html[data-theme=dark] .reading-lesson {
   border: 0;
 }
 
-.reading-lesson :is(.book-key-equation,.book-exercise,.myst-admonition-warning) > .myst-admonition-header .myst-admonition-header-text > p {
+.reading-lesson :is(.book-key-equation,.book-exercise,.myst-admonition-warning) > .myst-admonition-header > .myst-admonition-header-text {
   display: inline-block;
   margin: 0;
   padding: .18rem .55rem;
