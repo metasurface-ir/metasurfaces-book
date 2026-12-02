@@ -13,9 +13,13 @@ Why do the shapes differ, and which should we choose? Recall the equivalent circ
 
 Its familiar resonance estimate is
 
+:::{admonition} LC resonance
+:class: book-key-equation
+
 $$
 f_r=\frac{1}{2\pi\sqrt{LC}}.
 $$
+:::
 
 Changing a dimension, such as a cross-arm length, changes $L$ and $C$. The resonance moves, and the phase at our operating frequency changes. This is how geometry controls phase!
 
@@ -37,11 +41,13 @@ $$
 A single resonance does not guarantee useful full-circle phase coverage at high amplitude. The $LC$ model is an approximation. For geometric phase, the conversion amplitude is rotation-independent only under the appropriate symmetry, illumination, and approximately half-wave response; conversion efficiency can be low. The sign depends on the chosen circular-polarization basis and whether phase means a signed argument or a lag.
 :::
 
+Compare the shapes and their current paths ([Figure](#resonator-geometries)).
+
 ```{figure} ../assets/chapter-03/source-geometries.svg
 :label: resonator-geometries
 :alt: Patch, disk, cross, split ring and dipole resting on dielectric slabs, with gap and current-path annotations.
 
-Figure 3.2a. Five possible meta-atoms. Gap and current-path annotations identify conceptual capacitive and inductive regions, not extracted circuit values.
+Figure 3.2a. **Five possible meta-atoms.** Gap and current-path annotations identify conceptual capacitive and inductive regions, not extracted circuit values.
 ```
 
 :::{iframe} ../interactives/meta-atom-3d.html?gallery=resonators
@@ -50,11 +56,13 @@ Figure 3.2a. Five possible meta-atoms. Gap and current-path annotations identify
 :title: Explore five resonator shapes in 3D
 :::
 
+Compare identical elements at different rotation angles ([Figure](#rotated-meta-atoms)).
+
 ```{figure} ../assets/chapter-03/source-pb.svg
 :label: rotated-meta-atoms
 :alt: Identical rectangular elements on a substrate rotated through zero, forty-five and ninety degrees.
 
-Figure 3.2b. Fixed dimensions, different rotation angles. The geometric-phase relation applies to the converted circular-polarization channel.
+Figure 3.2b. **Fixed dimensions, different rotation angles.** The geometric-phase relation applies to the converted circular-polarization channel.
 ```
 
 :::{iframe} ../interactives/meta-atom-3d.html?gallery=rotation

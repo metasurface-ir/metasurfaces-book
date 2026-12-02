@@ -41,7 +41,6 @@ ATOM_GALLERIES = {
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 FIGURE_LABEL = re.compile(r'(?<!\w)(?:Figure|شکل)\s+(\d+)[.٫–-](\d+)([a-z]|\s+(?:الف|ب))?(?!\w)', re.I)
 SECTION_LABEL = re.compile(r'^\d+(?:[.٫]\d+)+(?=\s)')
-READING_SECTIONS = ('foundations-section-', 'waves-section-')
 
 
 def read_json(path):
@@ -119,14 +118,19 @@ def remove_frame(frame):
     placeholder.decompose()
 
 
-def extract(edition, lang, route, routes):
+def extract(edition, lang, route, routes, chapter):
     path = edition / route / 'index.html'
     soup = BeautifulSoup(path.read_bytes(), 'lxml', parse_only=SoupStrainer('article'))
     article = soup.select_one('article')
     if article is None or article.h1 is None:
         raise ValueError(f'Missing article or title in {path}')
     title = title_text(article.h1)
-    reading_lesson = route.startswith(READING_SECTIONS)
+    number = SECTION_LABEL.match(title)
+    reading_lesson = (
+        chapter in range(1, 6)
+        and number is not None
+        and int(re.split(r'[.٫]', number[0], maxsplit=1)[0]) == chapter
+    )
     for node in article.find_all(recursive=False):
         classes = node.get('class', [])
         if node.get('id') in {'skip-to-frontmatter', 'skip-to-article'} or set(classes) & {
@@ -350,7 +354,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
         if row.get('group'):
             content[route] = (row['nav_title'], [], None, '')
         else:
-            content[route] = extract(edition, lang, route, all_routes)
+            content[route] = extract(edition, lang, route, all_routes, row['number'])
     link_figures(content, rows, base, lang)
     labels = {row['route']: row['nav_title'] or content[row['route']][0] for row in rows}
 
@@ -390,7 +394,8 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
             if paragraph is not None:
                 attrs['workshop_intro'] = title_text(paragraph)
                 paragraph.decompose()
-        if (lang == 'en' or route.startswith(READING_SECTIONS)) and (number := SECTION_LABEL.match(title)):
+        reading_lesson = article is not None and 'reading-lesson' in article['class']
+        if (lang == 'en' or reading_lesson) and (number := SECTION_LABEL.match(title)):
             attrs['section_number'] = number[0]
             attrs['heading'] = title[number.end():].lstrip()
         parent = row['parent_route']

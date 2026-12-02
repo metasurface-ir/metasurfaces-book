@@ -8,9 +8,13 @@ Floquetâ€™s theorem does more than connect fields in neighboring cells. It revea
 
 When a wave meets a periodic array, the repeating structure can add spatial momentum to the wave or subtract it. For a one-dimensional structure, the tangential wavenumber of Floquet order $m$ is:
 
+:::{admonition} Tangential wavevector of a Floquet order
+:class: book-key-equation
+
 $$
 k_{x,m}=k_x+\frac{2\pi m}{p}.
 $$
+:::
 
 Here:
 
@@ -34,7 +38,10 @@ In simple terms, each Floquet order $(m,n)$ is a possible pathway for the waveâ€
 These are possible channels. A channel can be open yet have zero amplitude because of symmetry or destructive interference. The structure and boundary matching determine its amplitude.
 :::
 
+Compare the order positions with the propagating interval ([Figure](#floquet-channel-maps)).
+
 ```{figure} ../assets/chapter-04/channel-maps.png
+:label: floquet-channel-maps
 :alt: Original course calculation: geometry and allowed channels, not a prediction of grating efficiency.
 
 Original course calculation: geometry and allowed channels, not a prediction of grating efficiency.

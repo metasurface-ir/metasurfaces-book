@@ -279,7 +279,7 @@ html[data-theme=dark] .reading-lesson {
 .reading-lesson :is(strong, b) { color: var(--ink); font-weight: 700; }
 .reading-lesson :is(h2,h3), .lesson-title:has(+ .chapter-grid .reading-lesson) h1 { line-height: 1.35; }
 
-.reading-lesson > :is(h2,h3):not(:first-child) {
+.reading-lesson > :is(h2,h3):has(.section-number) {
   padding-block-start: .55rem;
   border-block-start: 1px solid var(--line);
 }
