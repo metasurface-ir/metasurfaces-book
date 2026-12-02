@@ -1,6 +1,6 @@
 # Chapter 4 Metasurfaces Workshop
 
-Use the Floquet Explorer to find which diffraction channels are open. Then build an optical array with a prescribed phase progression and test when a second beam appears.
+Use the Floquet Explorer to find which diffraction channels are open. Then watch the wavefronts of a finite array and see how steering changes its beam and grating lobes.
 
 (diffraction-explorer)=
 ## 4.1 Floquet Explorer
@@ -13,36 +13,47 @@ Use the Floquet Explorer to find which diffraction channels are open. Then build
 The diffraction tabs connect the light interval and light circle to the propagation conditions in [Sections 4.3](floquet-section-03.md) and [4.5](floquet-section-05.md).
 
 (optical-array)=
-## 4.2 Optical phased array
+## 4.2 Optical phased array at 1550 nm
 
-Set the beam’s target angle and independently move the observation probe. The upper plot shows how much power the array sends in each direction. The ruler below it tracks the possible orders, and the phasor plot shows how the individual emitters add up at the probe.
+Start with the animated array. The near-field panel shows the instantaneous wavefronts and the phase of each emitter. The far-field panel shows the main beam and the grating lobes. Use **Periodic reflection** to add an incoming plane wave and observe the reflected orders.
 
 :::{iframe} ../interactives/chapter04-optical-array.html
 :width: 100%
-:title: Optical array phase-matching experiment
+:title: Optical phased array and periodic reflection
 :::
 
-Start with the $0.80\,\mu\mathrm m$ period and $1.55\,\mu\mathrm m$ vacuum wavelength used in the Floquet Explorer. Place $N$ equal emitters in air at positions $x_j=jd$. Measure the target angle $\theta_0$ and probe angle $\theta$ from the array normal, and put $u_0=\sin\theta_0$ and $u=\sin\theta$. The excitation of emitter $j$ is proportional to $e^{-ij\Delta\Phi}$, where $\Delta\Phi=k_0d\,u_0$. The path-length difference from emitter $j$ to the probe contributes $e^{ik_0jdu}$. Together these give the adjacent-emitter phase step $q=k_0d(u-u_0)$.
+### How to read the array
+
+Adjacent emitters are separated by $d$ and driven with a phase lag $\Delta\Phi$. Their waves reinforce in any direction where the path phase compensates for that lag modulo $2\pi$. For observation angle $\theta$ measured from the normal, the relative power of $N$ equal emitters in air is
 
 $$
 \begin{aligned}
-S(u)&=\frac{1}{N}\sum_{j=0}^{N-1} e^{ijq},\qquad
-P(u)=|S(u)|^2,\\
-u_m&=u_0+m\frac{\lambda_0}{d},
-& |u_m|&<1\quad\text{for an open order}.
+q &= k_0d\sin\theta-\Delta\Phi,\\
+P(\theta) &= \left|\frac{1}{N}\sum_{n=0}^{N-1}e^{inq}\right|^2,\\
+\sin\theta_m &= \frac{\Delta\Phi+2\pi m}{k_0d}.
 \end{aligned}
 $$
 
-At a phase-matched direction, $q$ is a multiple of $2\pi$. All phasors then point along the positive real axis, so $P=1$. An order is open for $|u_m|<1$. At $|u_m|=1$ the beam points along the array plane. The half-power width measures the angle between the two $P=1/2$ points around the target. This scalar far-field model assumes equal emitter amplitudes and omits the element radiation pattern, polarization, and mutual coupling.
+The main beam has $m=0$. Each additional order with $|\sin\theta_m|<1$ gives a grating lobe. The width readout uses $\mathrm{HPBW}\approx 0.886\lambda_0/(Nd\cos\theta_0)$ in radians. A larger aperture narrows the beam, and steering far from the normal broadens it. This estimate works best for large arrays away from grazing.
 
-:::{dropdown} Predict when a new beam will appear
-Hold the target at $24^\circ$ and raise the pitch from $0.80$ to $1.20\,\mu\mathrm m$. Which order enters the shaded interval first? Move the probe to that order and compare its phasor sum with the sum at the target.
+A chip distributes light from a splitter tree to separate phase shifters and grating emitters. Closely packed silicon waveguides can couple to each other. Alternating their widths, making the spacing nonuniform, or limiting the steering range can reduce the problem. The angular plot uses identical emitters and omits the element pattern. In a grating-emitter array, tuning the wavelength can steer along the orthogonal axis.
 
-The $m=-1$ order reaches the grazing limit at $d=\lambda_0/(1+\sin24^\circ)\approx1.102\,\mu\mathrm m$. Above that pitch it becomes a second beam. At both phase-matched directions, the phasors line up and their normalized sum is one.
+:::{figure} ../assets/chapter-04/open-photonics-array.svg
+:label: open-photonics-apa
+:alt: An eight-channel optical phased array with a splitter tree and phase shifters, and a comparison of angular power patterns for two emitter pitches.
+
+**Open-Photonics Figure 41.2.** An eight-channel chip layout and the angular response for two pitches at a fixed steering angle. Figure by the Open-Photonics authors, reproduced from [Chapter 41](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-10/ch41/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 :::
 
-:::{dropdown} Find the first cancellation
-Return to $d=0.80\,\mu\mathrm m$, choose **Probe the first null**, and trace the sum. Double the emitter count from 9 to 18 and locate the first null again.
+(periodic-reflection)=
+### See periodic reflection
 
-At the first null, the phasors turn by $2\pi/N$ from one emitter to the next and form a closed polygon. Doubling $N$ halves the null’s separation from the target in $u$, without changing the order positions on the ruler.
-:::
+Select **Periodic reflection**, set $d=0.75\,\mu\mathrm m$ and $\Delta\Phi=0^\circ$, then change the incidence angle. The incoming wave is drawn with an arrow toward the surface. The main reflected direction follows the specular angle. Increase the phase step or pitch to see where additional reflected orders can appear. The cell excitation includes the local phase of the incident plane wave, so
+
+$$
+\sin\theta_m = \sin\theta_i + \frac{\Delta\Phi+2\pi m}{k_0d}.
+$$
+
+The field view adds the incoming plane wave and the scalar waves from the cells. This model shows phase matching, interference and beam directions. The far-field chart is normalized to the array factor, so its vertical scale gives relative power within the scattered pattern.
+
+The optical-array activity follows the demonstrations and teaching sequence of [Open-Photonics, Section 41.2](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-10/ch41/#412lidar-and-optical-phased-arrays), adapted for this book. Periodic reflection is an additional Chapter 4 example.

@@ -11,11 +11,12 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-# Original Open-Photonics artwork is separately credited in assets/chapter-02/README.md.
+# Open-Photonics illustrations are credited in the corresponding chapter asset directories.
 OPEN_PHOTONICS_FIGURES = {
     ROOT / 'assets/chapter-02/open-photonics-plane-wave.svg',
     ROOT / 'assets/chapter-02/open-photonics-fresnel-polarizations.svg',
     ROOT / 'assets/chapter-02/open-photonics-total-internal-reflection.svg',
+    ROOT / 'assets/chapter-04/open-photonics-array.svg',
 }
 
 
