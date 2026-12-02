@@ -41,6 +41,10 @@ ATOM_GALLERIES = {
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 FIGURE_LABEL = re.compile(r'(?<!\w)(?:Figure|شکل)\s+(\d+)[.٫–-](\d+)([a-z]|\s+(?:الف|ب))?(?!\w)', re.I)
 SECTION_LABEL = re.compile(r'^\d+(?:[.٫]\d+)+(?=\s)')
+READING_SECTION_PREFIXES = (
+    'foundations-section-', 'waves-section-', 'unit-cell-section-',
+    'floquet-section-', 'synthesis-section-',
+)
 
 
 def read_json(path):
@@ -118,6 +122,15 @@ def remove_frame(frame):
     placeholder.decompose()
 
 
+def is_reading_lesson(route, chapter, title):
+    number = SECTION_LABEL.match(title)
+    return (
+        route.startswith(READING_SECTION_PREFIXES)
+        and number is not None
+        and int(re.split(r'[.٫]', number[0], maxsplit=1)[0]) == chapter
+    )
+
+
 def extract(edition, lang, route, routes, chapter):
     path = edition / route / 'index.html'
     soup = BeautifulSoup(path.read_bytes(), 'lxml', parse_only=SoupStrainer('article'))
@@ -125,12 +138,7 @@ def extract(edition, lang, route, routes, chapter):
     if article is None or article.h1 is None:
         raise ValueError(f'Missing article or title in {path}')
     title = title_text(article.h1)
-    number = SECTION_LABEL.match(title)
-    reading_lesson = (
-        chapter in range(1, 6)
-        and number is not None
-        and int(re.split(r'[.٫]', number[0], maxsplit=1)[0]) == chapter
-    )
+    reading_lesson = is_reading_lesson(route, chapter, title)
     for node in article.find_all(recursive=False):
         classes = node.get('class', [])
         if node.get('id') in {'skip-to-frontmatter', 'skip-to-article'} or set(classes) & {
