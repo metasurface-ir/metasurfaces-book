@@ -8,55 +8,62 @@
   <script defer src="chapter04-optical-array.js"></script>
 </head>
 <body>
-  <main data-optical-array aria-label="Optical phased array simulator" data-fa-label="شبیه‌ساز آرایۀ فازی نوری">
-    <div class="array-presets">
-      <button type="button" data-array-preset="wide" data-fa="۱۶ گسیلنده، فاصلۀ ۲ میکرومتر">16 emitters, 2 μm pitch</button>
-      <button type="button" data-array-preset="compact" data-fa="۱۶ گسیلنده، فاصلۀ ۰٫۷۵ میکرومتر">16 emitters, 0.75 μm pitch</button>
-      <button type="button" data-array-preset="narrow" data-fa="۳۲ گسیلنده، فاصلۀ ۰٫۷۵ میکرومتر">32 emitters, 0.75 μm pitch</button>
-      <button type="button" data-array-pause data-fa="مکث پویانمایی">Pause animation</button>
-    </div>
-
-    <div class="array-plots">
-      <figure>
-        <figcaption data-fa="میدان اسکالرِ نزدیک آرایه">Scalar field near the array</figcaption>
-        <canvas data-array-field width="500" height="270" role="img" aria-label="Animated field, emitter phases, and phase-matched beam directions" data-fa-label="پویانمایی میدان، فاز گسیلنده‌ها و جهت‌ پرتوهای هم‌فاز"></canvas>
-      </figure>
-      <figure>
-        <figcaption data-fa="توان نرمال‌شدۀ دوردست (dB)">Normalized far-field power (dB)</figcaption>
-        <canvas data-array-pattern width="500" height="270" role="img" aria-label="Array factor from −90 to +90 degrees, with the matched diffraction orders marked" data-fa-label="ضریب آرایه از منفی ۹۰ تا مثبت ۹۰ درجه و نشانۀ مرتبه‌های هم‌فاز"></canvas>
-      </figure>
-    </div>
-    <p class="array-legend">
-      <span class="array-main" data-fa="پرتو اصلی (m = ۰)">Main beam (m = 0)</span>
-      <span class="array-extra" data-fa="گلبرگ توری یا مرتبهٔ مماسی">Grating lobe or grazing order</span>
-      <span class="array-sign" data-fa="میدان مثبت: گرم · منفی: آبی">Positive field: warm · negative: blue</span>
-    </p>
-
-    <dl class="array-stats">
-      <div><dt data-fa="زاویۀ هدایت">Steering angle</dt><dd data-array-result="angle">—</dd></div>
-      <div><dt data-fa="پهنای نیم‌توان">Half-power width</dt><dd data-array-result="width">—</dd></div>
-      <div><dt data-fa="گلبرگ‌های توری">Grating lobes</dt><dd data-array-result="lobes">—</dd></div>
-      <div><dt data-fa="بازهٔ هدایت بدون گلبرگ توری">Grating-lobe-free scan</dt><dd data-array-result="scan">—</dd></div>
-    </dl>
-
+  <main data-optical-array role="region" aria-label="Optical array phase-matching experiment" data-fa-label="آزمایش تطبیق فاز در آرایۀ نوری">
     <div class="array-controls">
       <label>
         <span data-fa="تعداد گسیلنده‌ها N">Emitters N</span>
-        <output for="array-count" data-array-output="count">16</output>
-        <input id="array-count" name="count" type="range" min="4" max="64" step="1" value="16">
+        <output for="array-count" data-array-output="count" dir="ltr">9</output>
+        <input id="array-count" name="count" type="range" min="4" max="36" step="1" value="9">
       </label>
       <label>
-        <span data-fa="فاصلۀ گسیلنده‌ها d (µm)">Emitter pitch d (µm)</span>
-        <output for="array-pitch" data-array-output="pitch">2.00</output>
-        <input id="array-pitch" name="pitch" type="range" min="0.45" max="3.2" step="0.01" value="2">
+        <span data-fa="فاصلۀ گسیلنده‌ها d (µm)">Pitch d (µm)</span>
+        <output for="array-pitch" data-array-output="pitch" dir="ltr">0.80</output>
+        <input id="array-pitch" name="pitch" type="range" min="0.55" max="1.80" step="0.01" value="0.80">
       </label>
       <label>
-        <span data-fa="عقب‌افتادگی فاز ΔΦ (°)">Phase lag ΔΦ (°)</span>
-        <output for="array-lag" data-array-output="lag">60</output>
-        <input id="array-lag" name="lag" type="range" min="-180" max="180" step="1" value="60">
+        <span data-fa="زاویۀ هدف θ₀">Target angle θ₀</span>
+        <output for="array-target" data-array-output="target" dir="ltr">24°</output>
+        <input id="array-target" name="target" type="range" min="-60" max="60" step="1" value="24">
+      </label>
+      <label>
+        <span data-fa="زاویۀ مشاهده θ">Probe angle θ</span>
+        <output for="array-probe" data-array-output="probe" dir="ltr">0°</output>
+        <input id="array-probe" name="probe" type="range" min="-90" max="90" step="any" value="0">
       </label>
     </div>
-    <p class="array-orders" data-array-orders></p>
+
+    <figure class="array-plot">
+      <figcaption data-fa="توان نسبی آرایه و جای نقطۀ مشاهده">Relative array power and the probe position</figcaption>
+      <canvas data-array-pattern width="720" height="255" role="img" aria-label="Relative far-field power versus transverse wavevector in the propagating interval" data-fa-label="توان نسبی دوردست برحسب مؤلفۀ مماسی بردار موج در بازۀ انتشار"></canvas>
+      <div class="array-key">
+        <span class="array-key-match" data-fa="جهت‌های هم‌فاز">Phase-matched directions</span>
+        <span class="array-key-probe" data-fa="جهت مشاهده">Probe direction</span>
+      </div>
+    </figure>
+
+    <div class="array-diagnostics">
+      <section class="array-panel">
+        <h3 data-fa="آیا مرتبۀ دیگری وارد بازۀ انتشار شده است؟">Has another order entered the propagating interval?</h3>
+        <canvas data-array-orders width="380" height="138" role="img" aria-label="Transverse wavevector ruler with the propagating interval shaded and orders labeled" data-fa-label="خط‌کشِ بردار موج مماسی با بازۀ انتشارِ رنگ‌شده و شمارهٔ مرتبه‌ها"></canvas>
+        <p data-array-cutoff></p>
+        <div class="array-order-buttons" data-array-order-buttons role="group" aria-label="Move the probe to a phase-matched direction" data-fa-label="انتقال نقطۀ مشاهده به جهت هم‌فاز"></div>
+      </section>
+      <section class="array-panel">
+        <h3 data-fa="فازورها در جهت مشاهده چگونه جمع می‌شوند؟">How do the phasors add at the probe?</h3>
+        <div class="array-probe-tools">
+          <button type="button" data-array-null data-fa="مشاهدۀ نخستین صفر">Probe the first null</button>
+          <button type="button" data-array-trace data-fa="نمایش گام‌به‌گام جمع">Trace the sum</button>
+        </div>
+        <canvas data-array-phasors width="380" height="148" role="img" aria-label="Head-to-tail addition of the normalized emitter phasors, with the resultant drawn from the origin" data-fa-label="جمع سر به تهِ فازورهای نرمال‌شدۀ گسیلنده‌ها و بردارِ حاصل از مبدأ"></canvas>
+      </section>
+    </div>
+
+    <dl class="array-stats">
+      <div><dt data-fa="عقب‌افتادگی تحریک ΔΦ">Excitation lag ΔΦ</dt><dd data-array-result="lag" dir="ltr">—</dd></div>
+      <div><dt data-fa="اختلاف فاز در جهت مشاهده">Phase step at probe</dt><dd data-array-result="phase" dir="ltr">—</dd></div>
+      <div><dt data-fa="توان نسبی در جهت مشاهده">Relative power at probe</dt><dd data-array-result="power" dir="ltr">—</dd></div>
+      <div><dt data-fa="پهنای زاویه‌ایِ نیم‌توان">Angular half-power width</dt><dd data-array-result="width" dir="ltr">—</dd></div>
+    </dl>
   </main>
 </body>
 </html>

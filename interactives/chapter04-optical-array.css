@@ -1,127 +1,155 @@
 [data-optical-array] {
-  --array-panel: #111d32;
-  --array-plot: #0c1628;
-  --array-boundary: #374761;
-  --array-text: #e7edf9;
-  --array-muted: #b1bdd4;
-  --array-main: #f4bf72;
-  --array-extra: #f38eaa;
-  --array-curve: #79b7f4;
-  --array-grid: #2b3b57;
-  background: var(--array-panel);
-  border: 1px solid var(--array-boundary);
-  border-radius: .65rem;
-  color: var(--array-text);
-  padding: clamp(.55rem, 1.4vw, .85rem);
+  --array-curve: #126a78;
+  --array-match: #9c4c16;
+  --array-probe: #6045a9;
+  --array-open: #e6f4f4;
+  --array-ink: var(--ink, #252b3b);
+  --array-muted: var(--muted, #526179);
+  --array-line: var(--line, #d6deea);
+  --array-surface: var(--surface, #fff);
+  --array-panel: var(--side, #f5f6fa);
   min-inline-size: 0;
+  color: var(--array-ink);
 }
 
-[data-optical-array] .array-presets,
-[data-optical-array] .array-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .38rem .55rem;
-  margin: 0 0 .6rem;
+html[data-theme="dark"] [data-optical-array] {
+  --array-curve: #6dd9e0;
+  --array-match: #ffc184;
+  --array-probe: #cabbff;
+  --array-open: #233d47;
 }
 
-[data-optical-array] button {
-  border: 1px solid var(--array-boundary);
-  background: var(--array-plot);
-  color: var(--array-text);
-  border-radius: .4rem;
-  padding: .28rem .5rem;
-  font: inherit;
-  font-size: .82rem;
-  cursor: pointer;
-}
-
-[data-optical-array] button:is(:hover, [aria-pressed="true"]) {
-  border-color: var(--array-main);
-  color: var(--array-main);
-}
-
-[data-optical-array] .array-plots,
+[data-optical-array] .array-controls,
 [data-optical-array] .array-stats,
-[data-optical-array] .array-controls {
+[data-optical-array] .array-diagnostics {
   display: grid;
-  gap: .48rem;
+  gap: .55rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 
-[data-optical-array] .array-plots {
+[data-optical-array] .array-diagnostics {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  margin-block: .6rem;
 }
 
-[data-optical-array] .array-stats {
-  grid-template-columns: repeat(auto-fit, minmax(min(45%, 8.5rem), 1fr));
-  margin-block: .5rem .7rem;
-}
-
-[data-optical-array] .array-controls {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-  gap: .4rem .8rem;
-}
-
-[data-optical-array] :is(figure, .array-stats > div) {
-  background: var(--array-plot);
-  border: 1px solid var(--array-boundary);
-  border-radius: .45rem;
-  margin: 0;
-  min-inline-size: 0;
-}
-
-[data-optical-array] figcaption,
-[data-optical-array] dt {
-  color: var(--array-muted);
-  font-size: .82rem;
-}
-
-[data-optical-array] figcaption { padding: .36rem .55rem 0; }
-
-[data-optical-array] canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  direction: ltr;
-  border-radius: 0 0 .45rem .45rem;
-}
-
-[data-optical-array] .array-stats > div { padding: .36rem .55rem; }
-[data-optical-array] dd { margin: 0; font-weight: 650; }
-
-[data-optical-array] label {
+[data-optical-array] .array-controls label {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
-  gap: .2rem .45rem;
-  font-size: .84rem;
+  gap: .15rem .4rem;
+  padding: .5rem .62rem;
+  border: 1px solid var(--array-line);
+  border-radius: .45rem;
+  background: var(--array-panel);
+  font-size: .85rem;
+}
+
+[data-optical-array] input {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  accent-color: var(--array-curve);
 }
 
 [data-optical-array] output,
 [data-optical-array] dd {
   font-variant-numeric: tabular-nums;
+  text-align: start;
+  font-weight: 650;
 }
 
-[data-optical-array] output { color: var(--array-main); }
+[data-optical-array] output { color: var(--array-curve); }
 
-[data-optical-array] input {
-  grid-column: 1 / -1;
-  width: 100%;
-  accent-color: var(--array-main);
+[data-optical-array] .array-plot,
+[data-optical-array] .array-panel {
+  background: var(--array-surface);
+  border: 1px solid var(--array-line);
+  border-radius: .55rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .5rem .65rem;
 }
 
-[data-optical-array] .array-legend,
-[data-optical-array] .array-orders {
-  margin-block: .45rem 0;
-  font-size: .82rem;
+[data-optical-array] .array-plot { margin-block-start: .55rem; }
+
+[data-optical-array] :is(figcaption, .array-panel h3) {
+  color: var(--array-ink);
+  text-align: start;
+  font-size: .92rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+[data-optical-array] canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  direction: ltr;
+}
+
+[data-optical-array] :is(.array-key, .array-order-buttons, .array-probe-tools) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .34rem .6rem;
+  font-size: .8rem;
+}
+
+[data-optical-array] :is(.array-order-buttons, .array-probe-tools) {
+  margin-block: .32rem;
+}
+
+[data-optical-array] button {
+  font: inherit;
+  color: var(--array-ink);
+  border: 1px solid var(--array-line);
+  border-radius: .35rem;
+  background: var(--array-panel);
+  padding: .28rem .48rem;
+  cursor: pointer;
+}
+
+[data-optical-array] button:is(:hover, :focus-visible) {
+  color: var(--array-probe);
+  border-color: var(--array-probe);
+}
+
+[data-optical-array] .array-key-match { color: var(--array-match); }
+[data-optical-array] .array-key-probe { color: var(--array-probe); }
+
+[data-optical-array] .array-key > span::before {
+  content: "◆ ";
+  font-size: .76em;
+}
+
+[data-optical-array] p[data-array-cutoff] {
   color: var(--array-muted);
+  font-size: .81rem;
+  margin-block: .15rem;
 }
 
-[data-optical-array] .array-main { color: var(--array-main); }
-[data-optical-array] .array-extra { color: var(--array-extra); }
-[data-optical-array] .array-legend > span + span::before { content: '· '; }
+[data-optical-array] .array-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(40%, 9rem), 1fr));
+  margin: 0;
+}
+
+[data-optical-array] .array-stats > div {
+  padding: .3rem .6rem;
+  border-inline-start: 2px solid var(--array-line);
+  background: var(--array-panel);
+}
+
+[data-optical-array] dt {
+  color: var(--array-muted);
+  font-size: .8rem;
+}
+
+[data-optical-array] dd {
+  margin: 0;
+  text-align: end;
+}
 
 main[data-optical-array]:not([data-book-workshop]) {
-  max-inline-size: 68rem;
+  max-inline-size: 59rem;
   margin: 1rem auto;
+  padding: .7rem;
   font: 1rem/1.55 system-ui, sans-serif;
 }

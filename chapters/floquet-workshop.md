@@ -1,6 +1,6 @@
 # Chapter 4 Metasurfaces Workshop
 
-Use the Floquet Explorer to find which diffraction channels can carry energy away from a periodic surface. Then steer an optical phased array and see how a finite aperture turns phase-matched directions into beams.
+Use the Floquet Explorer to find which diffraction channels are open. Then build an optical array with a prescribed phase progression and test when a second beam appears.
 
 (diffraction-explorer)=
 ## 4.1 Floquet Explorer
@@ -15,24 +15,34 @@ The diffraction tabs connect the light interval and light circle to the propagat
 (optical-array)=
 ## 4.2 Optical phased array
 
+Set the beam’s target angle and independently move the observation probe. The upper plot shows how much power the array sends in each direction. The ruler below it tracks the possible orders, and the phasor plot shows how the individual emitters add up at the probe.
+
 :::{iframe} ../interactives/chapter04-optical-array.html
 :width: 100%
-:title: Optical phased array
+:title: Optical array phase-matching experiment
 :::
 
-The array has $N$ equally spaced emitters in air at $\lambda_0=1.55\,\mu\mathrm m$. Each emitter lags its neighbor by an additional phase $\Delta\Phi$. When the path difference toward angle $\theta$ compensates for that lag modulo $2\pi$, the fields add coherently. The normalized array factor for $q=k_0d\sin\theta-\Delta\Phi$ is
+Start with the $0.80\,\mu\mathrm m$ period and $1.55\,\mu\mathrm m$ vacuum wavelength used in the Floquet Explorer. Place $N$ equal emitters in air at positions $x_j=jd$. Measure the target angle $\theta_0$ and probe angle $\theta$ from the array normal, and put $u_0=\sin\theta_0$ and $u=\sin\theta$. The excitation of emitter $j$ is proportional to $e^{-ij\Delta\Phi}$, where $\Delta\Phi=k_0d\,u_0$. The path-length difference from emitter $j$ to the probe contributes $e^{ik_0jdu}$. Together these give the adjacent-emitter phase step $q=k_0d(u-u_0)$.
 
 $$
-P(\theta) = \left|\frac{1}{N}\sum_{n=0}^{N-1}e^{inq}\right|^2,\qquad
-\sin\theta_m=\frac{\Delta\Phi+2\pi m}{k_0d}.
+\begin{aligned}
+S(u)&=\frac{1}{N}\sum_{j=0}^{N-1} e^{ijq},\qquad
+P(u)=|S(u)|^2,\\
+u_m&=u_0+m\frac{\lambda_0}{d},
+& |u_m|&<1\quad\text{for an open order}.
+\end{aligned}
 $$
 
-Angles are measured from the array normal. The beamwidth is the full angular width of the $m=0$ peak at half power. The field animation uses an illustrative scalar sum, while the power plot uses the finite array factor. Both models leave out element radiation patterns, polarization, and mutual coupling.
+At a phase-matched direction, $q$ is a multiple of $2\pi$. All phasors then point along the positive real axis, so $P=1$. An order is open for $|u_m|<1$. At $|u_m|=1$ the beam points along the array plane. The half-power width measures the angle between the two $P=1/2$ points around the target. This scalar far-field model assumes equal emitter amplitudes and omits the element radiation pattern, polarization, and mutual coupling.
 
-:::{dropdown} Try it and check your prediction
-Start with the 16-emitter preset. Reduce the pitch from $2.00$ to $0.75\,\mu\mathrm m$ at the same phase lag. Which peaks disappear? Then double the number of emitters at the smaller pitch. Which part of the plot changes?
+:::{dropdown} Predict when a new beam will appear
+Hold the target at $24^\circ$ and raise the pitch from $0.80$ to $1.20\,\mu\mathrm m$. Which order enters the shaded interval first? Move the probe to that order and compare its phasor sum with the sum at the target.
 
-The smaller pitch moves the $m=\pm1$ directions outside the visible interval $-1\leq\sin\theta\leq1$. Doubling $N$ narrows the main beam without moving its center. The grating-lobe directions follow the same phase-matching idea as the open orders in the first activity.
+The $m=-1$ order reaches the grazing limit at $d=\lambda_0/(1+\sin24^\circ)\approx1.102\,\mu\mathrm m$. Above that pitch it becomes a second beam. At both phase-matched directions, the phasors line up and their normalized sum is one.
 :::
 
-Inspired by [Open-Photonics, Chapter 41](https://www.kithminrw.com/silicon-photonics-lasers-tutorial/part-10/ch41/). The plots and implementation were developed for this book.
+:::{dropdown} Find the first cancellation
+Return to $d=0.80\,\mu\mathrm m$, choose **Probe the first null**, and trace the sum. Double the emitter count from 9 to 18 and locate the first null again.
+
+At the first null, the phasors turn by $2\pi/N$ from one emitter to the next and form a closed polygon. Doubling $N$ halves the null’s separation from the target in $u$, without changing the order positions on the ruler.
+:::
