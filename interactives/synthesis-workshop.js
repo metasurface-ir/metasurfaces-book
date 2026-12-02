@@ -110,8 +110,9 @@
       }
       case 'library': {
         root.innerHTML = controls(slider('target',tr('Target lag (°)','تأخیر هدف (°)'),0,359,340) +
-          select('count',tr('Allowed states','تعداد حالت‌های مجاز'),[[8,tr('Eight','هشت')],[4,tr('Four','چهار')]])) +
-          plot(tr('Top view and stack of the selected grounded patch','نمای بالا و لایه‌های پچ زمین‌دار منتخب')) +
+          select('count',tr('Allowed states','تعداد حالت‌های مجاز'),[[8,tr('Eight','هشت')],[4,tr('Four','چهار')]]) +
+          slider('view',tr('View angle (°)','زاویهٔ دید (°)'),0,180,30)) +
+          plot(tr('3D schematic of the selected grounded patch','نمای سه‌بعدی شماتیک پچ زمین‌دار منتخب')) +
           readouts([['length',tr('Patch length (mm)','طول پچ (میلی‌متر)')],['error',tr('Signed lag error','خطای علامت‌دار تأخیر')]]) +
           table([tr('Length (mm)','طول (میلی‌متر)'),tr('Lag','تأخیر فاز'),tr('Signed error','خطای علامت‌دار')]);
         update=()=>{
@@ -119,12 +120,27 @@
           const entries=library.filter((_,i)=>value('count')===8||i%2===0);
           const errors=entries.map(([,lag])=>signed(lag-target));
           const best=errors.reduce((pick,error,i)=>Math.abs(error)<Math.abs(errors[pick])?i:pick,0);
-          const length=entries[best][0], ctx=context(), size=29*length;
-          ctx.fillStyle=color('blue');ctx.fillRect(22,25,150,150);
-          ctx.fillStyle=color('orange');ctx.fillRect(97-size/2,100-size/2,size,size);
-          ctx.fillStyle=color('teal');ctx.fillRect(222,108,151,35);
-          ctx.fillStyle=color('purple');ctx.fillRect(222,143,151,6);
-          ctx.fillStyle=color('orange');ctx.fillRect(297-size/2,102,size,6);
+          const length=entries[best][0], ctx=context(), yaw=value('view')*radians;
+          const c=Math.cos(yaw), s=Math.sin(yaw);
+          const xy=([x,y,z])=>[200+27*(c*x-s*y),110+12*(s*x+c*y)-22*z];
+          function layer(side, bottom, thickness, topColor, edgeColor) {
+            const r=side/2, rim=[[-r,-r],[r,-r],[r,r],[-r,r]];
+            const lower=rim.map(([x,y])=>xy([x,y,bottom]));
+            const upper=rim.map(([x,y])=>xy([x,y,bottom+thickness]));
+            function face(points, fill) {
+              ctx.beginPath();
+              points.forEach(([x,y])=>ctx.lineTo(x,y));
+              ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+            }
+            for(let i=0;i<4;i++){
+              const next=(i+1)%4;
+              if(upper[next][0]<upper[i][0]) face([upper[i],upper[next],lower[next],lower[i]],edgeColor);
+            }
+            face(upper,topColor);
+          }
+          layer(5,0,.12,color('purple'),color('purple'));
+          layer(5,.12,.8,color('teal'),color('blue'));
+          layer(length,.92,.07,'#e99858',color('orange'));
           show('length',format(length));show('error',angle(errors[best]));
           rows(entries.map(([l,phase],i)=>[format(l),angle(phase),angle(errors[i])]),best);
         };
