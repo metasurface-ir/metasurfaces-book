@@ -15,11 +15,16 @@ project:
   - computational electromagnetics
   toc:
   - file: intro.md
+    title: Home
   - title: Course orientation
     children:
-    - file: syllabus.md
-    - file: models.md
     - file: learning-path.md
+      title: Course guide
+    - file: syllabus.md
+      title: Course outline
+    - file: workshops.md
+      title: Interactive workshops
+    - file: models.md
     - file: getting-started.md
     - file: contributing.md
     - file: translations.md

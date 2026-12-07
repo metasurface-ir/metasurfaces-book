@@ -22,6 +22,11 @@
       "route": "syllabus"
     },
     {
+      "source": "workshops.md",
+      "translation": "translations/fa/workshops.md",
+      "route": "workshops"
+    },
+    {
       "source": "getting-started.md",
       "translation": "translations/fa/getting-started.md",
       "route": "getting-started"

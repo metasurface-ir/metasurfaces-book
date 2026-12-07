@@ -6,6 +6,8 @@ slug: learning-path
 
 # Prerequisite map and reading paths
 
+Start with [Chapter 1](chapters/01-metasurface-foundations.md). Use the [course outline](syllabus.md) to find a topic, or open an [interactive workshop](workshops.md) to try it in the browser.
+
 (path-core)=
 ## A route from fields to evidence
 

@@ -45,6 +45,8 @@ READING_SECTION_PREFIXES = (
     'foundations-section-', 'waves-section-', 'unit-cell-section-',
     'floquet-section-', 'synthesis-section-',
 )
+COURSE_LINKS = {'learning-path', 'syllabus', 'workshops'}
+RESOURCE_GROUPS = {'syllabus': 'orientation', 'index-1': 'computational-investigations'}
 
 
 def read_json(path):
@@ -71,7 +73,7 @@ def nav_rows(toc, files):
     rows = []
 
     def visit(entries, parent=None, chapter=None):
-        for position, entry in enumerate(entries):
+        for entry in entries:
             filename = entry.get('file')
             title = entry.get('title')
             if filename:
@@ -88,9 +90,16 @@ def nav_rows(toc, files):
                 # published chapter navigation omits them and their search rows.
                 if (chapter_number is not None and filename.endswith('.ipynb')) or route == WORKSHOP_REDIRECT:
                     row['hidden'] = True
+                if parent in RESOURCE_GROUPS.values():
+                    if parent == 'orientation' and route in COURSE_LINKS:
+                        row['parent_route'] = None
+                    else:
+                        row['nav_exclude'] = True
             else:
-                route = {1: 'orientation', 2: 'computational-investigations'}[position]
-                row = dict(route=route, nav_title=title, parent_route=parent, number=None, group=True)
+                routes = {files[child['file']] for child in entry['children']}
+                route, = (group for resource, group in RESOURCE_GROUPS.items() if resource in routes)
+                row = dict(route=route, nav_title=title, parent_route=parent, number=None,
+                           group=True, nav_exclude=True)
             rows.append(row)
             visit(entry.get('children', []), route, row['number'])
 
@@ -378,7 +387,7 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
     write(stage / '_config.yml', yaml.safe_dump(config, allow_unicode=True))
     write(stage / 'assets' / 'workshop-outline.json', json.dumps(workshop_outline(edition, lang), ensure_ascii=False))
 
-    real_rows = [row for row in rows if not (row.get('group') or row.get('hidden'))]
+    real_rows = [row for row in rows if not (row.get('nav_exclude') or row.get('hidden'))]
     positions = {row['route']: i for i, row in enumerate(real_rows)}
     by_route = {row['route']: row for row in rows}
     for order, row in enumerate(rows, 1):
@@ -409,6 +418,11 @@ def prepare(edition, lang, rows, all_routes, legacy, shared_anchors, stage):
         parent = row['parent_route']
         if row.get('hidden'):
             attrs.update(nav_exclude=True, search_exclude=True)
+        elif row.get('nav_exclude'):
+            attrs['nav_exclude'] = True
+            if row.get('group'):
+                target = 'learning-path' if route == 'orientation' else 'index-1'
+                attrs.update(search_exclude=True, redirect_to=base + route_href(target))
         elif parent is not None:
             attrs['parent'] = labels[parent]
             grandparent = by_route[parent]['parent_route']

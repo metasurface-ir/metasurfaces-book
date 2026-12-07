@@ -1,5 +1,5 @@
 {
-  "intro.md": "f969cf2093cae3ed28506611f0e57749850442423790af2e7559bd09c61cb570",
+  "intro.md": "ebb37e3fba6d9d0bf60e169a687813220af4a0343042b8a11e207b75c4a6e48e",
   "syllabus.md": "70e2451cbbc6f95eabe89c5e9861b83da8ac73a3fae9560969740e464a24d629",
   "getting-started.md": "605880bd1aa73b130ccd72a61ae5debba4ed7156a0619d7268b242ba4ed210d6",
   "contributing.md": "b03bd41fea8fe7d4fdc838c2bbd289242118ef1b421f97b7b03e05c7cc5b0c3f",
@@ -60,7 +60,7 @@
   "chapters/09-measurement-guide.md": "45f3ecbeaa2fea95735c5ed55f80fd689063d031f8eb1ccb0648fce8221f3298",
   "labs/09-measurement-lab.md": "ce1c136c700a74b47c62feac092c68bfee8f3e26f06b3bedec83402a02721c46",
   "notebooks/09-fabrication-measurement.ipynb": "48f2e71fa3366a30a7d501ea6064653883e27d14b9af266dd2128f953fee936b",
-  "learning-path.md": "e7f86ba137bc3f15c167a997d4947fd1ffcba067aa9fae735c010c2e9bbb8738",
+  "learning-path.md": "9c78d094804d7ead105aedfab152c6d61f015508c652ec50219a1786ed9e791a",
   "labs/12-research-project.md": "22a14ab49365ed3ff693392eba45ca549069881817684b347b3707d3a304b16f",
   "chapters/foundations-section-01.md": "6ceb204c1f945923c82afca9c8579a3ef74506ef647f3ecf3394a640d5fb7480",
   "chapters/foundations-section-02.md": "c48da07f43f3245fdabecc2e9038500e32eab0593acac6285cdb2526a1f68e3b",
@@ -182,5 +182,6 @@
   "chapters/waves-workshop-01.md": "b6a7ab2c863ca5fe62a33374c6a6fb8d83984357c373ab866f3518f0ba536801",
   "chapters/waves-workshop-02.md": "9da9075086dd7e1e621d1f6f72eaadf747e722cd5a508381876008e4cb384a19",
   "chapters/synthesis-workshop.md": "8ecf88370ac5a800aab9a31e48676a86949b6e6184c2726bcb95b1fb42f05818",
-  "chapters/floquet-workshop.md": "a1b515a4b41e08fbe78a564b3ee5477e7d6397001b0dc3c97fe6f6528588f4b0"
+  "chapters/floquet-workshop.md": "a1b515a4b41e08fbe78a564b3ee5477e7d6397001b0dc3c97fe6f6528588f4b0",
+  "workshops.md": "105d666d897d054dbbd8c5c2db3bbb4ea0953f3e5373f70fb2fcd1cdcf0470bb"
 }
