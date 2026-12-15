@@ -5,6 +5,8 @@ description: Build physical intuition for structured electromagnetic interfaces,
 
 # Chapter 1: Introduction to Metasurfaces and Basic Concepts
 
+[![Overview of metasurface fundamentals, unit cells, wave control, and applications](../assets/chapter-overviews/chapter-01.webp)](../assets/chapter-overviews/chapter-01.webp)
+
 The source reading below follows the supplied booklet sentence by sentence, with normalized typography and LaTeX equations. Separately labeled notes qualify simplified claims; computational connections retain our existing work.
 
 - [1.1 Introduction: why do we need metasurfaces at all?](foundations-section-01.md)

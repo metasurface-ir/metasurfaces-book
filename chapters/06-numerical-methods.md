@@ -5,6 +5,8 @@ title: "Chapter 6: Numerical Modeling and Simulation Methods"
 (chapter-06-overview)=
 # Chapter 6: Numerical Modeling and Simulation Methods
 
+[![Overview of metasurface simulation methods, periodic boundaries, and parameter retrieval](../assets/chapter-overviews/chapter-06.webp)](../assets/chapter-overviews/chapter-06.webp)
+
 Start with the instructor-supplied primary reading, printed pages 121–176 of the updated booklet. Follow the five major sections and the five method pages in Section 6.2. All seven worked problems are included with intermediate calculations and expandable answers. Separately labeled corrections address source algebra, boundary signs and model assumptions.
 
 The existing executed slab benchmark, figures, interactive explorer, guide and notebook remain available as computational connections. The new worked-arithmetic checker verifies the supplied examples; it is distinct from a full-wave device simulation.

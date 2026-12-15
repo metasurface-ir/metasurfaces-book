@@ -5,6 +5,8 @@ description: Derive Bloch phases and diffraction channels, distinguish cutoff fr
 
 # Chapter 4: Periodic Structures, Floquet Analysis, and Diffraction Orders
 
+[![Overview of periodic structures, Floquet modes, diffraction orders, and numerical modeling](../assets/chapter-overviews/chapter-04.webp)](../assets/chapter-overviews/chapter-04.webp)
+
 **Central question:** which beams can leave a periodic metasurface, and what calculation tells us how much power they carry?
 
 Imagine six different elements spaced by $500\,\mathrm{nm}$. Repeat that six-element sequence and illuminate it at a free-space wavelength of $1.55\,\mu\mathrm m$. Can the surface scatter into a nonzero angle in air? Make a prediction before choosing a formula: does the relevant period equal the element spacing or the length of the complete repeated sequence?

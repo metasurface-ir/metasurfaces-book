@@ -5,6 +5,8 @@ description: Derive the wave, polarization, boundary, and power language needed 
 
 # Chapter 2: Theoretical Foundations of Electromagnetic Waves and Their Interaction with Metasurfaces
 
+[![Overview of Maxwell’s equations, electromagnetic waves, and their interaction with interfaces and metasurfaces](../assets/chapter-overviews/chapter-02.webp)](../assets/chapter-overviews/chapter-02.webp)
+
 We follow the instructor-supplied booklet in its original section order, retaining the existing computational investigations alongside it. Equations remain LaTeX; source worked examples have colored panels with expandable answers.
 
 

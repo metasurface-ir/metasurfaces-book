@@ -1,5 +1,7 @@
 # Chapter 7: Active, Tunable, and Intelligent Metasurfaces
 
+[![Overview of tuning mechanisms, programmable surfaces, and space–time modulation](../assets/chapter-overviews/chapter-07.webp)](../assets/chapter-overviews/chapter-07.webp)
+
 Read the numbered sections in booklet order, then use the computational reading and lab to test the ideas with reproducible models.
 
 - [7.1 Introduction and the need to move from static to dynamic surfaces](active-section-01.md)

@@ -1,5 +1,7 @@
 # Chapter 8: Emerging Applications of Metasurfaces in Communications Engineering
 
+[![Overview of metasurfaces in wireless communications, antennas, and sensing](../assets/chapter-overviews/chapter-08.webp)](../assets/chapter-overviews/chapter-08.webp)
+
 Read the numbered sections in booklet order, then use the computational reading and lab to test the ideas with reproducible models.
 
 - [8.1 Introduction: from photonic physics to telecommunications towers](communications-section-01.md)

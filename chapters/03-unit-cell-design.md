@@ -4,6 +4,8 @@ title: "Chapter 3: Unit Cell Design and Simulation"
 
 # Chapter 3: Unit Cell Design and Simulation
 
+[![Unit-cell workflow from geometry and boundary conditions to simulations and response libraries](../assets/chapter-overviews/chapter-03.webp)](../assets/chapter-overviews/chapter-03.webp)
+
 Roll up your sleeves! Follow the textbook from the meta-atom to the complete array, then use the retained computational investigation to test what a response library can actually support.
 
 The primary reading follows printed pages 70–78 of the instructor-supplied booklet. Its numbering jumps from 3.2 to 3.4 and from 3.6 to 3.9; the six reading pages here use consecutive numbering. The worked steering and metalens examples retain their data and calculations. Typographical repetitions in the source answer are normalized. Scientific qualifications are identified separately.
