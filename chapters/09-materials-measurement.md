@@ -1,5 +1,7 @@
 # Chapter 9: Materials, Fabrication Technologies, and Measurement Methods
 
+[![Overview of metasurface materials, fabrication methods, and measurement techniques](../assets/chapter-overviews/chapter-09.webp)](../assets/chapter-overviews/chapter-09.webp)
+
 Read the numbered sections in booklet order, then use the computational reading and lab to test the ideas with reproducible models.
 
 - [9.1 Materials, substrates, and electromagnetic response from microwaves to optics](measurement-section-01.md)

@@ -5,6 +5,8 @@ description: Connect target wavefronts to sampled phase profiles, realizable geo
 
 # Chapter 5: Metasurface Synthesis
 
+[![Overview of wavefront synthesis, phase and polarization control, and inverse design](../assets/chapter-overviews/chapter-05.webp)](../assets/chapter-overviews/chapter-05.webp)
+
 **Central question:** how do we turn a desired outgoing wave into a physical design and evidence that it works?
 
 Chapter 4 identifies the channels a periodic structure can support. Chapter 3 computes how a repeated unit cell responds. Synthesis connects a desired field to geometry, then tests the assembled structure. A target phase profile is a useful starting point; its realization must also satisfy amplitude, polarization, power, and fabrication constraints.
